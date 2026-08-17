@@ -9,7 +9,7 @@ import * as actions from '../../redux/actions';
 import { useIsFirstRender } from '../../core/hooks';
 import { useToasts } from '../../providers/ToastProvider';
 
-export const PatientLastReviewed = ({ api, patientId }) => {
+export const PatientLastReviewed = ({ api, patientId, onReview = null }) => {
   const dispatch = useDispatch();
   const isFirstRender = useIsFirstRender();
   const { set: setToast } = useToasts();
@@ -60,14 +60,11 @@ export const PatientLastReviewed = ({ api, patientId }) => {
     dispatch(actions.async.revertClinicPatientLastReviewed(api, selectedClinicId, patientId));
   };
 
-  const reviews = patient?.reviews || [];
-
   const processing = settingClinicPatientLastReviewed.inProgress || revertingClinicPatientLastReviewed.inProgress;
 
   return (
     <ReviewPatientToggle
-      patientId={patient?.id}
-      reviews={reviews}
+      patient={patient}
       onReview={handleReview}
       onUndo={handleUndo}
       processing={processing}
@@ -79,6 +76,7 @@ export const PatientLastReviewed = ({ api, patientId }) => {
 PatientLastReviewed.propTypes = {
   api: PropTypes.object.isRequired,
   patientId: PropTypes.string.isRequired,
+  recentlyReviewedThresholdDate: PropTypes.string.isRequired,
   onReview: PropTypes.func,
 };
 
