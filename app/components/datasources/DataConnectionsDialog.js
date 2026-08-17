@@ -135,6 +135,8 @@ export const DataConnectionsDialog = (props) => {
 
   if (!patient) return null;
 
+  if (!patient) return null;
+
   return (
     <>
       <Dialog

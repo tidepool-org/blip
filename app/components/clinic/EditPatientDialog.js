@@ -54,6 +54,7 @@ const EditPatientDialog = ({
   const selectedClinicId = useSelector(state => state.blip.selectedClinicId);
   const clinic = useSelector(state => state.blip.clinics?.[selectedClinicId]);
   const isSmartOnFhir = useSelector(selectIsSmartOnFhirMode);
+  const patientId = clinicPatient?.id;
 
   const [patientFormContext, setPatientFormContext] = useState();
 
