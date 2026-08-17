@@ -379,6 +379,15 @@ export const getDataConnectionProps = (patient, isLoggedInUser, selectedClinicId
     connectState = 'inviteJustSent';
   }
 
+  return connectState;
+};
+
+export const getDataConnectionProps = (patient, isLoggedInUser, selectedClinicId, setActiveHandler) => reduce(availableProviders, (result, providerName) => {
+  result[providerName] = {};
+
+  const connectStateUI = getConnectStateUI(patient, isLoggedInUser, providerName);
+  const connectState = resolveConnectState(patient, providerName, isLoggedInUser);
+
   const { color, icon, message, text, handler } = connectStateUI[connectState];
 
   const {
