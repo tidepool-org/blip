@@ -9714,15 +9714,15 @@ describe('Actions', () => {
 
         const actions = store.getActions();
 
-        expect(actions[3].error).to.deep.include({
+        expect(actions[4].error).to.deep.include({
           message: ErrorMessages.ERR_FETCHING_CLINIC_PATIENT_COUNTS,
         });
-        expectedActions[3].error = actions[3].error;
+        expectedActions[4].error = actions[4].error;
 
-        expect(actions[4].error).to.deep.include({
+        expect(actions[5].error).to.deep.include({
           message: ErrorMessages.ERR_FETCHING_CLINIC_PATIENT_COUNT_SETTINGS,
         });
-        expectedActions[4].error = actions[4].error;
+        expectedActions[5].error = actions[5].error;
         expect(actions).to.eql(expectedActions);
 
         expect(api.clinics.getClinicPatientCount.callCount).to.equal(1);
