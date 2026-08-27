@@ -163,6 +163,15 @@ const anticipatedQueries = {
     sort: '-timeInVeryLowPercent',
     sortType: 'cgm',
   },
+  'DEFAULT_WITH_FILTERS': {
+    offset: '0',
+    limit: '12',
+    period: '30d',
+    'cgm.lastDataFrom': '2025-05-23T00:00:00.000Z',
+    'cgm.lastDataTo': '2025-05-30T00:00:00.000Z',
+    tags: 'tag8',
+    sites: 'site9',
+  },
 };
 
 const datasets = {
@@ -450,6 +459,20 @@ describe('TideDashboardV2', () => {
 
     expect(await screen.findByText('Device Issues (1)')).toBeInTheDocument();
     expect(await screen.findByText('No Data Patient 1')).toBeInTheDocument();
+  }, TEST_TIMEOUT_MS);
+
+  it('fetches with filters', async () => {
+    store = setupStore({
+      blip: {
+        selectedClinicId: 'clinic123',
+        clinics: { clinic123: { id: 'clinic123', patientTags: [{ id: 'tag8', name: 'Tag 8' }], sites: [{ id: 'site9', name: 'Site 9' }] } },
+        tideDashboardFilters: { lastData: 7, patientTags: ['tag8'], clinicSites: ['site9'], summaryPeriod: '30d' },
+      },
+    }, { blip: blipReducer });
+
+    renderComponent();
+
+    expect(await screen.findByText('Filtered Patient 3')).toBeInTheDocument();
   }, TEST_TIMEOUT_MS);
 
   describe('empty content', () => {
