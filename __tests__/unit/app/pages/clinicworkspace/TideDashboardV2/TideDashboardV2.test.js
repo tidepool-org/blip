@@ -475,6 +475,13 @@ describe('TideDashboardV2', () => {
     expect(await screen.findByText('Filtered Patient 3')).toBeInTheDocument();
   }, TEST_TIMEOUT_MS);
 
+  it('renders the Data Issues section when the tide report returns patients with no data', async () => {
+    renderComponent();
+
+    expect(await screen.findByText('Device Issues (1)')).toBeInTheDocument();
+    expect(await screen.findByText('No Data Patient 1')).toBeInTheDocument();
+  }, TEST_TIMEOUT_MS);
+
   describe('empty content', () => {
     beforeEach(() => {
       let fetchCount = 0;
