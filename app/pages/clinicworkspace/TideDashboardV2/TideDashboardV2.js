@@ -34,8 +34,8 @@ import { OVERVIEW_TAB_INDEX } from '../../../components/PatientDrawer/MenuBar';
 import DataIssues from './DataIssues/DataIssues';
 import noop from 'lodash/noop';
 
-import EditPatientDialogController from './EditPatientDialogController';
-import DataConnectionsModalController from './DataConnectionsModalController';
+import EditPatientDialogController from './modals/EditPatientDialogController';
+import DataConnectionsModalController from './modals/DataConnectionsModalController';
 
 const Gap = () => <Box sx={{ marginLeft: 'auto' }}></Box>;
 
