@@ -2931,7 +2931,6 @@ export function createClinicSite(api, clinicId, site) {
         ));
       } else {
         dispatch(sync.createClinicSiteSuccess(clinicId, newSite));
-        dispatch(RTKQueryApi.util.invalidateTags([clinicTagTypes.CURRENT_CLINIC]));
       }
     });
   };
@@ -2964,7 +2963,6 @@ export function createClinicPatientTag(api, clinicId, patientTag) {
         ));
       } else {
         dispatch(sync.createClinicPatientTagSuccess(clinicId, patientTag));
-        dispatch(RTKQueryApi.util.invalidateTags([clinicTagTypes.CURRENT_CLINIC]));
       }
     });
   };
@@ -2996,7 +2994,6 @@ export function updateClinicSite(api, clinicId, siteId, site) {
         ));
       } else {
         dispatch(sync.updateClinicSiteSuccess(clinicId, site));
-        dispatch(RTKQueryApi.util.invalidateTags([clinicTagTypes.CURRENT_CLINIC]));
       }
     });
   };
@@ -3028,7 +3025,6 @@ export function updateClinicPatientTag(api, clinicId, patientTagId, patientTag) 
         ));
       } else {
         dispatch(sync.updateClinicPatientTagSuccess(clinicId, patientTag));
-        dispatch(RTKQueryApi.util.invalidateTags([clinicTagTypes.CURRENT_CLINIC]));
       }
     });
   };
@@ -3052,7 +3048,6 @@ export function deleteClinicSite(api, clinicId, siteId) {
         ));
       } else {
         dispatch(sync.deleteClinicSiteSuccess(clinicId, siteId));
-        dispatch(RTKQueryApi.util.invalidateTags([clinicTagTypes.CURRENT_CLINIC]));
       }
     });
   };
@@ -3076,7 +3071,6 @@ export function deleteClinicPatientTag(api, clinicId, patientTagId) {
         ));
       } else {
         dispatch(sync.deleteClinicPatientTagSuccess(clinicId, patientTagId));
-        dispatch(RTKQueryApi.util.invalidateTags([clinicTagTypes.CURRENT_CLINIC]));
       }
     });
   };

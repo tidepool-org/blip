@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react';
+import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { CATEGORY } from './tideDashboardSlice';
 import { getDefaultSort } from './tideDashboardApi';
@@ -27,7 +28,6 @@ import {
 } from './Cells';
 
 import TagListCell from '../components/TagListCell';
-import useClinic from '../useClinic';
 
 const isSortedBy = (category, sortBy) => getDefaultSort(category).substring(1) === sortBy;
 
@@ -211,7 +211,8 @@ const getFormattedThresholds = (clinicBgUnits) => {
 
 const useTableColumns = (category, summaryPeriod) => {
   const { t } = useTranslation();
-  const { clinic } = useClinic();
+  const selectedClinicId = useSelector((state) => state.blip.selectedClinicId);
+  const clinic = useSelector(state => state.blip.clinics?.[selectedClinicId]);
   const clinicBgUnits = clinic?.preferredBgUnits || MGDL_UNITS;
 
   const columns = useMemo(() => {
