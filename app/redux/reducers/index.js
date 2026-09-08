@@ -24,6 +24,7 @@ import tideDashboard from '../../pages/clinicworkspace/TideDashboardV2/tideDashb
 import tideDashboardFilters from '../../pages/clinicworkspace/TideDashboardV2/tideDashboardFiltersSlice';
 import isFiltersHydrated from './isFiltersHydratedSlice';
 import connectionIssues from '../../pages/clinicworkspace/ConnectionIssues/connectionIssuesSlice';
+import connectionIssuesFilters from '../../pages/clinicworkspace/ConnectionIssues/connectionIssuesFiltersSlice';
 
 import {
   bgPrefs,
@@ -117,4 +118,5 @@ export default combineReducers({
   tideDashboardFilters,
   isFiltersHydrated,
   connectionIssues,
+  connectionIssuesFilters,
 });

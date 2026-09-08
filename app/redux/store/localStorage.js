@@ -26,6 +26,11 @@ export const getTideDashboardFiltersKey = (userId, clinicId) => {
   return `tideDashboardFilters/${userId}/${clinicId}`;
 };
 
+// TODO: Save local state for getConnectionIssuesFiltersKey
+export const getConnectionIssuesFiltersKey = (userId, clinicId) => {
+  return `connectionIssuesFilters/${userId}/${clinicId}`;
+};
+
 export const persistWorkspaceStateToLocalStorage = throttle(state => {
   const { selectedClinicId, loggedInUserId, isFiltersHydrated, tideDashboardFilters } = state.blip || {};
 
