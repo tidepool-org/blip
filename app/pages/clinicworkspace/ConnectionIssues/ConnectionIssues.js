@@ -13,6 +13,9 @@ import PaginationController from './PaginationController';
 import FetchError from './FetchError';
 import EmptyContentNode from './EmptyNodeContent';
 
+import EditPatientDialogController from './modals/EditPatientDialogController';
+import DataConnectionsModalController from './modals/DataConnectionsModalController';
+
 import { resetConnectionIssuesState } from './connectionIssuesSlice';
 import useTableColumns from './useTableColumns';
 import useConnectionIssuesPatients from './useConnectionIssuesPatients';
@@ -24,7 +27,7 @@ const tableContainerProps = {
   },
 };
 
-const ConnectionIssues = () => {
+const ConnectionIssues = ({ api }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
 
@@ -85,6 +88,9 @@ const ConnectionIssues = () => {
       />
 
       <PaginationController total={total} resolvedOffset={resolvedOffset} />
+
+      <EditPatientDialogController api={api} patients={patients} />
+      <DataConnectionsModalController patients={patients}/>
     </>
   );
 };
