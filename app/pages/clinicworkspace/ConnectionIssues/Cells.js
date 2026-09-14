@@ -21,7 +21,9 @@ import {
   setEditPatientDialogIsOpen,
   setEditPatientDialogPatientId,
 } from './connectionIssuesSlice';
+
 import PopoverMenu from '../../../components/elements/PopoverMenu';
+import LastContact from './LastContact';
 
 export const PatientCell = ({ patient }) => {
   const { t } = useTranslation();
@@ -157,6 +159,13 @@ export const StatusSummaryCell = ({ patient }) => {
 
   return <Box sx={{ color, fontSize: 0, fontWeight: 'medium' }}>
     <Text sx={{ display: 'block' }}>{label}</Text>
+  </Box>;
+};
+
+export const LastContactCell = ({ patient }) => {
+
+  return <Box>
+    <LastContact patient={patient} />
   </Box>;
 };
 
