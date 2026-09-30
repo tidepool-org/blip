@@ -25,11 +25,20 @@ export const PatientCell = ({ patient }) => {
 };
 
 export const DeviceNameCell = ({ patient }) => {
-  const providerName = patient?.connectionIssueSource;
-  const displayName = providers[providerName]?.displayName ?? '-';
+  const { t } = useTranslation();
+  const { connectionIssueSource } = patient;
+
+  if (connectionIssueSource === 'deviceNonSpecificInvitation') {
+    return <Box sx={{ color: vizColors.gray30, fontSize: 0, fontStyle: 'italic' }}>
+      <Text sx={{ display: 'block' }}>{t('No device connection yet')}</Text>
+      <Text sx={{ display: 'block' }}>{t('Account invite sent')}</Text>
+    </Box>;
+  }
+
+  const displayName = providers[connectionIssueSource]?.displayName ?? '-';
 
   return <Box>
-    <Text sx={{ display: 'block', fontSize: [1, null, 0], fontWeight: 'medium' }}>{displayName}</Text>
+    <Text sx={{ display: 'block', fontSize: 0, fontWeight: 'medium' }}>{displayName}</Text>
   </Box>;
 };
 
@@ -133,9 +142,7 @@ export const StatusSummaryCell = ({ patient }) => {
       return null;
   }
 
-  return <Box sx={{ color }}>
-    <Text sx={{ display: 'block', fontSize: [1, null, 0], fontWeight: 'medium' }}>
-      {label}
-    </Text>
+  return <Box sx={{ color, fontSize: 0, fontWeight: 'medium' }}>
+    <Text sx={{ display: 'block' }}>{label}</Text>
   </Box>;
 };
