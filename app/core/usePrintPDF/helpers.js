@@ -105,7 +105,7 @@ export const getQueries = (
 
   const commonQueries = {
     bgPrefs: bgPrefs,
-    metaData: 'latestPumpUpload, bgSources, devices, matchedDevices',
+    metaData: 'latestPumpUpload, bgSources, devices, matchedDevices, patientId',
     timePrefs: timePrefs,
   };
 
