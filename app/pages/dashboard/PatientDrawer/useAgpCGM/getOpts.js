@@ -8,6 +8,8 @@ const getOpts = (
   data, // data from redux (state.blip.data)
   agpPeriodInDays,
 ) => {
+  if (!data?.metaData?.patientId) return null;
+
   const latestDatumByType = _.get(data, 'metaData.latestDatumByType');
   const mostRecentDatumDate = getMostRecentDatumTimeByChartType(latestDatumByType, 'agpCGM');
 

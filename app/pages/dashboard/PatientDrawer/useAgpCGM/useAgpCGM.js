@@ -90,10 +90,9 @@ const useAgpCGM = (
   const clinic = useSelector(state => state.blip.clinics[state.blip.selectedClinicId]);
   const clinicPatient = clinic?.patients?.[patientId];
 
-  const isPatientLoaded = data?.metaData?.patientId === patientId;
-  const opts = isPatientLoaded ? getOpts(requestId, data, agpPeriodInDays) : null;
+  const opts = getOpts(requestId, data, agpPeriodInDays);
   const startDate = opts && moment.utc(opts.offsetAgpCGM.endpoints[0]).toISOString();
-  const hasFetchedAgpData = isPatientLoaded && data?.fetchedUntil <= startDate;
+  const hasFetchedAgpData = !!startDate && data?.fetchedUntil <= startDate;
 
   const lastCompletedStep = inferLastCompletedStep(requestId, patientId, data, pdf, hasFetchedAgpData);
 
