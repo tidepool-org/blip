@@ -250,7 +250,7 @@ describe('Workspaces', () => {
         expect(requests).toHaveLength(1);
         expect(dialogOpen('mergeWorkspacesDialog')).toBe(true);
         expect(dialogOpen('mergeWorkspacesConfirmDialog')).toBe(true);
-        expect(confirmButton()).toBeEnabled();
+        await waitFor(() => expect(confirmButton()).toBeEnabled());
         expect(store.getState().blip.clinics.beta).toBeDefined();
         expect(api.clinics.getClinicsForClinician).not.toHaveBeenCalled();
       });
