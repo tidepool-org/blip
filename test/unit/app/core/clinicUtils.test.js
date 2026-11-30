@@ -826,6 +826,19 @@ describe('clinicUtils', function() {
       expect(schema.fields.mrn.notOneOf).to.be.an('array').and.have.length(2);
     });
 
+    it('should accept an mrn with the suffix a workspace merge adds to a clashing mrn', () => {
+      const mrnSchema = clinicUtils.patientSchema().fields.mrn;
+      const maxLengthMRN = 'A'.repeat(25);
+
+      ['094277-dupe-01', '094277-DUPE-01', `${maxLengthMRN}-dupe-100`].forEach(mrn => {
+        expect(mrnSchema.isValidSync(mrn), mrn).to.be.true;
+      });
+
+      ['094277-dupe', '094277-01', '094277-dupe-01-dupe-01', 'abc123', `${maxLengthMRN}A-dupe-01`].forEach(mrn => {
+        expect(mrnSchema.isValidSync(mrn), mrn).to.be.false;
+      });
+    });
+
   });
 
   describe('tideDashboardConfigSchema', () => {
