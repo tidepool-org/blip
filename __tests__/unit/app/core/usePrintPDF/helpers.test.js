@@ -52,7 +52,7 @@ describe('getQueries', () => {
 
   const commonQueries = {
     bgPrefs,
-    metaData: 'latestPumpUpload, bgSources, devices, matchedDevices',
+    metaData: 'latestPumpUpload, bgSources, devices, matchedDevices, patientId',
     timePrefs,
   };
 
