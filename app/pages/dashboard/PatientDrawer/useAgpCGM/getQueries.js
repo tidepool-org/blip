@@ -71,7 +71,7 @@ const getQueries = (
       aggregationsByDate: 'dataByDate, statsByDate',
       bgSource: 'cbg',
       stats,
-      types: { cbg: {} },
+      types: { cbg: {}, smbg: {} },
       bgPrefs,
       metaData: 'latestPumpUpload, bgSources, patientId',
       timePrefs,

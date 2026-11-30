@@ -46,7 +46,9 @@ const StackedDaily = ({ patientId, agpCGMData }) => {
   ).reverse();
 
   const [visibleDays, setVisibleDays] = React.useState(7);
+
   const dataByDate = agpCGMData?.agpCGM?.data?.current?.aggregationsByDate?.dataByDate;
+  const offsetDataByDate = agpCGMData?.offsetAgpCGM?.data?.current?.aggregationsByDate?.dataByDate;
 
   // Because dataByDate is an object with date keys, we need to sort it to get consistent ordering
   const sortedDataByDate = useMemo(() => {
@@ -67,7 +69,13 @@ const StackedDaily = ({ patientId, agpCGMData }) => {
     while (currentDate.isSameOrBefore(endDate)) {
       const dateKey = currentDate.format('YYYY-MM-DD');
       const data = dataByDate[dateKey] || { cbg: [], smbg: [] };
-      allDatesInRange.push([dateKey, { ...data }]);
+      const offsetData = offsetDataByDate?.[dateKey] || {};
+
+      // Prepend some past-period data so the first chart doesn't have an empty half-day
+      const cbg = [...(offsetData.cbg || []), ...(data.cbg || [])];
+      const smbg = [...(offsetData.smbg || []), ...(data.smbg || [])];
+
+      allDatesInRange.push([dateKey, { ...data, cbg, smbg }]);
       currentDate.add(1, 'day');
     }
 
@@ -85,7 +93,7 @@ const StackedDaily = ({ patientId, agpCGMData }) => {
       }
     }
     return arr;
-  }, [dataByDate]);
+  }, [dataByDate, offsetDataByDate]);
 
   const hasMoreDays = visibleDays < sortedDataByDate.length;
 
