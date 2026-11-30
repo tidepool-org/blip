@@ -224,8 +224,8 @@ describe('PrintDateRangeDialog', function () {
       sinon.assert.calledWith(props.onClickPrint, {
         agpBGM: {
           disabled: false, endpoints: [
-            moment.utc(Date.parse('2020-03-08T00:00:00.000Z')).subtract(30, 'days').valueOf(),
-            Date.parse('2020-03-08T00:00:00.000Z'),
+            moment.utc(Date.parse('2020-03-09T00:00:00.000Z')).subtract(30, 'days').valueOf(),
+            Date.parse('2020-03-09T00:00:00.000Z'),
           ]
         },
         agpCGM: {

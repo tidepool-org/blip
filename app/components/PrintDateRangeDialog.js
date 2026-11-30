@@ -68,9 +68,7 @@ export const MainContent = (props) => {
     endDate: endDate ? moment.utc(endDate).tz(timezoneName).endOf('day').subtract(1, 'ms') : null,
   });
 
-  const isSplitDateChartType = (chartType) => {
-    return ['agpBGM', 'agpCGM', 'basics'].includes(chartType);
-  };
+  const isSplitDateChartType = (chartType) => ['agpCGM', 'basics'].includes(chartType);
 
   const getLastNDays = (days, chartType) => {
     if (isSplitDateChartType(chartType)) {
@@ -223,17 +221,10 @@ export const MainContent = (props) => {
     moment.utc(endDate).tz(timezoneName).add(1, 'day').startOf('day').valueOf(),
   ] : []);
 
-  const formatSplitDateEndpoints = ({ startDate, endDate }, opts = {}) => {
-    if (!startDate || !endDate) return [];
-
-    const end = moment.utc(endDate).tz(timezoneName);
-    const isEndOfDay = end.isSame(end.clone().endOf('day').subtract(1, 'ms'));
-
-    return [
-      moment.utc(startDate).tz(timezoneName).valueOf(),
-      opts.endOfDayToMidnight && isEndOfDay ? end.add(1, 'day').startOf('day').valueOf() : end.valueOf(),
-    ];
-  };
+  const formatSplitDateEndpoints = ({ startDate, endDate }) => (startDate && endDate ? [
+    moment.utc(startDate).tz(timezoneName).valueOf(),
+    moment.utc(endDate).tz(timezoneName).valueOf(),
+  ] : []);
 
   // Handlers
   const handleClickPreset = (key, days, presetIndex) => {
@@ -287,8 +278,8 @@ export const MainContent = (props) => {
     if (!isEqual(validationErrors, defaults.errors)) return;
 
     const printOpts = {
-      agpBGM: { endpoints: formatSplitDateEndpoints(dates.agpBGM, { endOfDayToMidnight: true }), disabled: !enabled.agpBGM },
-      agpCGM: { endpoints: formatSplitDateEndpoints(dates.agpCGM, { endOfDayToMidnight: true }), disabled: !enabled.agpCGM },
+      agpBGM: { endpoints: formatDateEndpoints(dates.agpBGM), disabled: !enabled.agpBGM },
+      agpCGM: { endpoints: formatSplitDateEndpoints(dates.agpCGM), disabled: !enabled.agpCGM },
       basics: { endpoints: formatSplitDateEndpoints(dates.basics), disabled: !enabled.basics },
       bgLog: { endpoints: formatDateEndpoints(dates.bgLog), disabled: !enabled.bgLog },
       daily: {
