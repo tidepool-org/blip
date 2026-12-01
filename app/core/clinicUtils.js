@@ -433,7 +433,7 @@ export const patientSchema = config => {
   let mrnSchema = yup
     .string()
     // A workspace merge suffixes a clashing MRN with -dupe-NN, and the MRN field upper-cases on edit.
-    .matches(/^$|^[A-Z0-9]{0,25}(-(dupe|DUPE)-\d{2,})?$/, () => (
+    .matches(/^$|^[A-Z0-9]{1,25}(-(dupe|DUPE)-\d{2,})?$/, () => (
       <div>
         {t('Patient\'s MRN is invalid. MRN must meet the following criteria:')}
         <ul>

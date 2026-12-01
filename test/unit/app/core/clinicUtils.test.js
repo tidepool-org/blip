@@ -834,7 +834,7 @@ describe('clinicUtils', function() {
         expect(mrnSchema.isValidSync(mrn), mrn).to.be.true;
       });
 
-      ['094277-dupe', '094277-01', '094277-dupe-01-dupe-01', 'abc123', `${maxLengthMRN}A-dupe-01`].forEach(mrn => {
+      ['094277-dupe', '094277-01', '094277-dupe-01-dupe-01', 'abc123', `${maxLengthMRN}A-dupe-01`, '-dupe-01', '-DUPE-01'].forEach(mrn => {
         expect(mrnSchema.isValidSync(mrn), mrn).to.be.false;
       });
     });
