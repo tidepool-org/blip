@@ -8,9 +8,14 @@ import noop from 'lodash/noop';
 import { fieldsAreValid } from '../../../core/forms';
 import { patientSchema as validationSchema } from '../../../core/clinicUtils';
 
-import Button from '../../../components/elements/Button';
-import { Dialog, DialogContent, DialogTitle, DialogActions } from '../../../components/elements/Dialog';
-import { MediumTitle } from '../../../components/elements/FontStyles';
+import {
+  Button,
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  DialogActions,
+  MediumTitle,
+} from '@tidepool/design-system';
 import PatientForm from '../../../components/clinic/PatientForm';
 
 const SEARCH_DEBOUNCE_MS = 1000;

@@ -6,11 +6,18 @@ import CheckRoundedIcon from '@material-ui/icons/CheckRounded';
 import ReportProblemRoundedIcon from '@material-ui/icons/ReportProblemRounded';
 import { Box, Flex, Text } from 'theme-ui';
 
-import Button from '../elements/Button';
-import Checkbox from '../elements/Checkbox';
-import Icon from '../elements/Icon';
-import { Body1, MediumTitle } from '../elements/FontStyles';
-import { Dialog, DialogTitle, DialogContent, DialogActions, DIALOG_FULL_SCREEN_QUERY as mobile } from '../elements/Dialog';
+import {
+  Button,
+  Checkbox,
+  Icon,
+  Body1,
+  MediumTitle,
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+  DIALOG_FULL_SCREEN_QUERY as mobile,
+} from '@tidepool/design-system';
 
 // Shown on phones; above the breakpoint the arrow carries the direction and the labels stay for screen readers.
 const summaryLabelStyles = {

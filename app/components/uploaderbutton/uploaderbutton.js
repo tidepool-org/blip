@@ -9,7 +9,7 @@ import { Flex, Box } from 'theme-ui';
 import { URL_UPLOADER_DOWNLOAD_PAGE } from '../../core/constants';
 import AppleIcon from '../../core/icons/Apple.svg';
 import WindowsIcon from '../../core/icons/Windows.svg';
-import Button from '../elements/Button';
+import { Button } from '@tidepool/design-system';
 
 const octokit = new Octokit();
 

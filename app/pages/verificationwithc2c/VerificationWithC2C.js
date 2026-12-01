@@ -10,7 +10,7 @@ import * as actions from '../../redux/actions';
 import { providers } from '../../components/datasources/DataConnections';
 import config from '../../config';
 import { Box } from 'theme-ui';
-import Button from '../../components/elements/Button';
+import { Button } from '@tidepool/design-system';
 import Container from '../../components/elements/Container';
 import useRedirectOnC2CSuccess from './useRedirectOnC2CSuccess';
 import { useToasts } from '../../providers/ToastProvider';

@@ -34,7 +34,7 @@ import dexcomLogo from '../../core/icons/dexcom_logo.png';
 import libreLogo from '../../core/icons/libre_logo.svg';
 import ouraLogo from '../../core/icons/oura_logo.png';
 import twiistLogo from '../../core/icons/twiist_logo.svg';
-import { colors } from '../../themes/baseTheme';
+import { colors } from '@tidepool/design-system/theme';
 
 const { formatTimeAgo } = vizUtils.datetime;
 const t = i18next.t.bind(i18next);

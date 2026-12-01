@@ -8,8 +8,9 @@ import {
   DialogTitle,
   DialogContent,
   DialogActions,
-} from './elements/Dialog';
-import { MediumTitle, Body1 } from './elements/FontStyles';
+  MediumTitle,
+  Body1,
+} from '@tidepool/design-system';
 import UploaderButton from './uploaderbutton';
 import logoSrc from './uploaderbutton/images/T-logo-dark-512x512.png';
 

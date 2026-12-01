@@ -23,9 +23,8 @@ import {
 
 import * as actions from '../../redux/actions';
 import { selectIsSmartOnFhirMode } from '../../core/selectors';
-import Button from '../elements/Button';
-import Popover from '../elements/Popover';
-import { colors } from '../../themes/baseTheme';
+import { Button, Popover } from '@tidepool/design-system';
+import { colors } from '@tidepool/design-system/theme';
 
 export const WorkspaceSwitcher = props => {
   const { t, api, trackMetric } = props;

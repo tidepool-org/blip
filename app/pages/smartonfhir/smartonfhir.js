@@ -4,7 +4,7 @@ import { useSelector, useDispatch } from 'react-redux';
 import { push } from 'connected-react-router';
 import PropTypes from 'prop-types';
 import { Box, Flex, Card } from 'theme-ui';
-import { Body1 } from '../../components/elements/FontStyles';
+import { Body1 } from '@tidepool/design-system';
 
 import { async, sync } from '../../redux/actions';
 import { getClinicsForClinician } from '../../redux/actions/async';

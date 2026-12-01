@@ -8,9 +8,7 @@ import sortBy from 'lodash/sortBy';
 import countries from 'i18n-iso-countries';
 import { Box, Flex, BoxProps } from 'theme-ui';
 
-import TextInput from '../../components/elements/TextInput';
-import RadioGroup from '../../components/elements/RadioGroup';
-import Select from '../../components/elements/Select';
+import { TextInput, RadioGroup, Select } from '@tidepool/design-system';
 import { addEmptyOption, getCommonFormikFieldProps } from '../../core/forms';
 import { clinicTypes, preferredBgUnits } from '../../core/clinicUtils';
 import states from '../../core/validation/states';

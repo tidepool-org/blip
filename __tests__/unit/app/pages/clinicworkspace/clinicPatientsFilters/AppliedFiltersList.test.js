@@ -6,7 +6,7 @@ import { thunk } from 'redux-thunk';
 import { Provider } from 'react-redux';
 import { ThemeProvider } from 'theme-ui';
 
-import theme from '@app/themes/baseTheme';
+import theme from '@tidepool/design-system/theme';
 import AppliedFiltersList from '@app/pages/clinicworkspace/clinicPatientsFilters/AppliedFiltersList';
 import { defaultFilterState, SPECIAL_FILTER_STATES } from '@app/pages/clinicworkspace/useClinicPatientsFilters';
 

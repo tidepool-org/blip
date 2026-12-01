@@ -6,9 +6,8 @@ import { thunk } from 'redux-thunk';
 import merge from 'lodash/merge';
 import noop from 'lodash/noop';
 import { ToastProvider } from '../../../../app/providers/ToastProvider';
-import Table from '../../../../app/components/elements/Table';
+import { Table, Dialog } from '@tidepool/design-system';
 import PatientInvites from '../../../../app/pages/share/PatientInvites';
-import { Dialog } from '../../../../app/components/elements/Dialog';
 import { clinicUIDetails } from '../../../../app/core/clinicUtils';
 
 /* global chai */

@@ -6,7 +6,7 @@ import { screen } from '@testing-library/dom';
 import userEvent from '@testing-library/user-event';
 import noop from 'lodash/noop';
 
-import baseTheme from '../app/themes/baseTheme';
+import baseTheme from '@tidepool/design-system/theme';
 import MergeWorkspacesDialog from '../app/components/clinic/MergeWorkspacesDialog';
 import MergeWorkspacesConfirmDialog from '../app/components/clinic/MergeWorkspacesConfirmDialog';
 

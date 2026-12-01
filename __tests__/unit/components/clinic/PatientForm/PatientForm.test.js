@@ -4,7 +4,7 @@ import { thunk } from 'redux-thunk';
 import { Provider } from 'react-redux';
 import { render, screen } from '@testing-library/react';
 import { ThemeProvider } from 'theme-ui';
-import theme from '../../../../../app/themes/baseTheme';
+import theme from '@tidepool/design-system/theme';
 import PatientForm from '../../../../../app/components/clinic/PatientForm/PatientForm';
 import { ToastProvider } from '../../../../../app/providers/ToastProvider';
 

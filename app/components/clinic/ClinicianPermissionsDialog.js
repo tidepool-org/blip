@@ -10,16 +10,13 @@ import {
   DialogTitle,
   DialogContent,
   DialogActions,
-} from '../../components/elements/Dialog';
-
-import {
   MediumTitle,
   Body1,
-} from '../../components/elements/FontStyles';
+  Button,
+  Icon,
+} from '@tidepool/design-system';
 
-import Button from '../../components/elements/Button';
-import { fontWeights } from '../../themes/baseTheme';
-import Icon from '../elements/Icon';
+import { fontWeights } from '@tidepool/design-system/theme';
 
 const ClinicianPermissionsDialog = props => {
   const { t, open, onClose } = props;

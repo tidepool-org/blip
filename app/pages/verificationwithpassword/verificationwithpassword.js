@@ -14,9 +14,8 @@ import _ from 'lodash';
 import utils from '../../core/utils';
 import { validateForm } from '../../core/validation';
 import { dateRegex } from '../../core/clinicUtils';
-import TextInput from '../../components/elements/TextInput';
+import { TextInput, Icon } from '@tidepool/design-system';
 import { Box } from 'theme-ui';
-import Icon from '../../components/elements/Icon';
 import InputMask from 'react-input-mask';
 
 import Container from '../../components/elements/Container';

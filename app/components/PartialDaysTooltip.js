@@ -1,6 +1,6 @@
 import React from 'react';
 import { Text, Box } from 'theme-ui';
-import PopoverLabel from './elements/PopoverLabel';
+import { PopoverLabel } from '@tidepool/design-system';
 import InfoOutlinedIcon from '@material-ui/icons/InfoOutlined';
 import { colors as vizColors } from '@tidepool/viz';
 import { useTranslation } from 'react-i18next';

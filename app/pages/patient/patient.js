@@ -20,12 +20,7 @@ import { withTranslation, Trans } from 'react-i18next';
 import _ from 'lodash';
 
 import personUtils from '../../core/personutils';
-import {
-  Dialog,
-  DialogTitle,
-  DialogContent,
-} from '../../components/elements/Dialog';
-import { Body1 } from '../../components/elements/FontStyles';
+import { Dialog, DialogTitle, DialogContent, Body1 } from '@tidepool/design-system';
 import PatientInfo from './patientinfo';
 
 const Patient = withTranslation()(createReactClass({

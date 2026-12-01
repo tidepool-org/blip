@@ -59,34 +59,32 @@ import {
   Body1,
   Paragraph1,
   Body0,
-} from '../../components/elements/FontStyles';
+  Button,
+  Icon,
+  Table,
+  TagList,
+  Pagination,
+  TextInput,
+  PopoverMenu,
+  PopoverLabel,
+  Popover,
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+  PopoverElement,
+} from '@tidepool/design-system';
 
-import Button from '../../components/elements/Button';
-import Icon from '../../components/elements/Icon';
-import Table from '../../components/elements/Table';
-import { TagList } from '../../components/elements/Tag';
-import Pagination from '../../components/elements/Pagination';
-import TextInput from '../../components/elements/TextInput';
 import BgSummaryCell from '../../components/clinic/BgSummaryCell';
 import PatientLastReviewed from '../../components/clinic/PatientLastReviewed';
 import TideDashboardConfigForm, { validateTideConfig } from '../../components/clinic/TideDashboardConfigForm';
 import RpmReportConfigForm, { exportRpmReport } from '../../components/clinic/RpmReportConfigForm';
-import PopoverMenu from '../../components/elements/PopoverMenu';
-import PopoverLabel from '../../components/elements/PopoverLabel';
-import Popover from '../../components/elements/Popover';
 import DataInIcon from '../../core/icons/DataInIcon.svg';
 import SendEmailIcon from '../../core/icons/SendEmailIcon.svg';
 import utils from '../../core/utils';
 import LimitReached from './images/LimitReached.svg';
 import ClearFilterButtons, { PATIENT_QUERY_STATE } from './components/ClearFilterButtons';
 import ExportDropdown from './components/ExportDropdown';
-
-import {
-  Dialog,
-  DialogTitle,
-  DialogContent,
-  DialogActions,
-} from '../../components/elements/Dialog';
 
 import { useToasts } from '../../providers/ToastProvider';
 import * as actions from '../../redux/actions';
@@ -106,10 +104,8 @@ import {
 } from '../../core/clinicUtils';
 
 import { DIABETES_TYPES, MGDL_UNITS, MMOLL_UNITS, URL_TIDEPOOL_PLUS_PLANS } from '../../core/constants';
-import baseTheme, { borders, radii, colors, space } from '../../themes/baseTheme';
-import PopoverElement from '../../components/elements/PopoverElement';
+import baseTheme, { borders, radii, colors, space } from '@tidepool/design-system/theme';
 import DataConnectionsDialog from '../../components/datasources/DataConnectionsDialog';
-import colorPalette from '../../themes/colorPalette';
 import noop from 'lodash/noop';
 import { getGlycemicRangesPreset } from '../../core/glycemicRangesUtils';
 

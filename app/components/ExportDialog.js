@@ -9,10 +9,17 @@ import noop from 'lodash/noop';
 import { Flex, Box, Text } from 'theme-ui';
 import moment from 'moment-timezone';
 
-import Button from './elements/Button';
+import {
+  Button,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
+  MediumTitle,
+  Caption,
+  Body0,
+} from '@tidepool/design-system';
 import DateRangePicker from './elements/DateRangePicker';
-import { Dialog, DialogActions, DialogContent, DialogTitle } from './elements/Dialog';
-import { MediumTitle, Caption, Body0 } from './elements/FontStyles';
 import { MGDL_UNITS, MMOLL_UNITS } from '../core/constants';
 
 const DAYS_OPTIONS = [14, 30, 90];

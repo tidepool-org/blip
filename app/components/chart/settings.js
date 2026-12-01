@@ -24,25 +24,26 @@ import {
 import {
   DialogContent,
   DialogActions,
-} from '../../components/elements/Dialog';
+  Button,
+  Popover,
+  PopoverLabel,
+  RadioGroup,
+  Icon,
+  Card,
+  Body1,
+  MediumTitle,
+} from '@tidepool/design-system';
 
 import * as viz from '@tidepool/viz';
 const PumpSettingsContainer = viz.containers.PumpSettingsContainer;
 const { deviceName, getDeviceName } = viz.utils.settings;
 
 import Header from './header';
-import Button from '../elements/Button';
-import Popover from '../elements/Popover';
-import PopoverLabel from '../elements/PopoverLabel';
-import RadioGroup from '../../components/elements/RadioGroup';
 import { clinicPatientFromAccountInfo } from '../../core/personutils';
-import Icon from '../elements/Icon';
 import { useSelector } from 'react-redux';
 import DataConnections from '../../components/datasources/DataConnections';
 import DataConnectionsBanner from '../../components/elements/Card/Banners/DataConnections.png';
 import DataConnectionsDialog from '../../components/datasources/DataConnectionsDialog';
-import Card from '../elements/Card';
-import { Body1, MediumTitle } from '../elements/FontStyles';
 import UploadLaunchDialog from '../UploadLaunchDialog';
 import { useGetLatestDatumTimeByUploadQuery } from '../../redux/features/latestDatum/latestDatumApi';
 import styled from '@emotion/styled';

@@ -2,7 +2,7 @@ import React from 'react';
 import { render, screen, within } from '@testing-library/react';
 import { ThemeProvider } from '@emotion/react';
 import { NoPatientMatch } from '@app/pages/smartonfhir/NoPatientMatch';
-import baseTheme from '@app/themes/baseTheme';
+import baseTheme from '@tidepool/design-system/theme';
 
 jest.mock('react-i18next', () => ({
   useTranslation: () => ({
@@ -16,11 +16,13 @@ jest.mock('@material-ui/icons/WarningRounded', () => {
   };
 });
 
-jest.mock('@app/components/elements/Icon', () => {
-  return function MockIcon({ children }) {
+jest.mock('@tidepool/design-system', () => ({
+  ...jest.requireActual('@tidepool/design-system'),
+  __esModule: true,
+  Icon: function MockIcon({ children }) {
     return <div data-testid="icon">{children}</div>;
-  };
-});
+  },
+}));
 
 describe('NoPatientMatch', () => {
   const renderWithProviders = (ui) => {

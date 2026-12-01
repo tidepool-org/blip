@@ -17,7 +17,7 @@ import { useFlags, useLDClient } from 'launchdarkly-react-client-sdk';
 import { useHistory, useLocation } from 'react-router-dom';
 import { useLocalStorage } from '../../../app/core/hooks';
 import TideDashboard from '../../../app/pages/dashboard/TideDashboard';
-import Popover from '../../../app/components/elements/Popover';
+import { Popover } from '@tidepool/design-system';
 import TideDashboardConfigForm from '../../../app/components/clinic/TideDashboardConfigForm';
 import DataConnections from '../../../app/components/datasources/DataConnections';
 import DataConnectionsDialog from '../../../app/components/datasources/DataConnectionsDialog';

@@ -10,22 +10,26 @@ import { isString, keys, memoize } from 'lodash';
 import Markdown from 'react-markdown';
 import InfoRoundedIcon from '@material-ui/icons/InfoRounded';
 
-import Button from '../../components/elements/Button';
-import Checkbox from '../../components/elements/Checkbox';
-import TextInput from '../../components/elements/TextInput';
-import { Body0, MediumTitle, Paragraph0, Paragraph1, Paragraph2, Subheading } from '../../components/elements/FontStyles';
-
 import {
+  Button,
+  Checkbox,
+  TextInput,
+  Body0,
+  MediumTitle,
+  Paragraph0,
+  Paragraph1,
+  Paragraph2,
+  Subheading,
   Dialog,
   DialogTitle,
   DialogContent,
   DialogActions,
-} from '../../components/elements/Dialog';
+  Pill,
+} from '@tidepool/design-system';
 
 import i18next from '../../core/language';
-import { colors, shadows } from '../../themes/baseTheme';
+import { colors, shadows } from '@tidepool/design-system/theme';
 import personUtils from '../../core/personutils';
-import Pill from '../../components/elements/Pill';
 
 import { DATA_DONATION_CONSENT_TYPE } from '../../core/constants';
 

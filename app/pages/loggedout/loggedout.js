@@ -3,8 +3,7 @@ import { withTranslation } from 'react-i18next';
 import { Box, Flex } from 'theme-ui';
 import { keycloak } from '../../keycloak';
 
-import Button from '../../components/elements/Button';
-import { Paragraph1, Paragraph2 } from '../../components/elements/FontStyles';
+import { Button, Paragraph1, Paragraph2 } from '@tidepool/design-system';
 import logoSrc from '../../components/navbar/images/tidepool-logo-408x46.png';
 let win = window;
 

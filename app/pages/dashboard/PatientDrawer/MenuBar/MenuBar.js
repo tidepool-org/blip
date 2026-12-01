@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { push } from 'connected-react-router';
 import { Flex, Box, Text } from 'theme-ui';
 import { colors as vizColors } from '@tidepool/viz';
-import Button from '../../../../components/elements/Button';
+import { Button } from '@tidepool/design-system';
 import moment from 'moment';
 import PatientLastReviewed from '../../../../components/clinic/PatientLastReviewed';
 import { useFlags } from 'launchdarkly-react-client-sdk';

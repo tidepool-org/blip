@@ -5,7 +5,7 @@ import { MemoryRouter } from 'react-router-dom';
 import configureStore from 'redux-mock-store';
 import { thunk } from 'redux-thunk';
 
-import baseTheme from '../app/themes/baseTheme';
+import baseTheme from '@tidepool/design-system/theme';
 import { SmartOnFhir } from '../app/pages/smartonfhir/smartonfhir';
 import MultiplePatientError from '../app/pages/smartonfhir/MultiplePatientError';
 import NoPatientMatch from '../app/pages/smartonfhir/NoPatientMatch';
@@ -19,7 +19,15 @@ const withTheme = (Story) => (
   </ThemeProvider>
 );
 
+// The page looks up the clinician's clinics and their settings before the patient.
+const mockClinicsApi = {
+  getClinicsForClinician: (clinicianId, options, callback) => callback(null, [{ clinic: { id: 'clinic1' } }]),
+  getEHRSettings: () => {},
+  getMRNSettings: () => {},
+};
+
 const mockApi = {
+  clinics: mockClinicsApi,
   patient: {
     getAll: () => {},
   },
@@ -67,6 +75,7 @@ export const Loading = {
         <MemoryRouter>
           <SmartOnFhir
             api={mockApi}
+            trackMetric={() => {}}
             fetchPatients={() => {}}
             push={() => {}}
             smartOnFhirData={{
@@ -119,6 +128,7 @@ export const Initializing = {
         <MemoryRouter>
           <SmartOnFhir
             api={mockApi}
+            trackMetric={() => {}}
             fetchPatients={() => {}}
             push={() => {}}
             smartOnFhirData={{
@@ -173,6 +183,7 @@ export const ErrorMissingCorrelationId = {
         <MemoryRouter>
           <SmartOnFhir
             api={mockApi}
+            trackMetric={() => {}}
             fetchPatients={() => {}}
             push={() => {}}
             smartOnFhirData={{
@@ -215,6 +226,7 @@ export const ErrorPatientInfoNotFound = {
         <MemoryRouter>
           <SmartOnFhir
             api={mockApi}
+            trackMetric={() => {}}
             fetchPatients={() => {}}
             push={() => {}}
             smartOnFhirData={{
@@ -261,6 +273,7 @@ export const ErrorMRNNotFound = {
         <MemoryRouter>
           <SmartOnFhir
             api={mockApi}
+            trackMetric={() => {}}
             fetchPatients={() => {}}
             push={() => {}}
             smartOnFhirData={{
@@ -294,6 +307,7 @@ export const ErrorNoPatientsFound = {
 
     // Create a mock api that simulates a patient not found situation
     const noPatientFoundMockApi = {
+      clinics: mockClinicsApi,
       patient: {
         getAll: (params, callback) => {
           // Return an empty array to simulate no patient found
@@ -326,6 +340,7 @@ export const ErrorNoPatientsFound = {
         <MemoryRouter>
           <SmartOnFhir
             api={noPatientFoundMockApi}
+            trackMetric={() => {}}
             fetchPatients={(api, params, callback) => {
               // This simulates the action creator, calling the API method
               api.patient.getAll(params, callback);
@@ -363,6 +378,7 @@ export const ErrorMultiplePatientsFound = {
 
     // Create a mock API that will return multiple patients to trigger the error
     const multiplePatientsMockApi = {
+      clinics: mockClinicsApi,
       patient: {
         getAll: (params, callback) => {
           // Return an array with multiple patient objects
@@ -379,6 +395,7 @@ export const ErrorMultiplePatientsFound = {
         <MemoryRouter>
           <SmartOnFhir
             api={multiplePatientsMockApi}
+            trackMetric={() => {}}
             fetchPatients={(api, params, callback) => {
               // This simulates the action creator, calling the API method
               api.patient.getAll(params, callback);
@@ -434,6 +451,7 @@ export const ErrorDOBNotFound = {
         <MemoryRouter>
           <SmartOnFhir
             api={mockApi}
+            trackMetric={() => {}}
             window={mockWindow}
           />
         </MemoryRouter>
@@ -466,6 +484,7 @@ export const ErrorInvalidPatientData = {
 
     // Create a mock API that returns patient data without proper ID
     const invalidPatientDataMockApi = {
+      clinics: mockClinicsApi,
       patient: {
         getAll: (params, callback) => {
           // Return a patient object without proper structure
@@ -479,6 +498,7 @@ export const ErrorInvalidPatientData = {
         <MemoryRouter>
           <SmartOnFhir
             api={invalidPatientDataMockApi}
+            trackMetric={() => {}}
             window={mockWindow}
           />
         </MemoryRouter>

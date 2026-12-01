@@ -11,13 +11,11 @@ import without from 'lodash/without';
 import { useFormik } from 'formik';
 import { Box, BoxProps } from 'theme-ui';
 
-import { TagList } from '../../components/elements/Tag';
-import RadioGroup from '../../components/elements/RadioGroup';
+import { TagList, RadioGroup, Body0, Body1, Caption } from '@tidepool/design-system';
 import { useLocalStorage } from '../../core/hooks';
 import { getCommonFormikFieldProps, getFieldError } from '../../core/forms';
 import { tideDashboardConfigSchema as validationSchema, summaryPeriodOptions, tideDashboardLastDataFilterOptions } from '../../core/clinicUtils';
-import { Body0, Body1, Caption } from '../../components/elements/FontStyles';
-import { borders } from '../../themes/baseTheme';
+import { borders } from '@tidepool/design-system/theme';
 import { push } from 'connected-react-router';
 import SelectTags from './PatientForm/SelectTags';
 

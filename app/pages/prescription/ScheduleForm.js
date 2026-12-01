@@ -15,10 +15,7 @@ import { getFieldError, getThresholdWarning, onChangeWithDependantFields } from 
 import { useFieldArray } from '../../core/hooks';
 import i18next from '../../core/language';
 import utils from '../../core/utils';
-import TextInput from '../../components/elements/TextInput';
-import Icon from '../../components/elements/Icon';
-import Button from '../../components/elements/Button';
-import Select from '../../components/elements/Select';
+import { TextInput, Icon, Button, Select } from '@tidepool/design-system';
 import { MS_IN_MIN, MS_IN_DAY } from '../../core/constants';
 import { convertMsPer24ToTimeString, convertTimeStringToMsPer24 } from '../../core/datetime';
 import { inlineInputStyles } from './prescriptionFormStyles';

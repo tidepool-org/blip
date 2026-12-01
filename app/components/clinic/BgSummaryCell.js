@@ -10,7 +10,7 @@ const { bankersRound } = vizUtils.stat;
 
 import { MGDL_PER_MMOLL, MGDL_UNITS } from '../../core/constants';
 import BgRangeSummary from './BgRangeSummary';
-import PopoverLabel from '../elements/PopoverLabel';
+import { PopoverLabel } from '@tidepool/design-system';
 import InfoOutlinedIcon from '@material-ui/icons/InfoOutlined';
 import { DEFAULT_GLYCEMIC_RANGES, getGlycemicRangesPreset } from '../../core/glycemicRangesUtils';
 

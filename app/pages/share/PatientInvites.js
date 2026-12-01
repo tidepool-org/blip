@@ -18,26 +18,23 @@ import RefreshRoundedIcon from '@material-ui/icons/RefreshRounded';
 import {
   MediumTitle,
   Body1,
-} from '../../components/elements/FontStyles';
-
-import Button from '../../components/elements/Button';
-import Table from '../../components/elements/Table';
-import Pagination from '../../components/elements/Pagination';
-import TextInput from '../../components/elements/TextInput';
-import PatientForm from '../../components/clinic/PatientForm';
-
-import {
+  Button,
+  Table,
+  Pagination,
+  TextInput,
   Dialog,
   DialogTitle,
   DialogContent,
   DialogActions,
-} from '../../components/elements/Dialog';
+} from '@tidepool/design-system';
+
+import PatientForm from '../../components/clinic/PatientForm';
 
 import { useToasts } from '../../providers/ToastProvider';
 import * as actions from '../../redux/actions';
 import { useIsFirstRender } from '../../core/hooks';
 import { fieldsAreValid } from '../../core/forms';
-import { borders, colors } from '../../themes/baseTheme';
+import { borders, colors } from '@tidepool/design-system/theme';
 import { patientSchema as validationSchema } from '../../core/clinicUtils';
 import { clinicPatientFromPatientInvite } from '../../core/personutils';
 

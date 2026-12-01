@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 import ChangeMindImage from './Images/changeMindImage.svg';
 import FuelingNextGenImage from './Images/fuelingNextGenImage.svg';
-import { SlideShow, SlideShowItem } from '.';
+import { SlideShow, SlideShowItem } from '@tidepool/design-system';
 
 function DataDonationSlideShow() {
   const { t } = useTranslation();

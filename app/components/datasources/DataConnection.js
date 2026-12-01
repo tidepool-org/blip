@@ -2,10 +2,8 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { Box, Flex, FlexProps } from 'theme-ui';
 
-import { default as baseTheme, colors, radii } from '../../themes/baseTheme';
-import Icon from '../elements/Icon';
-import Button from '../elements/Button';
-import { Body0, Body1 } from '../elements/FontStyles';
+import { default as baseTheme, colors, radii } from '@tidepool/design-system/theme';
+import { Icon, Button, Body0, Body1 } from '@tidepool/design-system';
 import { colors as vizColors } from '@tidepool/viz';
 
 export function DataConnection(props) {

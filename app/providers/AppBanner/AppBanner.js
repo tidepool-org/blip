@@ -1,5 +1,5 @@
 import React, { useCallback, useContext, useEffect, useState } from 'react';
-import Banner from '../../components/elements/Banner';
+import { Banner } from '@tidepool/design-system';
 import { useDispatch, useSelector } from 'react-redux';
 import { isFunction, noop } from 'lodash';
 import { AppBannerContext, CLICKED_BANNER_ACTION, DISMISSED_BANNER_ACTION, SEEN_BANNER_ACTION } from './AppBannerProvider';

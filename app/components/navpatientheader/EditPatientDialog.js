@@ -3,9 +3,14 @@ import { useSelector, useDispatch } from 'react-redux';
 import { useIsFirstRender, usePrevious } from '../../core/hooks';
 import { useTranslation } from 'react-i18next';
 import { selectClinicPatient, selectIsSmartOnFhirMode } from '../../core/selectors';
-import { Dialog, DialogActions, DialogContent, DialogTitle } from '../elements/Dialog';
-import { MediumTitle } from '../elements/FontStyles';
-import Button from '../elements/Button';
+import {
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
+  MediumTitle,
+  Button,
+} from '@tidepool/design-system';
 import PatientForm from '../clinic/PatientForm';
 import noop from 'lodash/noop';
 import keys from 'lodash/keys';

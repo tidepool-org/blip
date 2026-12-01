@@ -32,9 +32,8 @@ import DeviceSelection from './deviceSelection';
 // tideline dependencies & plugins
 import tidelineBlip from 'tideline/plugins/blip';
 const chartBgLogFactory = tidelineBlip.twoweek;
-import Button from '../elements/Button';
-import Checkbox from '../elements/Checkbox';
-import { colors } from '../../themes/baseTheme';
+import { Button, Checkbox } from '@tidepool/design-system';
+import { colors } from '@tidepool/design-system/theme';
 
 import { components as vizComponents, utils as vizUtils } from '@tidepool/viz';
 const { ClipboardButton, Loader } = vizComponents;

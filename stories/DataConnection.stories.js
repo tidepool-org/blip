@@ -5,12 +5,12 @@ import moment from 'moment-timezone';
 import map from 'lodash/map';
 import noop from 'lodash/noop';
 
-import baseTheme from '../app/themes/baseTheme';
+import baseTheme from '@tidepool/design-system/theme';
 import { availableProviders, getDataConnectionProps } from '../app/components/datasources/DataConnections';
 import DataConnection from '../app/components/datasources/DataConnection';
 import PatientDetails from '../app/components/datasources/PatientDetails';
 import { Divider } from 'theme-ui';
-import { Subheading } from '../app/components/elements/FontStyles';
+import { Subheading } from '@tidepool/design-system';
 import personUtils from '../app/core/personutils';
 import { reduce } from 'lodash';
 

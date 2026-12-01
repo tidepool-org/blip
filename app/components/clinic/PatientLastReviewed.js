@@ -9,8 +9,7 @@ import { utils as vizUtils } from '@tidepool/viz';
 import get from 'lodash/get';
 import upperFirst from 'lodash/upperFirst';
 
-import HoverButton from '../elements/HoverButton';
-import Icon from '../elements/Icon';
+import { HoverButton, Icon } from '@tidepool/design-system';
 import i18next from '../../core/language';
 import * as actions from '../../redux/actions';
 import { useIsFirstRender } from '../../core/hooks';

@@ -8,16 +8,18 @@ import noop from 'lodash/noop';
 import { Flex, Box } from 'theme-ui';
 import moment from 'moment-timezone';
 
-import Button from './elements/Button';
 import {
+  Button,
   Dialog,
   DialogActions,
   DialogContent,
   DialogTitle,
-} from './elements/Dialog';
-import { MediumTitle, Caption, Body1 } from './elements/FontStyles';
+  MediumTitle,
+  Caption,
+  Body1,
+} from '@tidepool/design-system';
 import i18next from '../core/language';
-import { breakpoints } from '../themes/baseTheme';
+import { breakpoints } from '@tidepool/design-system/theme';
 import { DesktopOnly } from './mediaqueries';
 import { utils as vizUtils } from '@tidepool/viz';
 import PartialDaysTooltip from './PartialDaysTooltip';

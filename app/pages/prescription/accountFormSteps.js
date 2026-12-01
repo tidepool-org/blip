@@ -7,9 +7,7 @@ import get from 'lodash/get';
 
 import { getFieldError } from '../../core/forms';
 import { useInitialFocusedInput } from '../../core/hooks';
-import RadioGroup from '../../components/elements/RadioGroup';
-import TextInput from '../../components/elements/TextInput';
-import { Caption, Headline } from '../../components/elements/FontStyles';
+import { RadioGroup, TextInput, Caption, Headline } from '@tidepool/design-system';
 import { dateRegex, typeOptions } from './prescriptionFormConstants';
 import { fieldsetStyles, condensedInputStyles } from './prescriptionFormStyles';
 

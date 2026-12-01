@@ -12,9 +12,7 @@ import SettingsRoundedIcon from '@material-ui/icons/SettingsRounded';
 import WarningRoundedIcon from '@material-ui/icons/WarningRounded';
 import { components as vizComponents } from '@tidepool/viz';
 
-import Button from '../elements/Button';
-import Icon from '../elements/Icon';
-import Pill from '../elements/Pill';
+import { Button, Icon, Pill } from '@tidepool/design-system';
 import { URL_TIDEPOOL_PLUS_PLANS } from '../../core/constants';
 import { max } from 'lodash';
 

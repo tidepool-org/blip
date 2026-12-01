@@ -3,7 +3,7 @@ import { Provider } from 'react-redux';
 import { ConnectedRouter } from 'connected-react-router';
 import { ThemeProvider } from '@emotion/react';
 
-import baseTheme from '../../themes/baseTheme';
+import baseTheme from '@tidepool/design-system/theme';
 import { history } from '../store/configureStore.prod';
 import { AppBannerProvider } from '../../providers/AppBanner/AppBannerProvider';
 import { ToastProvider } from '../../providers/ToastProvider';

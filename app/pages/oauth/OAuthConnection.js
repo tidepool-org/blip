@@ -10,9 +10,7 @@ import { Box, Flex, Divider, Image, Link } from 'theme-ui';
 import { components as vizComponents } from '@tidepool/viz';
 import utils from '../../core/utils';
 
-import Banner from '../../components/elements/Banner';
-import Button from '../../components/elements/Button';
-import { Title, Subheading, Body1 } from '../../components/elements/FontStyles';
+import { Banner, Button, Title, Subheading, Body1 } from '@tidepool/design-system';
 import { availableProviders, providers } from '../../components/datasources/DataConnections';
 import useRedirectOnCustodialMobileC2CSuccess from './useRedirectOnCustodialMobileC2CSuccess';
 import { URL_PRIVACY_POLICY } from '../../core/constants';

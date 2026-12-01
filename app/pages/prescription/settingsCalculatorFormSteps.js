@@ -9,11 +9,14 @@ import isEmpty from 'lodash/isEmpty';
 import { fieldsAreValid, getFieldError } from '../../core/forms';
 import { useInitialFocusedInput } from '../../core/hooks';
 import utils from '../../core/utils';
-import Button from '../../components/elements/Button';
-import RadioGroup from '../../components/elements/RadioGroup';
-import Select from '../../components/elements/Select';
-import TextInput from '../../components/elements/TextInput';
-import { Paragraph1, Headline } from '../../components/elements/FontStyles';
+import {
+  Button,
+  RadioGroup,
+  Select,
+  TextInput,
+  Paragraph1,
+  Headline,
+} from '@tidepool/design-system';
 import SettingsCalculatorResults from './SettingsCalculatorResults';
 
 import {

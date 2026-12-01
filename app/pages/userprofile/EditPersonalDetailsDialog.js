@@ -7,11 +7,16 @@ import _ from 'lodash';
 import { useFormik } from 'formik';
 import * as yup from 'yup';
 
-import { Dialog, DialogTitle, DialogContent, DialogActions } from '../../components/elements/Dialog';
-import TextInput from '../../components/elements/TextInput';
-import Select from '../../components/elements/Select';
-import Button from '../../components/elements/Button';
-import { MediumTitle } from '../../components/elements/FontStyles';
+import {
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+  TextInput,
+  Select,
+  Button,
+  MediumTitle,
+} from '@tidepool/design-system';
 import { useToasts } from '../../providers/ToastProvider';
 import { getCommonFormikFieldProps, addEmptyOption, fieldsAreValid } from '../../core/forms';
 import personUtils from '../../core/personutils';

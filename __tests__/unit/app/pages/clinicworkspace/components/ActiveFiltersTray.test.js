@@ -7,7 +7,7 @@ import { Provider } from 'react-redux';
 import { ThemeProvider } from 'theme-ui';
 import '@app/core/language';
 
-import theme from '@app/themes/baseTheme';
+import theme from '@tidepool/design-system/theme';
 import ActiveFiltersTray from '@app/pages/clinicworkspace/components/ActiveFiltersTray';
 import { defaultFilterState, SPECIAL_FILTER_STATES } from '@app/pages/clinicworkspace/useClinicPatientsFilters';
 

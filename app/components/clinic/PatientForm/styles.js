@@ -1,4 +1,4 @@
-import { colors } from '../../../themes/baseTheme';
+import { colors } from '@tidepool/design-system/theme';
 
 export const selectElementStyleOverrides = {
   placeholder: base => ({ ...base, fontSize: 14, color: colors.blueGreyMedium }),

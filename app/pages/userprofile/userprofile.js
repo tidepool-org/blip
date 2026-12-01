@@ -26,15 +26,13 @@ import OpenInNewRoundedIcon from '@material-ui/icons/OpenInNewRounded';
 import ReportProblemRoundedIcon from '@material-ui/icons/ReportProblemRounded';
 import InfoOutlinedIcon from '@material-ui/icons/InfoOutlined';
 
-import Button from '../../components/elements/Button';
-import Icon from '../../components/elements/Icon';
-import PopoverLabel from '../../components/elements/PopoverLabel';
+import { Button, Icon, PopoverLabel } from '@tidepool/design-system';
 import personUtils from '../../core/personutils';
 import { useGetMfaStatusQuery } from '../../redux/features/mfaStatus/mfaStatusApi';
 import { selectUser } from '../../core/selectors';
 import { roles as clinicRoles } from '../../core/clinicUtils';
 import { URL_SUPPORT_ACCOUNT_SETTINGS, URL_SUPPORT_RECOVERY_CODES } from '../../core/constants';
-import baseTheme from '../../themes/baseTheme';
+import baseTheme from '@tidepool/design-system/theme';
 import { redirectToKeycloakAction } from '../../keycloak';
 import { useToasts } from '../../providers/ToastProvider';
 import { usePrevious } from '../../core/hooks';

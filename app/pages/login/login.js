@@ -15,7 +15,7 @@ import { validateForm } from '../../core/validation';
 import LoginNav from '../../components/loginnav';
 import LoginLogo from '../../components/loginlogo/loginlogo';
 import SimpleForm from '../../components/simpleform';
-import Button from '../../components/elements/Button';
+import { Button } from '@tidepool/design-system';
 import { components as vizComponents} from '@tidepool/viz';
 const { Loader } = vizComponents;
 import { keycloak } from '../../keycloak';

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Flex, Box } from 'theme-ui';
 import { useTranslation } from 'react-i18next';
-import { Body1 } from '../elements/FontStyles';
+import { Body1 } from '@tidepool/design-system';
 
 const bgClasses = [
   'veryLow',

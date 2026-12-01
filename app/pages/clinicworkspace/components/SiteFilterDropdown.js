@@ -20,18 +20,13 @@ import isEmpty from 'lodash/isEmpty';
 
 import { bindPopover, bindTrigger, usePopupState } from 'material-ui-popup-state/hooks';
 
-import Button from '../../../components/elements/Button';
-import Icon from '../../../components/elements/Icon';
-import Pill from '../../../components/elements/Pill';
-import Popover from '../../../components/elements/Popover';
-import Checkbox from '../../../components/elements/Checkbox';
+import { Button, Icon, Pill, Popover, Checkbox, TextInput } from '@tidepool/design-system';
 
-import { borders } from '../../../themes/baseTheme';
+import { borders } from '@tidepool/design-system/theme';
 
 import { SPECIAL_FILTER_STATES } from '../useClinicPatientsFilters';
 import useIsClinicAdmin from '../useIsClinicAdmin';
 import useClinicMetricsPageName from '../useClinicMetricsPageName';
-import TextInput from '../../../components/elements/TextInput';
 import styled from '@emotion/styled';
 
 const EditSitesAction = ({ onClick = noop }) => {

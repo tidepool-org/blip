@@ -21,22 +21,19 @@ import {
   Title,
   MediumTitle,
   Body1,
-} from '../../components/elements/FontStyles';
-import RadioGroup from '../../components/elements/RadioGroup';
-import Button from '../../components/elements/Button';
-import ClinicianPermissionsDialog from '../../components/clinic/ClinicianPermissionsDialog';
-import Checkbox from '../../components/elements/Checkbox';
-
-import {
+  RadioGroup,
+  Button,
+  Checkbox,
   Dialog,
   DialogTitle,
   DialogContent,
   DialogActions,
-} from '../../components/elements/Dialog';
+} from '@tidepool/design-system';
+import ClinicianPermissionsDialog from '../../components/clinic/ClinicianPermissionsDialog';
 
 import * as actions from '../../redux/actions';
 import { useToasts } from '../../providers/ToastProvider';
-import baseTheme from '../../themes/baseTheme';
+import baseTheme from '@tidepool/design-system/theme';
 import { useIsFirstRender } from '../../core/hooks';
 import { getCommonFormikFieldProps, fieldsAreValid } from '../../core/forms';
 import config from '../../config';

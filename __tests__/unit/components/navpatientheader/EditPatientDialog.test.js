@@ -7,7 +7,7 @@ import userEvent from '@testing-library/user-event';
 import configureStore from 'redux-mock-store';
 import { ThemeProvider } from 'theme-ui';
 import { utils as vizUtils } from '@tidepool/viz';
-import theme from '@app/themes/baseTheme';
+import theme from '@tidepool/design-system/theme';
 import EditPatientDialog from '@app/components/navpatientheader/EditPatientDialog';
 import { ToastProvider } from '@app/providers/ToastProvider';
 import { buildGlycemicRangesFromPreset } from '@app/core/glycemicRangesUtils';

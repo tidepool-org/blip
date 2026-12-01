@@ -29,20 +29,17 @@ import {
   Body1,
   Subheading,
   Paragraph1,
-} from '../../components/elements/FontStyles';
-
-import Button from '../../components/elements/Button';
-import NotificationIcon from '../../components/elements/NotificationIcon';
-
-import {
+  Button,
+  NotificationIcon,
   Dialog,
   DialogTitle,
   DialogContent,
   DialogActions,
-} from '../../components/elements/Dialog';
+} from '@tidepool/design-system';
+
 
 import { useToasts } from '../../providers/ToastProvider';
-import baseTheme from '../../themes/baseTheme';
+import baseTheme from '@tidepool/design-system/theme';
 import * as actions from '../../redux/actions';
 import { useIsFirstRender } from '../../core/hooks';
 import utils from '../../core/utils';

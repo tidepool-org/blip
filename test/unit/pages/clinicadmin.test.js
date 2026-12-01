@@ -87,7 +87,7 @@ describe('ClinicAdmin', () => {
   const getCells = (container) => container.querySelectorAll('#clinicianTable tbody td');
 
   const clickActionMenuItemById = (itemId) => {
-    const menuIcons = Array.from(document.querySelectorAll('[aria-label="info"]'));
+    const menuIcons = Array.from(document.querySelectorAll('[aria-label="more actions"]'));
 
     for (const icon of menuIcons) {
       fireEvent.click(icon);
@@ -485,7 +485,7 @@ describe('ClinicAdmin', () => {
       expect(view.container.querySelector('#clinicianTable')).to.exist;
       expect(getRows(view.container)).to.have.length(3);
       expect(getCells(view.container)).to.have.length(15);
-      expect(document.querySelectorAll('[aria-label="info"]')).to.have.length(3);
+      expect(document.querySelectorAll('[aria-label="more actions"]')).to.have.length(3);
     });
 
     context('logged in as the only clinic admin', () => {
@@ -495,7 +495,7 @@ describe('ClinicAdmin', () => {
       });
 
       it('should only allow editing clinician info within the "More" popover menu', () => {
-        const icon = document.querySelector('[aria-label="info"]');
+        const icon = document.querySelector('[aria-label="more actions"]');
         expect(icon).to.exist;
         fireEvent.click(icon);
 
@@ -505,7 +505,7 @@ describe('ClinicAdmin', () => {
     });
 
     it('should display menu when "More" icon is clicked', () => {
-      const firstMenuIcon = document.querySelector('[aria-label="info"]');
+      const firstMenuIcon = document.querySelector('[aria-label="more actions"]');
       expect(firstMenuIcon).to.exist;
       fireEvent.click(firstMenuIcon);
 

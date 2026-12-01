@@ -9,9 +9,7 @@ import { usePopupState, bindPopover, bindTrigger } from 'material-ui-popup-state
 import { colors as vizColors } from '@tidepool/viz';
 import personUtils from '../../../core/personutils';
 
-import Popover from '../../elements/Popover';
-import Button from '../../elements/Button';
-import Icon from '../../elements/Icon';
+import { Popover, Button, Icon } from '@tidepool/design-system';
 
 import SupervisedUserCircleRoundedIcon from '@material-ui/icons/SupervisedUserCircleRounded';
 import SettingsRoundedIcon from '@material-ui/icons/SettingsRounded';

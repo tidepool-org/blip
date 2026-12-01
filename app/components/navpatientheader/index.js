@@ -12,7 +12,7 @@ import UploadLaunchDialog from '../../components/UploadLaunchDialog';
 import EditPatientDialog from './EditPatientDialog';
 
 import { isClinicianAccount } from '../../core/personutils';
-import { breakpoints } from '../../themes/baseTheme';
+import { breakpoints } from '@tidepool/design-system/theme';
 import { DesktopOnly } from '../mediaqueries';
 import utils from '../../core/utils';
 

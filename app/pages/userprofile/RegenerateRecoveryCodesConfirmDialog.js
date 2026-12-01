@@ -3,9 +3,14 @@ import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import { Text } from 'theme-ui';
 
-import { Dialog, DialogTitle, DialogContent, DialogActions } from '../../components/elements/Dialog';
-import Button from '../../components/elements/Button';
-import { MediumTitle } from '../../components/elements/FontStyles';
+import {
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+  Button,
+  MediumTitle,
+} from '@tidepool/design-system';
 import { redirectToKeycloakAction } from '../../keycloak';
 
 export function RegenerateRecoveryCodesConfirmDialog({ open, onClose }) {

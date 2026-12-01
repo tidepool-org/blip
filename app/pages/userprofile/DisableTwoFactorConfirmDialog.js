@@ -4,11 +4,16 @@ import { useTranslation } from 'react-i18next';
 import { Flex, Text } from 'theme-ui';
 import ReportProblemRoundedIcon from '@material-ui/icons/ReportProblemRounded';
 
-import { Dialog, DialogTitle, DialogContent, DialogActions } from '../../components/elements/Dialog';
-import Button from '../../components/elements/Button';
-import Icon from '../../components/elements/Icon';
-import { MediumTitle } from '../../components/elements/FontStyles';
-import baseTheme from '../../themes/baseTheme';
+import {
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+  Button,
+  Icon,
+  MediumTitle,
+} from '@tidepool/design-system';
+import baseTheme from '@tidepool/design-system/theme';
 import { redirectToKeycloakAction } from '../../keycloak';
 
 export function DisableTwoFactorConfirmDialog({ open, onClose, credentialId }) {

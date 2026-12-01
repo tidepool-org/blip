@@ -3,7 +3,7 @@ import { Box, Flex } from 'theme-ui';
 import { useLocation } from 'react-router-dom';
 import { withTranslation } from 'react-i18next';
 
-import Button from '../../../components/elements/Button';
+import { Button } from '@tidepool/design-system';
 import viewIcon from '../../../core/icons/viewIcon.svg'
 import profileIcon from '../../../core/icons/profileIcon.svg'
 import shareIcon from '../../../core/icons/shareIcon.svg'

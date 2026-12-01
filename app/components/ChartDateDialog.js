@@ -5,15 +5,17 @@ import noop from 'lodash/noop';
 import { Box } from 'theme-ui';
 import moment from 'moment-timezone';
 
-import Button from './elements/Button';
-import DatePicker from './elements/DatePicker';
 import {
+  Button,
+  DatePicker,
   Dialog,
   DialogActions,
   DialogContent,
   DialogTitle,
-} from './elements/Dialog';
-import { MediumTitle, Caption, Body1 } from './elements/FontStyles';
+  MediumTitle,
+  Caption,
+  Body1,
+} from '@tidepool/design-system';
 import i18next from '../core/language';
 
 const t = i18next.t.bind(i18next);

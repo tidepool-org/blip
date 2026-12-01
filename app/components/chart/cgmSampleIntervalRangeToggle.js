@@ -7,7 +7,7 @@ import InfoOutlinedIcon from '@material-ui/icons/InfoOutlined';
 
 import { DEFAULT_CGM_SAMPLE_INTERVAL_RANGE, ONE_MINUTE_CGM_SAMPLE_INTERVAL_RANGE } from '../../core/constants';
 import { Box, Flex } from 'theme-ui';
-import Icon from '../elements/Icon';
+import { Icon } from '@tidepool/design-system';
 
 const { TwoOptionToggle, CgmSampleIntervalTooltip } = vizComponents;
 

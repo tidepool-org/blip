@@ -4,8 +4,8 @@ import moment from 'moment-timezone';
 import { action } from '@storybook/addon-actions';
 import { ThemeProvider } from '@emotion/react';
 
-import baseTheme from '../app/themes/baseTheme';
-import Button from '../app/components/elements/Button';
+import baseTheme from '@tidepool/design-system/theme';
+import { Button } from '@tidepool/design-system';
 import ChartDateRangeDialog from '../app/components/ChartDateRangeDialog';
 
 /* eslint-disable max-len */

@@ -11,21 +11,20 @@ import noop from 'lodash/noop';
 import reject from 'lodash/reject';
 
 import * as actions from '../../redux/actions';
-import Banner from './../../components/elements/Banner';
-import Button from './../../components/elements/Button';
-import { getCommonFormikFieldProps } from '../../core/forms';
-import { useInitialFocusedInput } from '../../core/hooks';
-import { patientSchema as validationSchema } from '../../core/clinicUtils';
-
 import {
+  Banner,
+  Button,
   Dialog,
   DialogActions,
   DialogContent,
   DialogTitle,
-} from '../../components/elements/Dialog';
+  MediumTitle,
+  TextInput,
+} from '@tidepool/design-system';
+import { getCommonFormikFieldProps } from '../../core/forms';
+import { useInitialFocusedInput } from '../../core/hooks';
+import { patientSchema as validationSchema } from '../../core/clinicUtils';
 
-import { MediumTitle } from '../../components/elements/FontStyles';
-import TextInput from '../../components/elements/TextInput';
 import { emptyValuesFilter, getFormValues } from '../../components/clinic/PatientForm';
 import api from '../../core/api';
 import i18next from '../../core/language';

@@ -25,24 +25,21 @@ import {
   MediumTitle,
   Body1,
   Body2,
-} from '../../components/elements/FontStyles';
-
-import Button from '../../components/elements/Button';
-import Table from '../../components/elements/Table';
-import Pagination from '../../components/elements/Pagination';
-import PopoverMenu from '../../components/elements/PopoverMenu';
-import Pill from '../../components/elements/Pill';
-
-import {
+  Button,
+  Table,
+  Pagination,
+  PopoverMenu,
+  Pill,
   Dialog,
   DialogTitle,
   DialogContent,
   DialogActions,
-} from '../../components/elements/Dialog';
+} from '@tidepool/design-system';
+
 
 import { useToasts } from '../../providers/ToastProvider';
 import personUtils from '../../core/personutils';
-import baseTheme, { colors } from '../../themes/baseTheme';
+import baseTheme, { colors } from '@tidepool/design-system/theme';
 import * as actions from '../../redux/actions';
 import { useIsFirstRender } from '../../core/hooks';
 import { selectPatientSharedAccounts } from '../../core/selectors';

@@ -5,7 +5,7 @@ import { colors as vizColors } from '@tidepool/viz';
 
 import ChevronLeftRoundedIcon from '@material-ui/icons/ChevronLeftRounded';
 
-import Button from '../elements/Button';
+import { Button } from '@tidepool/design-system';
 
 const Back = ({ t, onClick }) => {
   return (

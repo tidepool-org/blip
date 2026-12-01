@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { Flex, Text, FlexProps } from 'theme-ui';
 
-import { Body0, Body1 } from '../elements/FontStyles';
+import { Body0, Body1 } from '@tidepool/design-system';
 
 import i18next from '../../core/language';
 

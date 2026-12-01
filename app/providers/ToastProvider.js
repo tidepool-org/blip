@@ -1,7 +1,7 @@
 import React, { useCallback, useMemo } from 'react';
 import get from 'lodash/get';
 
-import Toast from '../components/elements/Toast';
+import { Toast } from '@tidepool/design-system';
 
 const ToastContext = React.createContext();
 

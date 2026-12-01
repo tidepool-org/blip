@@ -14,22 +14,19 @@ import {
   Title,
   MediumTitle,
   Body1,
-} from '../../components/elements/FontStyles';
-
-import RadioGroup from '../../components/elements/RadioGroup';
-import TextInput from '../../components/elements/TextInput';
-import Button from '../../components/elements/Button';
-import ClinicianPermissionsDialog from '../../components/clinic/ClinicianPermissionsDialog';
-import baseTheme from '../../themes/baseTheme';
-import * as actions from '../../redux/actions';
-import Checkbox from '../../components/elements/Checkbox';
-
-import {
+  RadioGroup,
+  TextInput,
+  Button,
+  Checkbox,
   Dialog,
   DialogTitle,
   DialogContent,
   DialogActions,
-} from '../../components/elements/Dialog';
+} from '@tidepool/design-system';
+
+import ClinicianPermissionsDialog from '../../components/clinic/ClinicianPermissionsDialog';
+import baseTheme from '@tidepool/design-system/theme';
+import * as actions from '../../redux/actions';
 
 import { useToasts } from '../../providers/ToastProvider';
 import { useIsFirstRender } from '../../core/hooks';

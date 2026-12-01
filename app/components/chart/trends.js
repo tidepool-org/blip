@@ -15,9 +15,8 @@ import SubNav from './trendssubnav';
 import Stats from './stats';
 import BgSourceToggle from './bgSourceToggle';
 import DeviceSelection from './deviceSelection';
-import Button from '../elements/Button';
-import Checkbox from '../elements/Checkbox';
-import { colors } from '../../themes/baseTheme';
+import { Button, Checkbox } from '@tidepool/design-system';
+import { colors } from '@tidepool/design-system/theme';
 
 import {
   components as vizComponents,

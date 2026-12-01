@@ -19,7 +19,7 @@ const { CHART_DATE_BOUND_FORMAT, getChartDateBoundFormat } = vizUtils.datetime;
 import { isMissingBasicsData } from '../../core/data';
 
 import Stats from './stats';
-import Button from '../elements/Button';
+import { Button } from '@tidepool/design-system';
 import BgSourceToggle from './bgSourceToggle';
 import Header from './header';
 import DeviceSelection from './deviceSelection';

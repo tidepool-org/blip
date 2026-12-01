@@ -6,7 +6,7 @@ import { push } from 'connected-react-router';
 import styled from '@emotion/styled';
 import { Box, Flex, Text } from 'theme-ui';
 import { Radio, Label } from 'theme-ui';
-import baseTheme from '../../themes/baseTheme';
+import baseTheme from '@tidepool/design-system/theme';
 import { useFormik } from 'formik';
 import filter from 'lodash/filter';
 import forEach from 'lodash/forEach';
@@ -21,12 +21,9 @@ import * as yup from 'yup';
 import InputMask from 'react-input-mask';
 import cx from 'classnames';
 
-import { Body1, Caption, Title } from '../../components/elements/FontStyles';
+import { Body1, Caption, Title, Button, TextInput, Checkbox } from '@tidepool/design-system';
 
 import { useToasts } from '../../providers/ToastProvider';
-import Button from '../../components/elements/Button';
-import TextInput from '../../components/elements/TextInput';
-import Checkbox from '../../components/elements/Checkbox';
 import * as actions from '../../redux/actions';
 import personUtils from '../../core/personutils';
 import { getCommonFormikFieldProps, fieldsAreValid } from '../../core/forms';

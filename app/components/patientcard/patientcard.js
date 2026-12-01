@@ -30,9 +30,9 @@ import {
   DialogTitle,
   DialogContent,
   DialogActions,
-} from '../elements/Dialog';
-import { Body1 } from '../elements/FontStyles';
-import Button from '../elements/Button';
+  Body1,
+  Button,
+} from '@tidepool/design-system';
 
 var PatientCard = withTranslation()(class extends React.Component {
   static propTypes = {

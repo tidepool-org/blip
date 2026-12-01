@@ -12,8 +12,8 @@ import {
   bindPopover,
 } from 'material-ui-popup-state/hooks';
 
-import Popover from '../elements/Popover';
-import { space, shadows, radii } from '../../themes/baseTheme';
+import { Popover } from '@tidepool/design-system';
+import { space, shadows, radii } from '@tidepool/design-system/theme';
 
 import { utils as vizUtils } from '@tidepool/viz';
 const { formatStatsPercentage, reconcileTIRPercentages } = vizUtils.stat;

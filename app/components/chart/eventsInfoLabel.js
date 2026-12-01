@@ -5,8 +5,7 @@ import InfoOutlinedIcon from '@material-ui/icons/InfoOutlined';
 import { useTranslation } from 'react-i18next';
 
 import { Box, Flex } from 'theme-ui';
-import Icon from '../elements/Icon';
-import { Body1 } from '../elements/FontStyles';
+import { Icon, Body1 } from '@tidepool/design-system';
 
 const { EventsInfoTooltip } = vizComponents;
 

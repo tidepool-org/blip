@@ -44,22 +44,25 @@ import Stats from '../../components/chart/stats';
 import { bgLog as BgLog } from '../../components/chart';
 import { settings as Settings } from '../../components/chart';
 import UploadLaunchDialog from '../../components/UploadLaunchDialog';
-import baseTheme from '../../themes/baseTheme';
+import baseTheme from '@tidepool/design-system/theme';
 import { DesktopOnly, MobileOnly } from '../../components/mediaqueries';
 
 import Messages from '../../components/messages';
 import ChartDateRangeDialog from '../../components/ChartDateRangeDialog';
 import ChartDateDialog from '../../components/ChartDateDialog';
 import ExportDialog from '../../components/ExportDialog';
-import Button from '../../components/elements/Button';
+import {
+  Button,
+  Checkbox,
+  PopoverLabel,
+  Paragraph1,
+  Paragraph2,
+  Card,
+} from '@tidepool/design-system';
 
 import ToastContext from '../../providers/ToastProvider';
 
 import { Box, Flex, Grid, Link } from 'theme-ui';
-import Checkbox from '../../components/elements/Checkbox';
-import PopoverLabel from '../../components/elements/PopoverLabel';
-import { Paragraph1, Paragraph2 } from '../../components/elements/FontStyles';
-import Card from '../../components/elements/Card';
 import UploaderBanner from '../../components/elements/Card/Banners/Uploader.png';
 import ShareBanner from '../../components/elements/Card/Banners/Share.png';
 import DataConnectionsBanner from '../../components/elements/Card/Banners/DataConnections.png';

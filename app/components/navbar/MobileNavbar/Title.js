@@ -1,12 +1,12 @@
 import React from 'react';
 import _ from 'lodash';
 import { Box, Flex } from 'theme-ui';
-import Icon from '../../elements/Icon';
+import { Icon } from '@tidepool/design-system';
 import { useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import { getFinalSlug } from '../../../core/navutils';
-import { fontWeights } from '../../../themes/baseTheme';
+import { fontWeights } from '@tidepool/design-system/theme';
 import shareIcon from '../../../core/icons/shareIcon.svg';
 import viewIcon from '../../../core/icons/viewIcon.svg';
 import devicesIcon from '../../../core/icons/devicesIcon.svg';

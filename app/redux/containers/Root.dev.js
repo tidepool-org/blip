@@ -6,7 +6,7 @@ import { KeycloakWrapper } from '../../keycloak';
 import { CacheProvider } from '@emotion/react'
 import createCache from '@emotion/cache'
 
-import baseTheme from '../../themes/baseTheme';
+import baseTheme from '@tidepool/design-system/theme';
 import { history } from '../store/configureStore.dev';
 import { ToastProvider } from '../../providers/ToastProvider';
 import { AppBannerProvider } from '../../providers/AppBanner/AppBannerProvider';

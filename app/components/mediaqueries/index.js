@@ -1,7 +1,7 @@
 import React from 'react';
 
 import styled from '@emotion/styled';
-import { breakpoints } from '../../themes/baseTheme';
+import { breakpoints } from '@tidepool/design-system/theme';
 import { Box } from 'theme-ui';
 
 const DEFAULT_MOBILE_BREAKPOINT = breakpoints[1];

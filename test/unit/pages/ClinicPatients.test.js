@@ -1093,7 +1093,7 @@ describe('ClinicPatients', () => {
       });
 
       it('should display menu when "More" icon is clicked', async () => {
-        const moreMenuIcon = container.querySelectorAll('[aria-label="info"]')[0];
+        const moreMenuIcon = container.querySelectorAll('[aria-label="more actions"]')[0];
         expect(moreMenuIcon).to.exist;
         fireEvent.click(moreMenuIcon);
         await waitFor(() => {
@@ -1108,7 +1108,7 @@ describe('ClinicPatients', () => {
         expect(rows.length).to.equal(3); // header row + 2 invites
 
         // Open the more menu to expose the edit button
-        const moreMenuIcon = rows[2].querySelector('[aria-label="info"]');
+        const moreMenuIcon = rows[2].querySelector('[aria-label="more actions"]');
         expect(moreMenuIcon).to.exist;
         fireEvent.click(moreMenuIcon);
         await waitFor(() => expect(document.querySelector('#action-menu-patient2')).to.exist);
@@ -1185,7 +1185,7 @@ describe('ClinicPatients', () => {
         expect(rows.length).to.equal(3); // header row + 2 invites
 
         // Open the more menu to expose the edit button
-        const moreMenuIcon = rows[1].querySelector('[aria-label="info"]');
+        const moreMenuIcon = rows[1].querySelector('[aria-label="more actions"]');
         expect(moreMenuIcon).to.exist;
         fireEvent.click(moreMenuIcon);
         await waitFor(() => expect(document.querySelector('#action-menu-patient1')).to.exist);
@@ -1261,7 +1261,7 @@ describe('ClinicPatients', () => {
         expect(rows.length).to.equal(3); // header row + 2 invites
 
         // Open the more menu to expose the data connections button
-        const moreMenuIcon = rows[2].querySelector('[aria-label="info"]');
+        const moreMenuIcon = rows[2].querySelector('[aria-label="more actions"]');
         expect(moreMenuIcon).to.exist;
         fireEvent.click(moreMenuIcon);
         await waitFor(() => expect(document.querySelector('#action-menu-patient2')).to.exist);
@@ -1282,7 +1282,7 @@ describe('ClinicPatients', () => {
         expect(rows.length).to.equal(3); // header row + 2 invites
 
         // Open the more menu to expose the remove button
-        const moreMenuIcon = rows[1].querySelector('[aria-label="info"]');
+        const moreMenuIcon = rows[1].querySelector('[aria-label="more actions"]');
         expect(moreMenuIcon).to.exist;
         fireEvent.click(moreMenuIcon);
         await waitFor(() => expect(document.querySelector('#action-menu-patient1')).to.exist);
@@ -1838,7 +1838,7 @@ describe('ClinicPatients', () => {
           expect(dataRows.length).to.equal(5);
 
           // No reminder action for a custodial account - open patient1 menu and verify no send reminder option
-          const patient1MenuIcon = dataRows[0].querySelector('[aria-label="info"]');
+          const patient1MenuIcon = dataRows[0].querySelector('[aria-label="more actions"]');
           fireEvent.click(patient1MenuIcon);
           await waitFor(() => expect(document.querySelector('#action-menu-patient1')).to.exist);
           expect(document.querySelector('button#send-upload-reminder-patient1')).to.be.null;
@@ -1846,7 +1846,7 @@ describe('ClinicPatients', () => {
           fireEvent.click(patient1MenuIcon);
 
           // Fully claimed account - open patient2 menu
-          const patient2MenuIcon = dataRows[1].querySelector('[aria-label="info"]');
+          const patient2MenuIcon = dataRows[1].querySelector('[aria-label="more actions"]');
           fireEvent.click(patient2MenuIcon);
           await waitFor(() => expect(document.querySelector('#action-menu-patient2')).to.exist);
 

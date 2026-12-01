@@ -8,7 +8,7 @@ import { getFinalSlug } from '../../../core/navutils';
 import { getButtonStyleProps, isDataView } from './menuOptionHelpers';
 import { selectPermsOfLoggedInUser } from '../../../core/selectors';
 
-import Button from '../../elements/Button';
+import { Button } from '@tidepool/design-system';
 import viewIcon from '../../../core/icons/viewIcon.svg';
 import profileIcon from '../../../core/icons/profileIcon.svg';
 import uploadIcon from '../../../core/icons/uploadIcon.svg';

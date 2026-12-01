@@ -20,22 +20,19 @@ import {
   Title,
   MediumTitle,
   Body1,
-} from '../../components/elements/FontStyles';
-
-import Button from '../../components/elements/Button';
-import Icon from '../../components/elements/Icon';
-import Table from '../../components/elements/Table';
-import Pagination from '../../components/elements/Pagination';
-import TextInput from '../../components/elements/TextInput';
-import PatientForm from '../../components/clinic/PatientForm';
-import PopoverMenu from '../../components/elements/PopoverMenu';
-
-import {
+  Button,
+  Icon,
+  Table,
+  Pagination,
+  TextInput,
+  PopoverMenu,
   Dialog,
   DialogTitle,
   DialogContent,
   DialogActions,
-} from '../../components/elements/Dialog';
+} from '@tidepool/design-system';
+
+import PatientForm from '../../components/clinic/PatientForm';
 
 import { useToasts } from '../../providers/ToastProvider';
 import * as actions from '../../redux/actions';
@@ -43,7 +40,7 @@ import { useIsFirstRender } from '../../core/hooks';
 import { fieldsAreValid } from '../../core/forms';
 import { patientSchema as validationSchema } from '../../core/clinicUtils';
 import { clinicPatientFromAccountInfo } from '../../core/personutils';
-import baseTheme from '../../themes/baseTheme';
+import baseTheme from '@tidepool/design-system/theme';
 
 const { Loader } = vizComponents;
 

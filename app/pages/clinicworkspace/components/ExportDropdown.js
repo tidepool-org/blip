@@ -9,8 +9,7 @@ import ViewQuiltOutlinedIcon from '@material-ui/icons/ViewQuiltOutlined';
 
 import { bindPopover, bindTrigger, usePopupState } from 'material-ui-popup-state/hooks';
 
-import Button from '../../../components/elements/Button';
-import Popover from '../../../components/elements/Popover';
+import { Button, Popover } from '@tidepool/design-system';
 import PatientListIcon from '../../../core/icons/PatientListIcon.svg';
 import { trackMetric } from '../../../core/metricUtils';
 import utils from '../../../core/utils';

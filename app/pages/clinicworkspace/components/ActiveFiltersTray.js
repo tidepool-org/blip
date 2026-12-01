@@ -13,9 +13,9 @@ import find from 'lodash/find';
 import isEqual from 'lodash/isEqual';
 import noop from 'lodash/noop';
 
-import Icon from '../../../components/elements/Icon';
+import { Icon } from '@tidepool/design-system';
 import utils from '../../../core/utils';
-import { transitions } from '../../../themes/baseTheme';
+import { transitions } from '@tidepool/design-system/theme';
 import { SPECIAL_FILTER_STATES } from '../useClinicPatientsFilters';
 
 const usePrimaryChips = (activeFilters) => {

@@ -7,10 +7,9 @@ import DateRangeRoundedIcon from '@material-ui/icons/DateRangeRounded';
 import PrintRoundedIcon from '@material-ui/icons/PrintRounded';
 import GetAppIcon from '@material-ui/icons/GetApp';
 import { colors as vizColors } from '@tidepool/viz';
-import Button from '../elements/Button';
+import { Button, Icon } from '@tidepool/design-system';
 import { DesktopOnly, MobileOnly } from '../mediaqueries';
 
-import Icon from '../elements/Icon';
 import { Box } from 'theme-ui';
 
 const Header = withTranslation()(class Header extends Component {

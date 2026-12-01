@@ -24,11 +24,9 @@ import {
   bindTrigger,
 } from 'material-ui-popup-state/hooks';
 
-import Button from '../../elements/Button';
-import Popover from '../../elements/Popover';
-import NotificationIcon from '../../elements/NotificationIcon';
+import { Button, Popover, NotificationIcon } from '@tidepool/design-system';
 import personUtils from '../../../core/personutils';
-import { borders, colors, space } from '../../../themes/baseTheme';
+import { borders, colors, space } from '@tidepool/design-system/theme';
 import { selectIsSmartOnFhirMode } from '../../../core/selectors';
 
 export const NavigationMenu = props => {

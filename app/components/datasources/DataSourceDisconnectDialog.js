@@ -4,17 +4,17 @@ import { withTranslation } from 'react-i18next';
 import { Box, Flex, Text } from 'theme-ui';
 import InfoRoundedIcon from '@material-ui/icons/InfoRounded';
 
-import Button from '../elements/Button';
-import baseTheme from '../../themes/baseTheme';
-import { MediumTitle, Paragraph1 } from '../elements/FontStyles';
-import Icon from '../elements/Icon';
-
 import {
+  Button,
+  MediumTitle,
+  Paragraph1,
+  Icon,
   Dialog,
   DialogTitle,
   DialogContent,
   DialogActions,
-} from '../elements/Dialog';
+} from '@tidepool/design-system';
+import baseTheme from '@tidepool/design-system/theme';
 
 export const DataSourceDisconnectDialog = (props) => {
   const { t, onClose, onConfirm, open, disconnectInstructions = {} } = props;

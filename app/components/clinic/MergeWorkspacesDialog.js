@@ -9,14 +9,23 @@ import ArrowForwardRoundedIcon from '@material-ui/icons/ArrowForwardRounded';
 import GetAppRoundedIcon from '@material-ui/icons/GetAppRounded';
 import { Box, Flex, Label, Link, Text } from 'theme-ui';
 
-import Button from '../elements/Button';
-import Icon from '../elements/Icon';
-import Pill from '../elements/Pill';
-import { Body1, Caption, MediumTitle, Subheading } from '../elements/FontStyles';
-import { Dialog, DialogTitle, DialogContent, DialogActions, DIALOG_FULL_SCREEN_QUERY as mobile } from '../elements/Dialog';
+import {
+  Button,
+  Icon,
+  Pill,
+  Body1,
+  Caption,
+  MediumTitle,
+  Subheading,
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+  DIALOG_FULL_SCREEN_QUERY as mobile,
+} from '@tidepool/design-system';
 import MergeWorkspacesConfirmDialog from './MergeWorkspacesConfirmDialog';
 import { selectElementStyleOverrides } from './PatientForm/styles';
-import { colors } from '../../themes/baseTheme';
+import { colors } from '@tidepool/design-system/theme';
 import { clinicPatientTagSchema, clinicSiteSchema, maxClinicPatientTags } from '../../core/clinicUtils';
 import { URL_MERGE_WORKSPACES_INFO } from '../../core/constants';
 import utils from '../../core/utils';

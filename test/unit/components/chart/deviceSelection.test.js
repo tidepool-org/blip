@@ -12,9 +12,10 @@ import { render, fireEvent, screen } from '@testing-library/react';
 
 import DeviceSelection from '../../../../app/components/chart/deviceSelection';
 
-jest.mock('../../../../app/components/elements/Accordion', () => ({
+jest.mock('@tidepool/design-system', () => ({
+  ...jest.requireActual('@tidepool/design-system'),
   __esModule: true,
-  default: ({ header, children, onChange }) => (
+  Accordion: ({ header, children, onChange }) => (
     <div>
       <div data-testid="accordion-header">{header}</div>
       <button type="button" data-testid="accordion-toggle" onClick={(e) => onChange(e, true)}>
@@ -26,11 +27,7 @@ jest.mock('../../../../app/components/elements/Accordion', () => ({
       <div>{children}</div>
     </div>
   ),
-}));
-
-jest.mock('../../../../app/components/elements/Checkbox', () => ({
-  __esModule: true,
-  default: ({ checked, onChange, value, name, label }) => (
+  Checkbox: ({ checked, onChange, value, name, label }) => (
     <label>
       <input
         type="checkbox"

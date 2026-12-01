@@ -3,15 +3,16 @@ import PropTypes from 'prop-types';
 import { withTranslation } from 'react-i18next';
 import { Box, Text } from 'theme-ui';
 
-import Button from '../../components/elements/Button';
-import { MediumTitle, Paragraph0, Paragraph1 } from '../../components/elements/FontStyles';
-
 import {
+  Button,
+  MediumTitle,
+  Paragraph0,
+  Paragraph1,
   Dialog,
   DialogTitle,
   DialogContent,
   DialogActions,
-} from '../../components/elements/Dialog';
+} from '@tidepool/design-system';
 
 export const DataDonationRevokeConsentDialog = (props) => {
   const { t, onClose, onConfirm, open, processing } = props;

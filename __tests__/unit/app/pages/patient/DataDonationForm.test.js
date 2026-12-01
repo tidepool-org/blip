@@ -52,9 +52,10 @@ jest.mock('../../../../../app/components/elements/SlideShow', () => ({
   DataDonationSlideShow: () => <div data-testid="slideshow">Data Donation SlideShow</div>
 }));
 
-jest.mock('../../../../../app/components/elements/Pill', () => ({
+jest.mock('@tidepool/design-system', () => ({
+  ...jest.requireActual('@tidepool/design-system'),
   __esModule: true,
-  default: ({ text, label }) => (
+  Pill: ({ text, label }) => (
     <div data-testid="success-pill" aria-label={label}>{text}</div>
   )
 }));

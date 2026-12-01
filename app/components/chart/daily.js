@@ -28,7 +28,7 @@ import { Box, Flex } from 'theme-ui';
 import Stats from './stats';
 import BgSourceToggle from './bgSourceToggle';
 import DeviceSelection from './deviceSelection';
-import Button from '../elements/Button';
+import { Button } from '@tidepool/design-system';
 
 // tideline dependencies & plugins
 import tidelineBlip from 'tideline/plugins/blip';

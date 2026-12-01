@@ -14,11 +14,13 @@ jest.mock('@material-ui/icons/WarningRounded', () => {
   };
 });
 
-jest.mock('@app/components/elements/Icon', () => {
-  return function MockIcon({ children }) {
+jest.mock('@tidepool/design-system', () => ({
+  ...jest.requireActual('@tidepool/design-system'),
+  __esModule: true,
+  Icon: function MockIcon({ children }) {
     return <div data-testid="icon">{children}</div>;
-  };
-});
+  },
+}));
 
 describe('NoClinicsError', () => {
   it('should render without errors', () => {

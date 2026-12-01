@@ -9,10 +9,9 @@ import { utils as vizUtils, colors as vizColors } from '@tidepool/viz';
 const { GLYCEMIC_RANGES_PRESET, ADA_PREGNANCY_T1_BG_BOUNDS, ADA_GESTATIONAL_T2_BG_BOUNDS } = vizUtils.constants;
 import { Box, Flex } from 'theme-ui';
 import personUtils from '../../core/personutils';
-import baseTheme from '../../themes/baseTheme';
+import baseTheme from '@tidepool/design-system/theme';
 
-import Button from '../../components/elements/Button';
-import Icon from '../../components/elements/Icon';
+import { Button, Icon } from '@tidepool/design-system';
 import InfoRoundedIcon from '@material-ui/icons/InfoRounded';
 
 import pickBy from 'lodash/pickBy';

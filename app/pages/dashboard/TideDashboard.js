@@ -20,7 +20,24 @@ import values from 'lodash/values';
 import isNil from 'lodash/isNil';
 import noop from 'lodash/noop';
 import { Box, Flex, Text } from 'theme-ui';
-import PopoverLabel from '../../components/elements/PopoverLabel';
+import {
+  PopoverLabel,
+  MediumTitle,
+  Title,
+  Body1,
+  Button,
+  HoverButton,
+  Table,
+  TagList,
+  Popover,
+  PopoverMenu,
+  RadioGroup,
+  Pill,
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+} from '@tidepool/design-system';
 import ArrowUpwardIcon from '@material-ui/icons/ArrowUpward';
 import ErrorRoundedIcon from '@material-ui/icons/ErrorRounded';
 import MoreVertRoundedIcon from '@material-ui/icons/MoreVertRounded';
@@ -39,34 +56,13 @@ import {
   usePopupState,
 } from 'material-ui-popup-state/hooks';
 
-import {
-  MediumTitle,
-  Title,
-  Body1,
-} from '../../components/elements/FontStyles';
-
-import Button from '../../components/elements/Button';
-import HoverButton from '../../components/elements/HoverButton';
-import Table from '../../components/elements/Table';
-import { TagList } from '../../components/elements/Tag';
 import PatientForm from '../../components/clinic/PatientForm';
 import TideDashboardConfigForm, { validateTideConfig } from '../../components/clinic/TideDashboardConfigForm';
 import BgSummaryCell from '../../components/clinic/BgSummaryCell';
 import DataConnectionsDialog from '../../components/datasources/DataConnectionsDialog';
-import Popover from '../../components/elements/Popover';
-import PopoverMenu from '../../components/elements/PopoverMenu';
-import RadioGroup from '../../components/elements/RadioGroup';
 import DeltaBar from '../../components/elements/DeltaBar';
-import Pill from '../../components/elements/Pill';
 import PatientDrawer, { isValidAgpPeriod } from './PatientDrawer';
 import utils from '../../core/utils';
-
-import {
-  Dialog,
-  DialogTitle,
-  DialogContent,
-  DialogActions,
-} from '../../components/elements/Dialog';
 
 import * as actions from '../../redux/actions';
 import { useToasts } from '../../providers/ToastProvider';
@@ -83,7 +79,7 @@ import {
 
 import { MGDL_UNITS, MMOLL_UNITS } from '../../core/constants';
 import DataInIcon from '../../core/icons/DataInIcon.svg';
-import { colors, fontWeights, radii } from '../../themes/baseTheme';
+import { colors, fontWeights, radii } from '@tidepool/design-system/theme';
 import PatientLastReviewed from '../../components/clinic/PatientLastReviewed';
 import { DEFAULT_GLYCEMIC_RANGES } from '../../core/glycemicRangesUtils';
 import { OVERVIEW_TAB_INDEX } from './PatientDrawer/MenuBar/MenuBar';

@@ -398,7 +398,7 @@ describe('ClinicianPatients', () => {
       });
 
       it('should display menu when "More" icon is clicked', async () => {
-        const moreMenuIcon = document.querySelectorAll('[aria-label="info"]')[0];
+        const moreMenuIcon = document.querySelectorAll('[aria-label="more actions"]')[0];
         fireEvent.click(moreMenuIcon);
         await waitFor(() => {
           expect(document.querySelector('#action-menu-patient1')).to.not.be.null;
@@ -417,7 +417,7 @@ describe('ClinicianPatients', () => {
         expect(patientRow1.textContent).to.include('Patient One');
         
         // Open popover for patient 1
-        const moreMenuIcon1 = patientRow1.querySelector('[aria-label="info"]');
+        const moreMenuIcon1 = patientRow1.querySelector('[aria-label="more actions"]');
         fireEvent.click(moreMenuIcon1);
         
         await waitFor(() => {
@@ -438,7 +438,7 @@ describe('ClinicianPatients', () => {
         assert(hasPatientsState.blip.membershipPermissionsInOtherCareTeams.patient2.custodian);
         
         // Open popover for patient 2
-        const moreMenuIcon2 = patientRow2.querySelector('[aria-label="info"]');
+        const moreMenuIcon2 = patientRow2.querySelector('[aria-label="more actions"]');
         fireEvent.click(moreMenuIcon2);
         
         await waitFor(() => {
@@ -456,7 +456,7 @@ describe('ClinicianPatients', () => {
         expect(rows).to.have.length(3); // header row + 2 invites
         
         // Open popover for patient 2
-        const moreMenuIcon2 = rows[2].querySelector('[aria-label="info"]');
+        const moreMenuIcon2 = rows[2].querySelector('[aria-label="more actions"]');
         fireEvent.click(moreMenuIcon2);
         
         await waitFor(() => {
@@ -541,7 +541,7 @@ describe('ClinicianPatients', () => {
         expect(rows).to.have.length(3); // header row + 2 invites
         
         // Open popover for patient 1
-        const moreMenuIcon1 = rows[1].querySelector('[aria-label="info"]');
+        const moreMenuIcon1 = rows[1].querySelector('[aria-label="more actions"]');
         fireEvent.click(moreMenuIcon1);
         
         await waitFor(() => {

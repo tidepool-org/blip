@@ -5,16 +5,16 @@ import { useSelector } from 'react-redux';
 import { Text } from 'theme-ui';
 import sundial from 'sundial';
 
-import Button from '../elements/Button';
-import { Body1, MediumTitle } from '../elements/FontStyles';
-import { providers } from '../datasources/DataConnections';
-
 import {
+  Button,
+  Body1,
+  MediumTitle,
   Dialog,
   DialogTitle,
   DialogContent,
   DialogActions,
-} from '../elements/Dialog';
+} from '@tidepool/design-system';
+import { providers } from '../datasources/DataConnections';
 
 export const ResendDataSourceConnectRequestDialog = (props) => {
   const { t, onClose, onConfirm, open, patient, providerName } = props;

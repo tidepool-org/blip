@@ -11,9 +11,7 @@ import noop from 'lodash/noop';
 
 import { bindPopover, bindTrigger, usePopupState } from 'material-ui-popup-state/hooks';
 
-import Button from '../../../components/elements/Button';
-import Popover from '../../../components/elements/Popover';
-import RadioGroup from '../../../components/elements/RadioGroup';
+import { Button, Popover, RadioGroup } from '@tidepool/design-system';
 import { lastDataFilterOptions } from '../../../core/clinicUtils';
 import useClinicMetricsPageName from '../useClinicMetricsPageName';
 

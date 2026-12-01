@@ -10,15 +10,13 @@ import { Box, Flex, Link } from 'theme-ui';
 import CheckCircleRoundedIcon from '@material-ui/icons/CheckCircleRounded';
 import EditRoundedIcon from '@material-ui/icons/EditRounded';
 
-import { Paragraph1 } from '../../components/elements/FontStyles';
-import MultiSelect from '../../components/elements/MultiSelect';
+import { Paragraph1, MultiSelect, Pill, Button } from '@tidepool/design-system';
 import * as actions from '../../redux/actions';
 import { useIsFirstRender, usePrevious } from '../../core/hooks';
 import { getCommonFormikFieldProps } from '../../core/forms';
 import { useToasts } from '../../providers/ToastProvider';
 import { DataDonationSlideShow } from '../../components/elements/SlideShow';
 import personUtils from '../../core/personutils';
-import Pill from '../../components/elements/Pill';
 
 import {
   DATA_DONATION_CONSENT_TYPE,
@@ -26,7 +24,6 @@ import {
   URL_BIG_DATA_DONATION_INFO,
 } from '../../core/constants';
 
-import Button from '../../components/elements/Button';
 import DataDonationRevokeConsentDialog from '../patient/DataDonationRevokeConsentDialog';
 import DataDonationConsentDialog from '../patient/DataDonationConsentDialog';
 import { getConsentText } from '../patient/DataDonationConsentDialog';

@@ -26,29 +26,27 @@ import { useFlags } from 'launchdarkly-react-client-sdk';
 import {
   MediumTitle,
   Body1,
-} from '../../components/elements/FontStyles';
-
-import TextInput from '../../components/elements/TextInput';
-import Button from '../../components/elements/Button';
-import Table from '../../components/elements/Table';
-import Pagination from '../../components/elements/Pagination';
-import PopoverMenu from '../../components/elements/PopoverMenu';
-import Pill from '../../components/elements/Pill';
-import ClinicIcon from '../../core/icons/clinicIcon.svg';
-import PlanIcon from '../../core/icons/planIcon.svg';
-import { useIsFirstRender } from '../../core/hooks';
-
-import {
+  TextInput,
+  Button,
+  Table,
+  Pagination,
+  PopoverMenu,
+  Pill,
   Dialog,
   DialogTitle,
   DialogContent,
   DialogActions,
-} from '../../components/elements/Dialog';
+  Icon,
+} from '@tidepool/design-system';
+
+import ClinicIcon from '../../core/icons/clinicIcon.svg';
+import PlanIcon from '../../core/icons/planIcon.svg';
+import { useIsFirstRender } from '../../core/hooks';
 
 import ClinicWorkspaceHeader from '../../components/clinic/ClinicWorkspaceHeader';
 import ClinicProfileFields from '../../components/clinic/ClinicProfileFields';
 import { useToasts } from '../../providers/ToastProvider';
-import baseTheme, { borders } from '../../themes/baseTheme';
+import baseTheme, { borders } from '@tidepool/design-system/theme';
 import * as actions from '../../redux/actions';
 import { usePrevious, useScrollToTop } from '../../core/hooks';
 
@@ -59,7 +57,6 @@ import {
 } from '../../core/clinicUtils';
 
 import config from '../../config';
-import Icon from '../../components/elements/Icon';
 import utils from '../../core/utils';
 import useIsClinicAdmin from '../clinicworkspace/useIsClinicAdmin';
 

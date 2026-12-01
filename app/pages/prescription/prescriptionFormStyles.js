@@ -1,4 +1,4 @@
-import { default as baseTheme } from '../../themes/baseTheme';
+import { default as baseTheme } from '@tidepool/design-system/theme';
 
 export const fieldsetStyles = {
   mt: 5,

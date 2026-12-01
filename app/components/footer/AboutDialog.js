@@ -7,8 +7,7 @@ import Skeleton from '@material-ui/lab/Skeleton';
 import { colors as vizColors } from '@tidepool/viz';
 import { Box, Flex, Link, Text } from 'theme-ui';
 
-import { Dialog, DialogContent, DialogTitle } from '../elements/Dialog';
-import { MediumTitle } from '../elements/FontStyles';
+import { Dialog, DialogContent, DialogTitle, MediumTitle } from '@tidepool/design-system';
 import { useGetProductInfoQuery } from '../../redux/features/productInfo/productInfoApi';
 import tidepoolLogo from '../navbar/images/tidepoolLogo.svg';
 import manufacturerSymbol from './images/iso7000-3082-manufacturer.svg';

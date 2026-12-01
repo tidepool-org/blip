@@ -37,25 +37,26 @@ import {
   DialogTitle,
   DialogContent,
   DialogActions,
-} from '../../components/elements/Dialog';
+  Button,
+  Icon,
+  Checkbox,
+  Pill,
+  Popover,
+  PopoverMenu,
+  Table,
+  Pagination,
+  TextInput,
+  Body1,
+  MediumTitle,
+} from '@tidepool/design-system';
 
 const { ClipboardButton } = vizComponents;
-import Button from '../../components/elements/Button';
-import Icon from '../../components/elements/Icon';
-import Checkbox from '../../components/elements/Checkbox';
-import Pill from '../../components/elements/Pill';
-import Popover from '../../components/elements/Popover';
-import PopoverMenu from '../../components/elements/PopoverMenu';
-import Table from '../../components/elements/Table';
-import Pagination from '../../components/elements/Pagination';
-import TextInput from '../../components/elements/TextInput';
-import { Body1, MediumTitle } from '../../components/elements/FontStyles';
 import { dateRegex, prescriptionStateOptions } from './prescriptionFormConstants';
 import { useToasts } from '../../providers/ToastProvider';
 import { useIsFirstRender } from '../../core/hooks';
 import FilterIcon from '../../core/icons/FilterIcon.svg';
 import * as actions from '../../redux/actions';
-import { borders } from '../../themes/baseTheme';
+import { borders } from '@tidepool/design-system/theme';
 
 const Prescriptions = props => {
   const { t, history, location, api, trackMetric } = props;

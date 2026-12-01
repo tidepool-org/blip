@@ -1,10 +1,9 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Box, Text } from 'theme-ui';
-import { Body1, Paragraph1, Title } from '../../components/elements/FontStyles';
+import { Body1, Paragraph1, Title, Icon } from '@tidepool/design-system';
 import WarningRoundedIcon from '@material-ui/icons/WarningRounded';
-import Icon from '../../components/elements/Icon';
-import baseTheme, { fontWeights, fonts } from '../../themes/baseTheme';
+import baseTheme, { fontWeights, fonts } from '@tidepool/design-system/theme';
 
 export const NoPatientMatch = () => {
   const { t } = useTranslation();

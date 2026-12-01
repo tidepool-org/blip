@@ -28,6 +28,9 @@ window.config = {
   API_HOST: 'http://app.tidepool.test', // For MSW testing
 };
 
+// The app initialises i18next before it renders; useTranslation() relies on that.
+require('./app/core/language');
+
 if (!global.URL) {
 	global.URL = require('url').URL;
 }

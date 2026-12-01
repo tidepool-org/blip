@@ -13,10 +13,15 @@ import { default as _values } from 'lodash/values';
 import { getFieldError, getThresholdWarning, onChangeWithDependantFields } from '../../core/forms';
 import utils from '../../core/utils';
 import { useInitialFocusedInput, useDisableScrollOnNumberInput } from '../../core/hooks';
-import { Paragraph2, Body2, Headline, Title } from '../../components/elements/FontStyles';
-import RadioGroup from '../../components/elements/RadioGroup';
-import PopoverLabel from '../../components/elements/PopoverLabel';
-import TextInput from '../../components/elements/TextInput';
+import {
+  Paragraph2,
+  Body2,
+  Headline,
+  Title,
+  RadioGroup,
+  PopoverLabel,
+  TextInput,
+} from '@tidepool/design-system';
 import ScheduleForm from './ScheduleForm';
 import SettingsCalculatorResults from './SettingsCalculatorResults';
 

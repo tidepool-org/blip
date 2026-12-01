@@ -26,12 +26,16 @@ import i18next from '../../core/language';
 import { convertMsPer24ToTimeString } from '../../core/datetime';
 import personUtils from '../../core/personutils';
 import { useToasts } from '../../providers/ToastProvider';
-import { Body1, Headline, Paragraph1 } from '../../components/elements/FontStyles';
-import Checkbox from '../../components/elements/Checkbox';
-import Icon from '../../components/elements/Icon';
-import baseTheme from '../../themes/baseTheme';
-import PopoverLabel from '../../components/elements/PopoverLabel';
-import Button from '../../components/elements/Button';
+import {
+  Body1,
+  Headline,
+  Paragraph1,
+  Checkbox,
+  Icon,
+  PopoverLabel,
+  Button,
+} from '@tidepool/design-system';
+import baseTheme from '@tidepool/design-system/theme';
 
 import {
   fieldsetStyles,

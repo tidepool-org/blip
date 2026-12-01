@@ -12,22 +12,19 @@
 - **Build**: `yarn build` (production build including config)
 - **Build app only**: `yarn build-app`
 - **Lint**: `yarn lint` (all code) or `yarn lint:jest` (only Jest tests)
-- **Test all**: `yarn test` (runs lint, then Jest and Karma)
-- **Test Jest only**: `yarn test:jest` (recommended for new tests)
-- **Test Jest watch**: `yarn test:jest:watch`
-- **Test single Jest file**: `yarn test:jest --testPathPattern="ChartDateRangeModal"` (matches pattern in file path)
-- **Test Karma only**: `yarn test:karma` (legacy test suite)
-- **Test Karma watch**: `yarn test:karma:watch`
-- **Isolate Karma tests**: Use `.only` on `describe` or `it` blocks (e.g., `describe.only(...)` or `it.only(...)`). **Remember to remove `.only` before committing.**
+- **Test all**: `yarn test` (Jest over `__tests__/` and `test/`; it does not run lint, so run `yarn lint` too)
+- **Test watch**: `yarn test:watch`
+- **Test single file**: `TZ=UTC NODE_ENV=test yarn jest --testPathPattern="ChartDateRangeModal"` (matches pattern in file path)
+- **Isolate tests**: Use `.only` on `describe` or `it` blocks (e.g., `describe.only(...)` or `it.only(...)`). **Remember to remove `.only` before committing.**
 - **Storybook**: `yarn storybook` (port 6006)
 - **Update translations**: `yarn update-translations`
 
 **Notes:**
 - Tests require `TZ=UTC` environment variable (automatically set in test scripts)
 - Build commands require `NODE_OPTIONS='--max-old-space-size=4096'` (automatically set in scripts)
-- Node version: 20.8.0, Yarn version: 3.6.4
+- Node version: 24.15.0, Yarn version: 3.6.4
 
-**IMPORTANT: When running tests, always target only the specific tests you've modified or added.** Running the full test suite is slow and wastes time/tokens. Use `--testPathPattern` for Jest or `.only` for Karma to run targeted tests.
+**IMPORTANT: When running tests, always target only the specific tests you've modified or added.** Running the full test suite is slow and wastes time/tokens. Use `--testPathPattern` or `.only` to run targeted tests.
 
 ## Project Structure
 
@@ -35,11 +32,12 @@
   - `app/components/` - Reusable components
   - `app/pages/` - Page-level components
   - `app/redux/` - Redux actions, reducers, store
-  - `app/themes/` - theme-ui theme configuration
+  - `app/components/elements/` - Thin wrappers that pass app values to design-system components (`Container`, `DeltaBar`, `DateRangePicker`), and the data donation slide show
   - `app/core/` - Utilities and helpers
 - `test/` - Karma/Mocha tests (legacy, mirrors app/ structure)
 - `__tests__/` - Jest tests (new tests, mirrors app/ structure)
 - `stories/` - Storybook stories
+- Shared components and the theme-ui theme come from `@tidepool/design-system` and `@tidepool/design-system/theme`. They, and their stories, are changed in the [design-system](https://github.com/tidepool-org/design-system) repo and reach blip by bumping the pin
 - `config/` - Environment configuration
 
 ## Code Style (ESLint: babel-eslint, react-hooks)
@@ -51,7 +49,7 @@ Group imports in this order with blank lines between groups:
 3. Redux (`react-redux`, `connected-react-router`)
 4. Third-party libraries (moment, formik, etc.)
 5. Lodash specific imports (e.g., `import get from 'lodash/get'`)
-6. theme-ui (`import { Box, Flex, Text, Divider } from 'theme-ui'`)
+6. theme-ui (`import { Box, Flex, Text, Divider } from 'theme-ui'`), then the design system (`import { Button } from '@tidepool/design-system'`)
 7. Local imports (components, utilities, actions, etc.)
 
 Example:
@@ -64,7 +62,7 @@ import moment from 'moment';
 import get from 'lodash/get';
 import map from 'lodash/map';
 import { Box, Flex, Text } from 'theme-ui';
-import Button from '../../components/elements/Button';
+import { Button } from '@tidepool/design-system';
 import * as actions from '../../redux/actions/async';
 ```
 

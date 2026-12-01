@@ -2,14 +2,16 @@ import React, { useState } from 'react';
 import moment from 'moment-timezone';
 
 import { action } from '@storybook/addon-actions';
+import { Provider } from 'react-redux';
+import { legacy_createStore as createStore } from 'redux';
 import { ThemeProvider } from '@emotion/react';
 import at from 'lodash/at';
 import map from 'lodash/map';
 import min from 'lodash/min';
 import keys from 'lodash/keys';
 
-import baseTheme from '../app/themes/baseTheme';
-import Button from '../app/components/elements/Button';
+import baseTheme from '@tidepool/design-system/theme';
+import { Button } from '@tidepool/design-system';
 import PrintDateRangeDialog from '../app/components/PrintDateRangeDialog';
 
 /* eslint-disable max-len */
@@ -22,9 +24,18 @@ const withTheme = (Story) => (
   </ThemeProvider>
 );
 
+// The dialog keys its saved chart choices by the signed-in user's id.
+const store = createStore(() => ({ blip: { loggedInUserId: 'user1' } }));
+
+const withStore = (Story) => (
+  <Provider store={store}>
+    <Story />
+  </Provider>
+);
+
 export default {
   title: 'Print Date Range Modals',
-  decorators: [withTheme],
+  decorators: [withTheme, withStore],
 };
 
 export const PrintDateRangeModalStory = {

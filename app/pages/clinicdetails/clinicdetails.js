@@ -17,12 +17,20 @@ import { useFormik } from 'formik';
 import { Box, Flex, Text, Link } from 'theme-ui';
 import countries from 'i18n-iso-countries';
 
-import { Body1, MediumTitle, Paragraph1 } from '../../components/elements/FontStyles';
-import TextInput from '../../components/elements/TextInput';
-import Select from '../../components/elements/Select';
-import Checkbox from '../../components/elements/Checkbox';
-import Button from '../../components/elements/Button';
-import NotificationIcon from '../../components/elements/NotificationIcon';
+import {
+  Body1,
+  MediumTitle,
+  Paragraph1,
+  TextInput,
+  Select,
+  Checkbox,
+  Button,
+  NotificationIcon,
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+} from '@tidepool/design-system';
 import Container from '../../components/elements/Container';
 import ClinicProfileFields from '../../components/clinic/ClinicProfileFields';
 import * as actions from '../../redux/actions';
@@ -36,14 +44,7 @@ import { components as vizComponents } from '@tidepool/viz';
 import { clinicValuesFromClinic, roles, clinicSchema as clinicValidationSchema } from '../../core/clinicUtils';
 import personUtils from '../../core/personutils';
 import { addEmptyOption } from '../../core/forms';
-import { fontWeights } from '../../themes/baseTheme';
-
-import {
-  Dialog,
-  DialogTitle,
-  DialogContent,
-  DialogActions,
-} from '../../components/elements/Dialog';
+import { fontWeights } from '@tidepool/design-system/theme';
 
 const { Loader } = vizComponents;
 const t = i18next.t.bind(i18next);

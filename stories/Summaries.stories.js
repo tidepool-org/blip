@@ -4,7 +4,7 @@ import { Flex } from 'theme-ui';
 import { ThemeProvider } from '@emotion/react';
 import random from 'lodash/random';
 
-import baseTheme from '../app/themes/baseTheme';
+import baseTheme from '@tidepool/design-system/theme';
 import BgRangeSummary from '../app/components/clinic/BgRangeSummary';
 import DeltaBar from '../app/components/elements/DeltaBar';
 

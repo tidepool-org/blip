@@ -8,20 +8,21 @@ import { Box, Divider, Link } from 'theme-ui';
 import EditIcon from '@material-ui/icons/EditRounded';
 
 import * as actions from '../../redux/actions';
-import Button from './../../components/elements/Button';
+import {
+  Button,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
+  Body1,
+  MediumTitle,
+  Subheading,
+} from '@tidepool/design-system';
 import DataConnections, { availableProviders } from './DataConnections';
 import PatientDetails from './PatientDetails';
 import { clinicPatientFromAccountInfo } from '../../core/personutils';
 import { useToasts } from './../../providers/ToastProvider';
 
-import {
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogTitle,
-} from '../../components/elements/Dialog';
-
-import { Body1, MediumTitle, Subheading } from '../../components/elements/FontStyles';
 import api from '../../core/api';
 import { useIsFirstRender, usePrevious } from '../../core/hooks';
 import i18next from '../../core/language';

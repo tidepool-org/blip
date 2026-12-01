@@ -9,7 +9,7 @@ import _ from 'lodash';
 import personUtils from '../../../core/personutils';
 import WorkspaceSwitcher from '../../clinic/WorkspaceSwitcher';
 import NavigationMenu from './NavigationMenu';
-import Button from '../../elements/Button';
+import { Button } from '@tidepool/design-system';
 import tidepoolLogo from '../images/tidepoolLogo.svg';
 import tidepoolPlusLogo from '../images/tidepool+Logo.svg';
 

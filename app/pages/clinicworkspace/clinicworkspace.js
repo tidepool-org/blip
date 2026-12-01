@@ -11,7 +11,7 @@ import { Box } from 'theme-ui';
 import { Element } from 'react-scroll';
 import { useFlags } from 'launchdarkly-react-client-sdk';
 
-import TabGroup from '../../components/elements/TabGroup';
+import { TabGroup } from '@tidepool/design-system';
 import ClinicWorkspaceHeader from '../../components/clinic/ClinicWorkspaceHeader';
 import ClinicPatients from './ClinicPatients';
 import Prescriptions from '../prescription/Prescriptions';

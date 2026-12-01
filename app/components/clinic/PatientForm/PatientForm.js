@@ -19,20 +19,17 @@ import { colors as vizColors } from '@tidepool/viz';
 import InfoRoundedIcon from '@material-ui/icons/InfoRounded';
 
 import * as actions from '../../../redux/actions';
-import TextInput from '../../../components/elements/TextInput';
+import { TextInput, Body0, MediumTitle, Icon } from '@tidepool/design-system';
 import { getCommonFormikFieldProps } from '../../../core/forms';
 import { useInitialFocusedInput, usePrevious } from '../../../core/hooks';
 import { dateRegex, patientSchema as validationSchema } from '../../../core/clinicUtils';
 import { accountInfoFromClinicPatient } from '../../../core/personutils';
-import { Body0 } from '../../../components/elements/FontStyles';
-import { MediumTitle } from '../../../components/elements/FontStyles';
 
 import SelectDiabetesType from './SelectDiabetesType';
 import SelectGlycemicRanges from './SelectGlycemicRanges';
 import SelectTags from './SelectTags';
 import SelectSites from './SelectSites';
 import { DEFAULT_GLYCEMIC_RANGES } from '../../../core/glycemicRangesUtils';
-import Icon from '../../elements/Icon';
 
 export function getFormValues(source, clinicPatientTags, clinicSites) {
   return {

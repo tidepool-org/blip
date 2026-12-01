@@ -1,11 +1,10 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { cloneDeep, pull, map, union, get, includes } from 'lodash';
-import Accordion from '../elements/Accordion';
-import Checkbox from '../elements/Checkbox';
+import { Accordion, Checkbox } from '@tidepool/design-system';
 import { Box, Flex, Text } from 'theme-ui';
 
-import { colors, fontSizes } from '../../themes/baseTheme';
+import { colors, fontSizes } from '@tidepool/design-system/theme';
 import utils from '../../core/utils';
 import { utils as vizUtils } from '@tidepool/viz';
 

@@ -15,17 +15,19 @@ import { components as vizComponents } from '@tidepool/viz';
 const { Loader } = vizComponents;
 import { trackMetric } from '../core/metricUtils';
 
-import Button from './elements/Button';
-import DateRangePicker from './elements/DateRangePicker';
 import {
+  Button,
   Dialog,
   DialogActions,
   DialogContent,
   DialogTitle,
-} from './elements/Dialog';
-import { MediumTitle, Caption, Body0 } from './elements/FontStyles';
+  MediumTitle,
+  Caption,
+  Body0,
+} from '@tidepool/design-system';
+import DateRangePicker from './elements/DateRangePicker';
 import i18next from '../core/language';
-import baseTheme, { borders } from '../themes/baseTheme';
+import baseTheme, { borders } from '@tidepool/design-system/theme';
 import { useLocalStorage } from '../core/hooks';
 import { maxClinicPatientTags, maxWorkspaceClinicSites } from '../core/clinicUtils';
 import PartialDaysTooltip from './PartialDaysTooltip';

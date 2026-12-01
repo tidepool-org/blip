@@ -12,10 +12,7 @@ import map from 'lodash/map';
 import { useFormik } from 'formik';
 import { Box, Flex } from 'theme-ui';
 
-import TextInput from '../../components/elements/TextInput';
-import Select from '../../components/elements/Select';
-import RadioGroup from '../../components/elements/RadioGroup';
-import DatePicker from '../../components/elements/DatePicker';
+import { TextInput, Select, RadioGroup, DatePicker } from '@tidepool/design-system';
 import Container from '../../components/elements/Container';
 import * as actions from '../../redux/actions';
 import { usePrevious } from '../../core/hooks';
