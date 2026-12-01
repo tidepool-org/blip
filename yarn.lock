@@ -6204,9 +6204,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@tidepool/design-system@npm:0.1.0":
-  version: 0.1.0
-  resolution: "@tidepool/design-system@npm:0.1.0"
+"@tidepool/design-system@npm:0.2.0":
+  version: 0.2.0
+  resolution: "@tidepool/design-system@npm:0.2.0"
   dependencies:
     "@babel/runtime": 7.23.1
     classnames: 2.3.2
@@ -6228,7 +6228,7 @@ __metadata:
     react-dom: ^16.14.0 || ^17 || ^18
     react-i18next: ^13.3.1
     theme-ui: ^0.16.1
-  checksum: 490cfa4b4955250d56e6eb6b1a8e31adc7f7f2cd91268751dcaf94f8bd2168284da3e31dc35c1904cfc177551c8ab4539ea77cbbab06a34ba83334b2864c6d9d
+  checksum: e5104aa89c5701af4fd81f9b427ce73ce76cca092bdb110aa59f6c3fc8c5d39e28b2aebd5d4e3309be3626c1eeaf3187da6310f4b156a21feabec3cc8b813efd
   languageName: node
   linkType: hard
 
@@ -8381,7 +8381,7 @@ __metadata:
     "@testing-library/react": 12.1.5
     "@testing-library/react-hooks": 8.0.1
     "@testing-library/user-event": 14.6.1
-    "@tidepool/design-system": 0.1.0
+    "@tidepool/design-system": 0.2.0
     "@tidepool/viz": 1.61.0
     "@types/jest": 29.5.14
     async: 2.6.4
