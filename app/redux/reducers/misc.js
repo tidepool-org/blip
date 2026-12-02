@@ -31,6 +31,7 @@ export const notification = (state = initialState.notification, action) => {
     case types.FETCH_ASSOCIATED_ACCOUNTS_FAILURE:
     case types.FETCH_PATIENT_FAILURE:
     case types.FETCH_PATIENT_DATA_FAILURE:
+    case types.FETCH_UPLOAD_RECORDS_FAILURE:
     case types.FETCH_MESSAGE_THREAD_FAILURE:
     case types.LOGIN_FAILURE:
     case types.SIGNUP_FAILURE:
@@ -789,6 +790,8 @@ export const clinics = (state = initialState.clinics, action) => {
       delete newState[clinicId]?.clinicians?.[clinicianId];
       return newState;
     }
+    case types.MERGE_CLINIC_SUCCESS:
+      return _.omit(state, _.get(action.payload, 'sourceId'));
     case types.DELETE_PATIENT_FROM_CLINIC_SUCCESS: {
       let clinicId = _.get(action.payload, 'clinicId');
       let patientId = _.get(action.payload, 'patientId');

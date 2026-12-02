@@ -361,18 +361,13 @@ export const ClinicAdmin = (props) => {
     });
 
     const csv = csvRows.map((row) => row.join(',')).join('\n');
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
     const downloadFileName = `${clinic.name}-${sundial.formatInTimezone(
       new Date(),
       timeZone,
       'YYYY-MM-DD HH:mm:ss z'
     )}.csv`;
 
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = downloadFileName;
-    a.click();
+    utils.downloadCsv(csv, downloadFileName);
   };
 
   function closeDeleteDialog() {
@@ -938,7 +933,7 @@ export const ClinicAdmin = (props) => {
         </DialogContent>
 
         <DialogActions>
-          <Button variant="secondary" onClick={closeDeleteDialog}>
+          <Button variant="textSecondary" onClick={closeDeleteDialog}>
             {t('Cancel')}
           </Button>
 
@@ -980,7 +975,7 @@ export const ClinicAdmin = (props) => {
         </DialogContent>
 
         <DialogActions>
-          <Button variant="secondary" onClick={closeResendInviteDialog}>
+          <Button variant="textSecondary" onClick={closeResendInviteDialog}>
             {t('Cancel')}
           </Button>
 
@@ -1016,7 +1011,7 @@ export const ClinicAdmin = (props) => {
         </DialogContent>
 
         <DialogActions>
-          <Button variant="secondary" onClick={closeRevokeInviteDialog}>
+          <Button variant="textSecondary" onClick={closeRevokeInviteDialog}>
             {t('Cancel')}
           </Button>
 
@@ -1046,7 +1041,7 @@ export const ClinicAdmin = (props) => {
         </DialogContent>
 
         <DialogActions>
-          <Button variant="secondary" onClick={closeEditClinicProfileDialog}>
+          <Button variant="textSecondary" onClick={closeEditClinicProfileDialog}>
             {t('Cancel')}
           </Button>
 

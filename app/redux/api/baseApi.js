@@ -7,7 +7,10 @@ import tidepoolApi from '../../core/api';
 
 const fallbackSessionTrace = uuidv4();
 
-const RETRY_COUNT = 2;
+export const RETRY_COUNT = 2;
+
+export const filenameFromMeta = (meta, fallback) =>
+  meta?.response?.headers?.get('content-disposition')?.match(/filename="?([^";]+)"?/)?.[1] ?? fallback;
 
 export const getSessionTrace = () => {
   // To ensure that all requests from Blip have the same trace-session token, we inject

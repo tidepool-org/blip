@@ -852,6 +852,13 @@ export function fetchPatientDataFailure(error, apiError) {
   };
 }
 
+export function fetchUploadRecordsFailure(error) {
+  return {
+    type: ActionTypes.FETCH_UPLOAD_RECORDS_FAILURE,
+    error: error,
+  };
+}
+
 export function fetchClinicPrescriptionsRequest() {
   return {
     type: ActionTypes.FETCH_CLINIC_PRESCRIPTIONS_REQUEST,
@@ -1528,6 +1535,15 @@ export function deleteClinicianFromClinicFailure(error, apiError) {
     error: error,
     meta: {
       apiError: apiError || null,
+    },
+  };
+}
+
+export function mergeClinicSuccess(sourceId) {
+  return {
+    type: ActionTypes.MERGE_CLINIC_SUCCESS,
+    payload: {
+      sourceId,
     },
   };
 }

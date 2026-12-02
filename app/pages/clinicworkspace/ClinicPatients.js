@@ -68,7 +68,6 @@ import { TagList } from '../../components/elements/Tag';
 import Pagination from '../../components/elements/Pagination';
 import TextInput from '../../components/elements/TextInput';
 import BgSummaryCell from '../../components/clinic/BgSummaryCell';
-import PatientForm from '../../components/clinic/PatientForm';
 import PatientLastReviewed from '../../components/clinic/PatientLastReviewed';
 import TideDashboardConfigForm, { validateTideConfig } from '../../components/clinic/TideDashboardConfigForm';
 import RpmReportConfigForm, { exportRpmReport } from '../../components/clinic/RpmReportConfigForm';
@@ -77,10 +76,10 @@ import PopoverLabel from '../../components/elements/PopoverLabel';
 import Popover from '../../components/elements/Popover';
 import DataInIcon from '../../core/icons/DataInIcon.svg';
 import SendEmailIcon from '../../core/icons/SendEmailIcon.svg';
-import TabularReportIcon from '../../core/icons/TabularReportIcon.svg';
 import utils from '../../core/utils';
 import LimitReached from './images/LimitReached.svg';
 import ClearFilterButtons, { PATIENT_QUERY_STATE } from './components/ClearFilterButtons';
+import ExportDropdown from './components/ExportDropdown';
 
 import {
   Dialog,
@@ -95,7 +94,6 @@ import { useIsFirstRender, useLocalStorage, usePrevious, useScrollToTop } from '
 import { fieldsAreValid, getCommonFormikFieldProps } from '../../core/forms';
 
 import {
-  patientSchema as validationSchema,
   clinicSiteSchema,
   clinicPatientTagSchema,
   lastDataFilterOptions,
@@ -103,6 +101,7 @@ import {
   rpmReportConfigSchema,
   maxClinicPatientTags,
   maxWorkspaceClinicSites,
+  getPatientTags,
   timeInRangeFilterThresholds,
 } from '../../core/clinicUtils';
 
@@ -113,6 +112,9 @@ import DataConnectionsDialog from '../../components/datasources/DataConnectionsD
 import colorPalette from '../../themes/colorPalette';
 import noop from 'lodash/noop';
 import { getGlycemicRangesPreset } from '../../core/glycemicRangesUtils';
+
+import AddPatientDialog from './clinicPatientsDialogs/AddPatientDialog';
+import EditPatientDialog from './clinicPatientsDialogs/EditPatientDialog';
 import FilterByTags from './clinicPatientsFilters/FilterByTags';
 import FilterBySites from './clinicPatientsFilters/FilterBySites';
 import FilterByDataRecency from './clinicPatientsFilters/FilterByDataRecency';
@@ -254,7 +256,7 @@ const MoreMenu = ({
       text: t('Edit Patient Details'),
     }, {
       iconSrc: DataInIcon,
-      iconLabel: t('Bring Data into Tidepool'),
+      iconLabel: t('Manage Device Connections'),
       iconPosition: 'left',
       id: `edit-data-connections-${patient.id}`,
       variant: 'actionListItem',
@@ -262,7 +264,7 @@ const MoreMenu = ({
         _popupState.close();
         handleEditPatientDataConnections(patient);
       },
-      text: t('Bring Data into Tidepool'),
+      text: t('Manage Device Connections'),
     });
 
     arr.push({
@@ -362,7 +364,7 @@ const PatientTags = ({
     horizontal: 'center',
   }), []);
 
-  const filteredPatientTags = reject(patient?.tags || [], tagId => !patientTags[tagId]);
+  const resolvedPatientTags = getPatientTags(clinic, patient);
 
   const handleEditPatient = useCallback(() => {
     editPatient(patient, setSelectedPatient, selectedClinicId, trackMetric, setShowEditPatientDialog, 'tag list');
@@ -372,14 +374,14 @@ const PatientTags = ({
   const hasMrnError = !patient.mrn && clinic?.mrnSettings?.required;
   const addTagsBindTrigger = hasMrnError ? {} : bindTrigger(addPatientTagsPopupState); // if MRN error, do not pass bindTrigger
 
-  return !!filteredPatientTags.length ? (
+  return !!resolvedPatientTags.length ? (
     <TagList
       maxTagsVisible={4}
       maxCharactersVisible={12}
       popupId={`tags-overflow-${patient?.id}`}
       onClickEdit={handleEditPatient}
       tagProps={{ variant: 'compact' }}
-      tags={map(filteredPatientTags, tagId => patientTags?.[tagId])}
+      tags={resolvedPatientTags}
     />
   ) : (
     <Box onClick={event => event.stopPropagation()}>
@@ -534,7 +536,6 @@ export const ClinicPatients = (props) => {
   const loggedInUserId = useSelector((state) => state.blip.loggedInUserId);
   const pdf = useSelector((state) => state.blip.pdf);
   const clinic = useSelector(state => state.blip.clinics?.[selectedClinicId]);
-  const mrnSettings = useMemo(() => clinic?.mrnSettings ?? {}, [clinic?.mrnSettings]);
   const timePrefs = useSelector((state) => state.blip.timePrefs);
   const rpmReportPatients = useSelector(state => state.blip.rpmReportPatients);
   const isClinicAdmin = useIsClinicAdmin();
@@ -557,7 +558,6 @@ export const ClinicPatients = (props) => {
   const [selectedClinicSite, setSelectedClinicSite] = useState(null);
   const [selectedPatientTag, setSelectedPatientTag] = useState(null);
   const [loading, setLoading] = useState(false);
-  const [patientFormContext, setPatientFormContext] = useState();
   const [rpmReportFormContext, setRpmReportFormContext] = useState();
   const [tideDashboardFormContext, setTideDashboardFormContext] = useState();
   const [clinicSiteFormContext, setClinicSiteFormContext] = useState();
@@ -577,10 +577,9 @@ export const ClinicPatients = (props) => {
   const previousShowSummaryData = usePrevious(showSummaryData)
   const showRpmReportUI = showSummaryData && (showRpmReport || clinic?.entitlements?.rpmReport);
   const showTideDashboardUI = showSummaryData && (showTideDashboard || clinic?.entitlements?.tideDashboard);
+  const showPatientListExportUI = isClinicAdmin && !!clinic?.entitlements?.exportPatientList;
   const ldClient = useLDClient();
   const ldContext = ldClient.getContext();
-
-  const existingMRNs = useSelector(state => state.blip.clinicMRNsForPatientFormValidation)?.filter(mrn => mrn !== selectedPatient?.mrn) || [];
 
   const defaultPatientFetchOptions = useMemo(
     () => {
@@ -650,22 +649,20 @@ export const ClinicPatients = (props) => {
     });
   }, searchDebounceMs), [patientFetchOptions, searchDebounceMs]);
 
-  const {
-    fetchingPatientFromClinic,
-    fetchingPatientsForClinic,
-    deletingPatientFromClinic,
-    updatingClinicPatient,
-    creatingClinicCustodialAccount,
-    sendingPatientUploadReminder,
-    creatingClinicSite,
-    updatingClinicSite,
-    creatingClinicPatientTag,
-    updatingClinicPatientTag,
-    deletingClinicSite,
-    deletingClinicPatientTag,
-    fetchingTideDashboardPatients,
-    fetchingRpmReportPatients,
-  } = useSelector((state) => state.blip.working);
+  const fetchingPatientFromClinic = useSelector((state) => state.blip.working.fetchingPatientFromClinic);
+  const fetchingPatientsForClinic = useSelector((state) => state.blip.working.fetchingPatientsForClinic);
+  const deletingPatientFromClinic = useSelector((state) => state.blip.working.deletingPatientFromClinic);
+  const updatingClinicPatient = useSelector((state) => state.blip.working.updatingClinicPatient);
+  const creatingClinicCustodialAccount = useSelector((state) => state.blip.working.creatingClinicCustodialAccount);
+  const sendingPatientUploadReminder = useSelector((state) => state.blip.working.sendingPatientUploadReminder);
+  const creatingClinicSite = useSelector((state) => state.blip.working.creatingClinicSite);
+  const updatingClinicSite = useSelector((state) => state.blip.working.updatingClinicSite);
+  const creatingClinicPatientTag = useSelector((state) => state.blip.working.creatingClinicPatientTag);
+  const updatingClinicPatientTag = useSelector((state) => state.blip.working.updatingClinicPatientTag);
+  const deletingClinicSite = useSelector((state) => state.blip.working.deletingClinicSite);
+  const deletingClinicPatientTag = useSelector((state) => state.blip.working.deletingClinicPatientTag);
+  const fetchingTideDashboardPatients = useSelector((state) => state.blip.working.fetchingTideDashboardPatients);
+  const fetchingRpmReportPatients = useSelector((state) => state.blip.working.fetchingRpmReportPatients);
 
   const { patientListSearchTextInput, isPatientListVisible } = useSelector(({ blip }) => blip.patientListFilters);
 
@@ -710,7 +707,6 @@ export const ClinicPatients = (props) => {
     }
 
     setTimeout(() => {
-      setPatientFormContext(null);
       setSelectedPatient(null);
     });
   }, [
@@ -1151,22 +1147,6 @@ export const ClinicPatients = (props) => {
     setShowAddPatientDialog(true);
   }
 
-  const handleAddPatientConfirm = useCallback(() => {
-    trackMetric('Clinic - Add patient confirmed', { clinicId: selectedClinicId });
-    patientFormContext?.handleSubmit();
-  }, [patientFormContext, selectedClinicId, trackMetric]);
-
-  const handleEditPatientConfirm = useCallback(() => {
-    trackMetric('Clinic - Edit patient confirmed', { clinicId: selectedClinicId });
-    const updatedTags = [...(patientFormContext?.values?.tags || [])];
-    const existingTags = [...(selectedPatient?.tags || [])];
-
-    if (!isEqual(updatedTags.sort(), existingTags.sort())) {
-      trackMetric(prefixPopHealthMetric('Edit patient tags confirm'), { clinicId: selectedClinicId });
-    }
-    patientFormContext?.handleSubmit();
-  }, [patientFormContext, selectedClinicId, trackMetric, selectedPatient?.tags, prefixPopHealthMetric]);
-
   function handleConfigureTideDashboard() {
     if (validateTideConfig(tideDashboardConfig[localConfigKey], patientTags)) {
       trackMetric('Clinic - Navigate to Tide Dashboard', { clinicId: selectedClinicId, source: 'Patients list' });
@@ -1256,10 +1236,6 @@ export const ClinicPatients = (props) => {
     dispatch(actions.async.sendPatientUploadReminder(api, selectedClinicId, selectedPatient?.id));
   }, [api, dispatch, prefixPopHealthMetric, selectedClinicId, selectedPatient?.id, trackMetric]);
 
-  function handlePatientFormChange(formikContext) {
-    setPatientFormContext({ ...formikContext });
-  }
-
   function handleTideDashboardConfigFormChange(formikContext) {
     setTideDashboardFormContext({ ...formikContext });
   }
@@ -1320,11 +1296,11 @@ export const ClinicPatients = (props) => {
     setActiveSort,
   ]);
 
-  function handleClearSearch() {
+  const handleClearSearch = useCallback(() => {
     dispatch(actions.sync.setPatientListSearchTextInput(''));
     setLoading(true);
     debounceSearch('');
-  }
+  }, [debounceSearch, dispatch]);
 
   const handlePageChange = useCallback((event, page) => {
     setPatientFetchOptions({
@@ -1333,10 +1309,10 @@ export const ClinicPatients = (props) => {
     });
   }, [patientFetchOptions]);
 
-  function handleResetFilters() {
+  const handleResetFilters = useCallback(() => {
     trackMetric(prefixPopHealthMetric('Clear all filters'), { clinicId: selectedClinicId });
     setActiveFilters(defaultFilterState);
-  }
+  }, [prefixPopHealthMetric, selectedClinicId, setActiveFilters, trackMetric]);
 
   const handleRemovePatient = useCallback(() => {
     trackMetric('Clinic - Remove patient confirmed', { clinicId: selectedClinicId });
@@ -1549,35 +1525,38 @@ export const ClinicPatients = (props) => {
                     activeSummaryPeriod={activeSummaryPeriod}
                     setActiveSummaryPeriod={setActiveSummaryPeriod}
                   />
+                </Flex>
+              )}
 
-                  {showRpmReportUI && (
-                    <Flex
-                      alignItems="center"
-                      color="grays.4"
-                      py="1px"
-                      pl={[0, 0, 3]}
-                      sx={{ borderLeft: ['none', null, borders.divider] }}
-                    >
-                      <Button
-                        id="open-rpm-report-config"
-                        variant="tertiary"
-                        onClick={handleConfigureRpmReport}
-                        lineHeight={1.3}
-                        px={2}
-                        py={1}
-                        iconSrc={TabularReportIcon}
-                        iconPosition="left"
-                        sx={{ fontSize: 0 }}
-                      >
-                        {t('RPM Report')}
-                      </Button>
-                    </Flex>
-                  )}
+              {/* Export dropdown */}
+              {(showRpmReportUI || showPatientListExportUI) && (
+                <Flex
+                  alignItems="center"
+                  color="grays.4"
+                  py="1px"
+                  pl={showSummaryData ? [0, 0, 3] : 0}
+                  sx={{ borderLeft: showSummaryData ? ['none', null, borders.dividerDarkThin] : 'none' }}
+                >
+                  <ExportDropdown
+                    period={activeSummaryPeriod}
+                    showRpmReport={showRpmReportUI}
+                    showPatientListExport={showPatientListExportUI}
+                    onSelectRpmReport={handleConfigureRpmReport}
+                  />
                 </Flex>
               )}
 
             {/* Info/Visibility Icons */}
-            <Flex sx={{ gap: 2, justifyContent: 'flex-end', flexShrink: 0, alignItems: 'center' }}>
+            <Flex
+              pl={showSummaryData ? [0, 0, 3] : 0}
+              sx={{
+                gap: 2,
+                justifyContent: 'flex-end',
+                flexShrink: 0,
+                alignItems: 'center',
+                borderLeft: showSummaryData ? ['none', null, borders.dividerDarkThin] : 'none',
+              }}
+            >
               {showSummaryData && isPatientListVisible && (
                 <>
                   <PopoverLabel
@@ -1663,7 +1642,7 @@ export const ClinicPatients = (props) => {
         </DialogContent>
 
         <DialogActions>
-          <Button id="patientRemoveCancel" variant="secondary" onClick={handleCloseOverlays}>
+          <Button id="patientRemoveCancel" variant="textSecondary" onClick={handleCloseOverlays}>
             {t('Cancel')}
           </Button>
 
@@ -1727,7 +1706,7 @@ export const ClinicPatients = (props) => {
               </DialogContent>
 
               <DialogActions>
-                <Button id="clinicSiteUpdateCancel" variant="secondary" onClick={handleCloseClinicSiteUpdateDialog.bind(null, 'Edit clinic sites cancel update site')}>
+                <Button id="clinicSiteUpdateCancel" variant="textSecondary" onClick={handleCloseClinicSiteUpdateDialog.bind(null, 'Edit clinic sites cancel update site')}>
                   {t('Cancel')}
                 </Button>
 
@@ -1794,7 +1773,7 @@ export const ClinicPatients = (props) => {
               </DialogContent>
 
               <DialogActions>
-                <Button id="patientTagUpdateCancel" variant="secondary" onClick={handleCloseClinicPatientTagUpdateDialog.bind(null, 'Edit clinic tags cancel update tag')}>
+                <Button id="patientTagUpdateCancel" variant="textSecondary" onClick={handleCloseClinicPatientTagUpdateDialog.bind(null, 'Edit clinic tags cancel update tag')}>
                   {t('Cancel')}
                 </Button>
 
@@ -1850,7 +1829,7 @@ export const ClinicPatients = (props) => {
         </DialogContent>
 
         <DialogActions>
-          <Button id="clinicSiteRemoveCancel" variant="secondary" onClick={handleCloseClinicSiteUpdateDialog.bind(null, 'Edit clinic sites cancel delete site')}>
+          <Button id="clinicSiteRemoveCancel" variant="textSecondary" onClick={handleCloseClinicSiteUpdateDialog.bind(null, 'Edit clinic sites cancel delete site')}>
             {t('Cancel')}
           </Button>
 
@@ -1902,7 +1881,7 @@ export const ClinicPatients = (props) => {
         </DialogContent>
 
         <DialogActions>
-          <Button id="patientTagRemoveCancel" variant="secondary" onClick={handleCloseClinicPatientTagUpdateDialog.bind(null, 'Edit clinic tags cancel delete tag')}>
+          <Button id="patientTagRemoveCancel" variant="textSecondary" onClick={handleCloseClinicPatientTagUpdateDialog.bind(null, 'Edit clinic tags cancel delete tag')}>
             {t('Cancel')}
           </Button>
 
@@ -1919,110 +1898,20 @@ export const ClinicPatients = (props) => {
   }, [handleDeleteClinicPatientTagConfirm, handleCloseClinicPatientTagUpdateDialog, selectedPatientTag?.name, showDeleteClinicPatientTagDialog, t]);
 
   const renderAddPatientDialog = useCallback(() => {
+    if (!showAddPatientDialog) return null;
+
     return (
-      <Dialog
-        id="addPatient"
-        aria-labelledby="dialog-title"
-        open={showAddPatientDialog}
-        onClose={handleCloseOverlays}
-      >
-        <DialogTitle onClose={handleCloseOverlays}>
-          <MediumTitle id="dialog-title">{t('Add New Patient Account')}</MediumTitle>
-        </DialogTitle>
-
-        <DialogContent>
-          <PatientForm api={api} trackMetric={trackMetric} onFormChange={handlePatientFormChange} searchDebounceMs={searchDebounceMs} action="create" />
-        </DialogContent>
-
-        <DialogActions>
-          <Button id="addPatientCancel" variant="secondary" onClick={handleCloseOverlays}>
-            {t('Cancel')}
-          </Button>
-          <Button
-            id="addPatientConfirm"
-            variant="primary"
-            onClick={handleAddPatientConfirm}
-            processing={creatingClinicCustodialAccount.inProgress}
-            disabled={!fieldsAreValid(keys(patientFormContext?.values), validationSchema({mrnSettings, existingMRNs}), patientFormContext?.values)}
-          >
-            {t('Add Patient')}
-          </Button>
-        </DialogActions>
-      </Dialog>
+      <AddPatientDialog api={api} onClose={handleCloseOverlays} />
     );
-  }, [
-    api,
-    creatingClinicCustodialAccount.inProgress,
-    handleAddPatientConfirm,
-    mrnSettings,
-    existingMRNs,
-    patientFormContext?.values,
-    showAddPatientDialog,
-    t,
-    trackMetric
-  ]);
+  }, [api, showAddPatientDialog, handleCloseOverlays]);
 
   const renderEditPatientDialog = useCallback(() => {
+    if (!showEditPatientDialog || !selectedPatient) return null;
+
     return (
-      <Dialog
-        id="editPatient"
-        aria-labelledby="dialog-title"
-        open={showEditPatientDialog}
-        onClose={handleCloseOverlays}
-      >
-        <DialogTitle onClose={() => {
-          trackMetric('Clinic - Edit patient close', { clinicId: selectedClinicId });
-          handleCloseOverlays()
-        }}>
-          <MediumTitle id="dialog-title">{t('Edit Patient Details')}</MediumTitle>
-        </DialogTitle>
-
-        <DialogContent>
-          <PatientForm
-            api={api}
-            trackMetric={trackMetric}
-            onFormChange={handlePatientFormChange}
-            patient={selectedPatient}
-            searchDebounceMs={searchDebounceMs}
-            action="edit"
-          />
-        </DialogContent>
-
-        <DialogActions>
-          <Button id="editPatientCancel" variant="secondary" onClick={() => {
-            trackMetric('Clinic - Edit patient cancel', { clinicId: selectedClinicId, source: 'Patients list' });
-            handleCloseOverlays()
-          }}>
-            {t('Cancel')}
-          </Button>
-
-          <Button
-            id="editPatientConfirm"
-            variant="primary"
-            onClick={handleEditPatientConfirm}
-            processing={updatingClinicPatient.inProgress}
-            disabled={!fieldsAreValid(keys(patientFormContext?.values), validationSchema({mrnSettings, existingMRNs}), patientFormContext?.values)}
-          >
-            {t('Save Changes')}
-          </Button>
-        </DialogActions>
-      </Dialog>
+      <EditPatientDialog api={api} patient={selectedPatient} onClose={handleCloseOverlays} />
     );
-  }, [
-    api,
-    handleEditPatientConfirm,
-    mrnSettings,
-    existingMRNs,
-    handleCloseOverlays,
-    patientFormContext,
-    searchDebounceMs,
-    selectedClinicId,
-    selectedPatient,
-    showEditPatientDialog,
-    t,
-    trackMetric,
-    updatingClinicPatient.inProgress
-  ]);
+  }, [api, showEditPatientDialog, selectedPatient, handleCloseOverlays]);
 
   const renderTideDashboardConfigDialog = useCallback(() => {
     return (
@@ -2065,7 +1954,7 @@ export const ClinicPatients = (props) => {
   ]);
 
   const renderClinicSitesDialog = useCallback(() => {
-    const orderedSites = clinic?.sites?.toSorted((a, b) => utils.compareLabels(a.name, b.name)) || [];
+    const orderedSites = utils.sortByLabel(clinic?.sites);
 
     return (
       <Dialog
@@ -2086,7 +1975,7 @@ export const ClinicPatients = (props) => {
             <MediumTitle id="dialog-title">{t('Edit Sites')}</MediumTitle>
           </DialogTitle>
 
-          <DialogContent pt={0} divider={false} minWidth={512} sx={{ maxHeight: '70vh' }}>
+          <DialogContent pt={0} sx={{ maxHeight: '70vh' }}>
             <Formik
               initialValues={{ name: '' }}
               onSubmit={(clinicSite, context) => {
@@ -2244,7 +2133,7 @@ export const ClinicPatients = (props) => {
   ]);
 
   const renderClinicPatientTagsDialog = useCallback(() => {
-    const orderedTags = clinic?.patientTags?.toSorted((a, b) => utils.compareLabels(a.name, b.name)) || [];
+    const orderedTags = utils.sortByLabel(clinic?.patientTags);
 
     return (
       <Dialog
@@ -2265,7 +2154,7 @@ export const ClinicPatients = (props) => {
             <MediumTitle id="dialog-title">{t('Edit Tags')}</MediumTitle>
           </DialogTitle>
 
-          <DialogContent pt={0} divider={false} minWidth={512} sx={{ maxHeight: '70vh' }}>
+          <DialogContent pt={0} sx={{ maxHeight: '70vh' }}>
             <Formik
               initialValues={{ name: '' }}
               onSubmit={(tag, context) => {
@@ -2452,7 +2341,7 @@ export const ClinicPatients = (props) => {
         </DialogContent>
         <DialogActions>
           <Button
-            variant="secondary"
+            variant="textSecondary"
             onClick={() => {
               trackMetric(prefixPopHealthMetric('Send upload reminder declined'), { clinicId: selectedClinicId });
               handleCloseOverlays();
@@ -2510,7 +2399,7 @@ export const ClinicPatients = (props) => {
         </DialogContent>
 
         <DialogActions>
-          <Button id="configureRpmReportCancel" variant="secondary" onClick={handleCloseOverlays}>
+          <Button id="configureRpmReportCancel" variant="textSecondary" onClick={handleCloseOverlays}>
             {t('Cancel')}
           </Button>
           <Button
@@ -2580,7 +2469,7 @@ export const ClinicPatients = (props) => {
         </DialogContent>
 
         <DialogActions>
-          <Button id="rpmReportLimitClose" variant="secondary" onClick={handleCloseOverlays}>
+          <Button id="rpmReportLimitClose" variant="textSecondary" onClick={handleCloseOverlays}>
             {t('Close')}
           </Button>
         </DialogActions>
@@ -3099,12 +2988,25 @@ export const ClinicPatients = (props) => {
     },
   }), [data?.length, showSummaryData]);
 
+  const patientQueryState = useMemo(
+    () => getPatientQueryState(activeFilters, patientListSearchTextInput),
+    [activeFilters, patientListSearchTextInput]
+  );
+
+  const emptyContentNode = useMemo(() => (
+    <EmptyContentNode patientQueryState={patientQueryState}>
+      <ClearFilterButtons
+        patientQueryState={patientQueryState}
+        onClearSearch={handleClearSearch}
+        onResetFilters={handleResetFilters}
+      />
+    </EmptyContentNode>
+  ), [patientQueryState, handleClearSearch, handleResetFilters]);
+
   const renderPeopleTable = useCallback(() => {
     const pageCount = Math.ceil(clinic?.fetchedPatientCount / patientFetchOptions.limit);
     const page = Math.ceil(patientFetchOptions.offset / patientFetchOptions.limit) + 1;
     const sort = patientFetchOptions.sort || defaultPatientFetchOptions.sort;
-
-    const patientQueryState = getPatientQueryState(activeFilters, patientListSearchTextInput);
 
     return (
       <Box>
@@ -3128,15 +3030,7 @@ export const ClinicPatients = (props) => {
           order={sort?.substring(0, 1) === '+' ? 'asc' : 'desc'}
           orderBy={sort?.substring(1)}
           onClickRow={handleClickPatient}
-          emptyContentNode={
-            <EmptyContentNode patientQueryState={patientQueryState}>
-              <ClearFilterButtons
-                patientQueryState={patientQueryState}
-                onClearSearch={handleClearSearch}
-                onResetFilters={handleResetFilters}
-              />
-            </EmptyContentNode>
-          }
+          emptyContentNode={emptyContentNode}
         />
 
         {pageCount > 1 && (
@@ -3160,7 +3054,11 @@ export const ClinicPatients = (props) => {
     columns,
     data,
     defaultPatientFetchOptions.sort,
+    emptyContentNode,
+    handleClearSearch,
+    handleClickPatient,
     handlePageChange,
+    handleResetFilters,
     handleSortChange,
     loading,
     patientFetchOptions,
