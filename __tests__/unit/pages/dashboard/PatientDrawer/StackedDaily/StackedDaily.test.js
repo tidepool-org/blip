@@ -274,7 +274,6 @@ describe('StackedDaily Component', () => {
       expect(screen.getByText(/not included in summary calculations/)).toBeInTheDocument();
     });
   });
-  });
 
   describe('Navigation and Interaction', () => {
     it('should always render back to top button', () => {
