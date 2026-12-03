@@ -6,7 +6,7 @@ import { setCategory, setOffset, CATEGORY } from '../tideDashboardSlice';
 import { colors as vizColors } from '@tidepool/viz';
 import { Box, Flex, Text } from 'theme-ui';
 import useTideDashboardPatients from '../useTideDashboardPatients';
-import isNil from 'lodash/isNil';
+import isFinite from 'lodash/isFinite';
 
 const { VERY_LOW, ANY_LOW, DROP_IN_TIR, ANY_HIGH, VERY_HIGH, LOW_CGM_WEAR, TARGET } = CATEGORY;
 
@@ -22,15 +22,20 @@ const SegmentLabel = ({ text, category, color }) => {
   const { data } = useTideDashboardPatients({ categoryOverride: category });
   const count = data?.meta?.count;
 
-  if (!text || !category) return <></>;
+  if (!text || !category) return <></>;;
 
-  let textWithCount = text;
-  if (!isNil(count)) textWithCount += ` (${count})`;
+  const renderedText = (() => {
+    if (!isFinite(count)) return text;
+
+    if (count > 999) return `${text} (999+)`;
+
+    return `${text} (${count})`;
+  })();
 
   return (
     <>
       {color && <Indicator color={color}/>}
-      <Text sx={{ whiteSpace: 'nowrap'}}>{textWithCount}</Text>
+      <Text sx={{ whiteSpace: 'nowrap'}}>{renderedText}</Text>
     </>
   );
 };
