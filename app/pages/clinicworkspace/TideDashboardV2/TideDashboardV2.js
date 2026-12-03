@@ -60,7 +60,7 @@ const TideDashboardV2 = ({ api }) => {
   const summaryPeriod = useSelector(state => state.blip.tideDashboardFilters.summaryPeriod);
 
   const { isAuthorized, isUnauthorized } = useAuthorizationGate();
-  const { data, currentData, isFetching, isError } = useTideDashboardPatients();
+  const { data, currentData, isFetching, isError } = useTideDashboardPatients(category);
 
   // Sync category to data fetching resolution; prevents visual glitch due to
   // category updating view before the API call resolves and updates it again

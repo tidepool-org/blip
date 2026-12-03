@@ -4,9 +4,8 @@ import useDerivedDataRecencyEndpoints from './useDerivedDataRecencyEndpoints';
 
 const LIMIT = 12;
 
-const useTideDashboardPatients = () => {
+const useTideDashboardPatients = (category) => {
   const selectedClinicId = useSelector(state => state.blip.selectedClinicId);
-  const category = useSelector(state => state.blip.tideDashboard.category);
   const offset = useSelector(state => state.blip.tideDashboard.offset);
   const patientTags = useSelector(state => state.blip.tideDashboardFilters.patientTags);
   const clinicSites = useSelector(state => state.blip.tideDashboardFilters.clinicSites);
@@ -25,7 +24,7 @@ const useTideDashboardPatients = () => {
       sites: clinicSites,
       limit: LIMIT,
     },
-    { skip: !selectedClinicId }
+    { skip: !selectedClinicId || !category }
   );
 };
 

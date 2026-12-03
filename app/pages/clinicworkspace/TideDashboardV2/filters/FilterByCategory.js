@@ -4,7 +4,9 @@ import { useSelector, useDispatch } from 'react-redux';
 import { SegmentedControl, Segment } from '../../components/SegmentedControl';
 import { setCategory, setOffset, CATEGORY } from '../tideDashboardSlice';
 import { colors as vizColors } from '@tidepool/viz';
-import { Box, Flex } from 'theme-ui';
+import { Box, Flex, Text } from 'theme-ui';
+import useTideDashboardPatients from '../useTideDashboardPatients';
+import isNil from 'lodash/isNil';
 
 const { VERY_LOW, ANY_LOW, DROP_IN_TIR, ANY_HIGH, VERY_HIGH, LOW_CGM_WEAR, TARGET } = CATEGORY;
 
@@ -15,6 +17,23 @@ const Indicator = ({ color }) => (
   >
   </Box>
 );
+
+const SegmentLabel = ({ text, color = null, category = null }) => {
+  const { data } = useTideDashboardPatients(category);
+  const count = data?.meta?.count;
+
+  if (!text) return <></>;
+
+  let textWithCount = text;
+  if (!isNil(count)) textWithCount += ` (${count})`;
+
+  return (
+    <>
+      {color && <Indicator color={color}/>}
+      <Text sx={{ whiteSpace: 'nowrap'}}>{textWithCount}</Text>
+    </>
+  );
+};
 
 const FilterByCategory = () => {
   const { t } = useTranslation();
@@ -29,25 +48,25 @@ const FilterByCategory = () => {
   return (<Flex mb={3} sx={{ justifyContent: 'center' }}>
     <SegmentedControl>
       <Segment selected={category === VERY_LOW} onClick={() => handleChange(VERY_LOW)}>
-        <Indicator color={vizColors.veryLow}/>{t('Very Low')}
+        <SegmentLabel text={t('Very Low')} category={VERY_LOW} color={vizColors.veryLow} />
       </Segment>
       <Segment selected={category === ANY_LOW} onClick={() => handleChange(ANY_LOW)}>
-        <Indicator color={vizColors.low}/>{t('Low')}
+        <SegmentLabel text={t('Low')} category={ANY_LOW} color={vizColors.low} />
       </Segment>
       <Segment selected={category === DROP_IN_TIR} onClick={() => handleChange(DROP_IN_TIR)}>
-        <Indicator color={vizColors.gold30}/>{t('Drop in TIR')}
+        <SegmentLabel text={t('Drop in TIR')} category={DROP_IN_TIR} color={vizColors.gold30} />
       </Segment>
       <Segment selected={category === ANY_HIGH} onClick={() => handleChange(ANY_HIGH)}>
-        <Indicator color={vizColors.high}/>{t('High')}
+        <SegmentLabel text={t('High')} category={ANY_HIGH} color={vizColors.high} />
       </Segment>
       <Segment selected={category === VERY_HIGH} onClick={() => handleChange(VERY_HIGH)}>
-        <Indicator color={vizColors.veryHigh}/>{t('Very High')}
+        <SegmentLabel text={t('Very High')} category={VERY_HIGH} color={vizColors.veryHigh} />
       </Segment>
       <Segment selected={category === LOW_CGM_WEAR} onClick={() => handleChange(LOW_CGM_WEAR)}>
-        <Indicator color={vizColors.gold30}/>{t('Low CGM Wear')}
+        <SegmentLabel text={t('Low CGM Wear')} category={LOW_CGM_WEAR} color={vizColors.gold30} />
       </Segment>
       <Segment selected={category === TARGET} onClick={() => handleChange(TARGET)}>
-        <Indicator color={vizColors.target}/>{t('Meeting Targets')}
+        <SegmentLabel text={t('Meeting Targets')} category={TARGET} color={vizColors.target} />
       </Segment>
     </SegmentedControl>
   </Flex>);
