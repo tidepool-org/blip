@@ -110,10 +110,3 @@ To run storybook, use:
 $ yarn storybook
 ```
 
-## Stylelint
-
-To run stylelint
-
-```bash
-$ npm run lint:css
-```
