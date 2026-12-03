@@ -18,11 +18,11 @@ const Indicator = ({ color }) => (
   </Box>
 );
 
-const SegmentLabel = ({ text, color = null, category = null }) => {
-  const { data } = useTideDashboardPatients(category);
+const SegmentLabel = ({ text, category, color }) => {
+  const { data } = useTideDashboardPatients({ categoryOverride: category });
   const count = data?.meta?.count;
 
-  if (!text) return <></>;
+  if (!text || !category) return <></>;
 
   let textWithCount = text;
   if (!isNil(count)) textWithCount += ` (${count})`;
