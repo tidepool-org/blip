@@ -279,9 +279,9 @@ describe('TideDashboardV2', () => {
     expect(within(table).getByRole('columnheader', { name: /More Options/ })).toBeInTheDocument();
 
     // Selecting Low fetches and shows the Low cohort
-    await userEvent.click(screen.getByRole('radio', { name: /^Low( \(\d+\))?$/ }));
+    await userEvent.click(screen.getByRole('radio', { name: 'Low (2)' }));
     expect(await screen.findByText('Low Patient Charlie')).toBeInTheDocument();
-    expect(screen.getByRole('radio', { name: /^Low( \(\d+\))?$/ })).toBeChecked();
+    expect(screen.getByRole('radio', { name: 'Low (2)' })).toBeChecked();
     expect(screen.getByText('Low Patient Delta')).toBeInTheDocument();
     expect(screen.queryByText('Very Low Patient Alpha')).not.toBeInTheDocument();
 
@@ -317,9 +317,9 @@ describe('TideDashboardV2', () => {
     expect(within(table).getByRole('columnheader', { name: /More Options/ })).toBeInTheDocument();
 
     // Selecting High fetches and shows the High cohort
-    await userEvent.click(screen.getByRole('radio', { name: /^High( \(\d+\))?$/ }));
+    await userEvent.click(screen.getByRole('radio', { name: 'High (2)' }));
     expect(await screen.findByText('High Patient Golf')).toBeInTheDocument();
-    expect(screen.getByRole('radio', { name: /^High( \(\d+\))?$/ })).toBeChecked();
+    expect(screen.getByRole('radio', { name: 'High (2)' })).toBeChecked();
     expect(screen.getByText('High Patient Hotel')).toBeInTheDocument();
     expect(screen.queryByText('Drop In TIR Patient Echo')).not.toBeInTheDocument();
 
