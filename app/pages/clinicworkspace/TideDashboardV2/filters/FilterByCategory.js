@@ -19,7 +19,7 @@ const Indicator = ({ color }) => (
 );
 
 const SegmentLabel = ({ text, category, color }) => {
-  const { data } = useTideDashboardPatients({ categoryOverride: category });
+  const { data } = useTideDashboardPatients({ categoryOverride: category, offsetOverride: 0 });
   const count = data?.meta?.count;
 
   if (!text || !category) return <></>;;
