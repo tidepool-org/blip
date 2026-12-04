@@ -167,35 +167,35 @@ const anticipatedQueries = {
 
 const datasets = {
   [VERY_LOW]: [
-    { id: 'very-low-1', fullName: 'Very Low Patient 1', birthDate: '2003-03-03' },
-    { id: 'very-low-2', fullName: 'Very Low Patient 2', birthDate: '2004-04-04' },
+    { id: 'very-low-1', fullName: 'Very Low Patient Alpha', birthDate: '2003-03-03' },
+    { id: 'very-low-2', fullName: 'Very Low Patient Bravo', birthDate: '2004-04-04' },
   ],
   [ANY_LOW]: [
-    { id: 'any-low-1', fullName: 'Low Patient 1', birthDate: '2005-05-05' },
-    { id: 'any-low-2', fullName: 'Low Patient 2', birthDate: '2006-06-06' },
+    { id: 'any-low-1', fullName: 'Low Patient Charlie', birthDate: '2005-05-05' },
+    { id: 'any-low-2', fullName: 'Low Patient Delta', birthDate: '2006-06-06' },
   ],
   [DROP_IN_TIR]: [
-    { id: 'drop-in-tir-1', fullName: 'Drop In TIR Patient 1', birthDate: '2007-07-07' },
-    { id: 'drop-in-tir-2', fullName: 'Drop In TIR Patient 2', birthDate: '2008-08-08' },
+    { id: 'drop-in-tir-1', fullName: 'Drop In TIR Patient Echo', birthDate: '2007-07-07' },
+    { id: 'drop-in-tir-2', fullName: 'Drop In TIR Patient Foxtrot', birthDate: '2008-08-08' },
   ],
   [ANY_HIGH]: [
-    { id: 'any-high-1', fullName: 'High Patient 1', birthDate: '2009-09-09' },
-    { id: 'any-high-2', fullName: 'High Patient 2', birthDate: '2010-10-10' },
+    { id: 'any-high-1', fullName: 'High Patient Golf', birthDate: '2009-09-09' },
+    { id: 'any-high-2', fullName: 'High Patient Hotel', birthDate: '2010-10-10' },
   ],
   [VERY_HIGH]: [
-    { id: 'very-high-1', fullName: 'Very High Patient 1', birthDate: '2011-11-11' },
-    { id: 'very-high-2', fullName: 'Very High Patient 2', birthDate: '2012-12-12' },
+    { id: 'very-high-1', fullName: 'Very High Patient Golf', birthDate: '2011-11-11' },
+    { id: 'very-high-2', fullName: 'Very High Patient Hotel', birthDate: '2012-12-12' },
   ],
   [LOW_CGM_WEAR]: [
-    { id: 'low-cgm-wear-1', fullName: 'Low CGM Wear Patient 1', birthDate: '2013-01-13' },
-    { id: 'low-cgm-wear-2', fullName: 'Low CGM Wear Patient 2', birthDate: '2014-02-14' },
+    { id: 'low-cgm-wear-1', fullName: 'Low CGM Wear Patient India', birthDate: '2013-01-13' },
+    { id: 'low-cgm-wear-2', fullName: 'Low CGM Wear Patient Juliet', birthDate: '2014-02-14' },
   ],
   [TARGET]: [
-    { id: 'target-1', fullName: 'Meeting Targets Patient 1', birthDate: '2015-03-15' },
-    { id: 'target-2', fullName: 'Meeting Targets Patient 2', birthDate: '2016-04-16' },
+    { id: 'target-1', fullName: 'Meeting Targets Patient Kilo', birthDate: '2015-03-15' },
+    { id: 'target-2', fullName: 'Meeting Targets Patient Lima', birthDate: '2016-04-16' },
   ],
   'VERY_LOW_WITH_FILTERS': [
-    { id: 'filtered-3', fullName: 'Filtered Patient 3', birthDate: '2001-01-01' },
+    { id: 'filtered-3', fullName: 'Filtered Patient Mike', birthDate: '2001-01-01' },
   ],
 };
 
@@ -260,10 +260,10 @@ describe('TideDashboardV2', () => {
     const table = await screen.findByTestId('tideDashboardPatientsTable');
 
     // Very Low is the pre-selected category
-    expect(await screen.findByText('Very Low Patient 1')).toBeInTheDocument();
+    expect(await screen.findByText('Very Low Patient Alpha')).toBeInTheDocument();
 
     expect(screen.getByRole('radio', { name: /Very Low/ })).toBeChecked();
-    expect(screen.getByText('Very Low Patient 2')).toBeInTheDocument();
+    expect(screen.getByText('Very Low Patient Bravo')).toBeInTheDocument();
     expect(screen.queryByText('Default Patient 1')).not.toBeInTheDocument();
 
     expect(within(table).getAllByRole('columnheader')).toHaveLength(10);
@@ -279,11 +279,11 @@ describe('TideDashboardV2', () => {
     expect(within(table).getByRole('columnheader', { name: /More Options/ })).toBeInTheDocument();
 
     // Selecting Low fetches and shows the Low cohort
-    await userEvent.click(screen.getByRole('radio', { name: /^Low$/ }));
-    expect(await screen.findByText('Low Patient 1')).toBeInTheDocument();
-    expect(screen.getByRole('radio', { name: /^Low$/ })).toBeChecked();
-    expect(screen.getByText('Low Patient 2')).toBeInTheDocument();
-    expect(screen.queryByText('Very Low Patient 1')).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('radio', { name: /^Low( \(\d+\))?$/ }));
+    expect(await screen.findByText('Low Patient Charlie')).toBeInTheDocument();
+    expect(screen.getByRole('radio', { name: /^Low( \(\d+\))?$/ })).toBeChecked();
+    expect(screen.getByText('Low Patient Delta')).toBeInTheDocument();
+    expect(screen.queryByText('Very Low Patient Alpha')).not.toBeInTheDocument();
 
     expect(within(table).getAllByRole('columnheader')).toHaveLength(10);
     expect(within(table).getByRole('columnheader', { name: /Patient Details/ })).toBeInTheDocument();
@@ -299,10 +299,10 @@ describe('TideDashboardV2', () => {
 
     // Selecting Drop in TIR fetches and shows the Drop in TIR cohort
     await userEvent.click(screen.getByRole('radio', { name: /Drop in TIR/ }));
-    expect(await screen.findByText('Drop In TIR Patient 1')).toBeInTheDocument();
+    expect(await screen.findByText('Drop In TIR Patient Echo')).toBeInTheDocument();
     expect(screen.getByRole('radio', { name: /Drop in TIR/ })).toBeChecked();
-    expect(screen.getByText('Drop In TIR Patient 2')).toBeInTheDocument();
-    expect(screen.queryByText('Low Patient 1')).not.toBeInTheDocument();
+    expect(screen.getByText('Drop In TIR Patient Foxtrot')).toBeInTheDocument();
+    expect(screen.queryByText('Low Patient Charlie')).not.toBeInTheDocument();
 
     expect(within(table).getAllByRole('columnheader')).toHaveLength(10);
     expect(within(table).getByRole('columnheader', { name: /Patient Details/ })).toBeInTheDocument();
@@ -317,11 +317,11 @@ describe('TideDashboardV2', () => {
     expect(within(table).getByRole('columnheader', { name: /More Options/ })).toBeInTheDocument();
 
     // Selecting High fetches and shows the High cohort
-    await userEvent.click(screen.getByRole('radio', { name: /^High$/ }));
-    expect(await screen.findByText('High Patient 1')).toBeInTheDocument();
-    expect(screen.getByRole('radio', { name: /^High$/ })).toBeChecked();
-    expect(screen.getByText('High Patient 2')).toBeInTheDocument();
-    expect(screen.queryByText('Drop In TIR Patient 1')).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('radio', { name: /^High( \(\d+\))?$/ }));
+    expect(await screen.findByText('High Patient Golf')).toBeInTheDocument();
+    expect(screen.getByRole('radio', { name: /^High( \(\d+\))?$/ })).toBeChecked();
+    expect(screen.getByText('High Patient Hotel')).toBeInTheDocument();
+    expect(screen.queryByText('Drop In TIR Patient Echo')).not.toBeInTheDocument();
 
     expect(within(table).getAllByRole('columnheader')).toHaveLength(10);
     expect(within(table).getByRole('columnheader', { name: /Patient Details/ })).toBeInTheDocument();
@@ -337,10 +337,10 @@ describe('TideDashboardV2', () => {
 
     // Selecting Very High fetches and shows the Very High cohort
     await userEvent.click(screen.getByRole('radio', { name: /Very High/ }));
-    expect(await screen.findByText('Very High Patient 1')).toBeInTheDocument();
+    expect(await screen.findByText('Very High Patient Golf')).toBeInTheDocument();
     expect(screen.getByRole('radio', { name: /Very High/ })).toBeChecked();
-    expect(screen.getByText('Very High Patient 2')).toBeInTheDocument();
-    expect(screen.queryByText('High Patient 1')).not.toBeInTheDocument();
+    expect(screen.getByText('Very High Patient Hotel')).toBeInTheDocument();
+    expect(screen.queryByText('High Patient Golf')).not.toBeInTheDocument();
 
     expect(within(table).getAllByRole('columnheader')).toHaveLength(10);
     expect(within(table).getByRole('columnheader', { name: /Patient Details/ })).toBeInTheDocument();
@@ -356,10 +356,10 @@ describe('TideDashboardV2', () => {
 
     // Selecting Low CGM Wear fetches and shows the Low CGM Wear cohort
     await userEvent.click(screen.getByRole('radio', { name: /Low CGM Wear/ }));
-    expect(await screen.findByText('Low CGM Wear Patient 1')).toBeInTheDocument();
+    expect(await screen.findByText('Low CGM Wear Patient India')).toBeInTheDocument();
     expect(screen.getByRole('radio', { name: /Low CGM Wear/ })).toBeChecked();
-    expect(screen.getByText('Low CGM Wear Patient 2')).toBeInTheDocument();
-    expect(screen.queryByText('Very High Patient 1')).not.toBeInTheDocument();
+    expect(screen.getByText('Low CGM Wear Patient Juliet')).toBeInTheDocument();
+    expect(screen.queryByText('Very High Patient Golf')).not.toBeInTheDocument();
 
     expect(within(table).getAllByRole('columnheader')).toHaveLength(10);
     expect(within(table).getByRole('columnheader', { name: /Patient Details/ })).toBeInTheDocument();
@@ -375,10 +375,10 @@ describe('TideDashboardV2', () => {
 
     // Selecting Meeting Targets fetches and shows the Meeting Targets cohort
     await userEvent.click(screen.getByRole('radio', { name: /Meeting Targets/ }));
-    expect(await screen.findByText('Meeting Targets Patient 1')).toBeInTheDocument();
+    expect(await screen.findByText('Meeting Targets Patient Kilo')).toBeInTheDocument();
     expect(screen.getByRole('radio', { name: /Meeting Targets/ })).toBeChecked();
-    expect(screen.getByText('Meeting Targets Patient 2')).toBeInTheDocument();
-    expect(screen.queryByText('Low CGM Wear Patient 1')).not.toBeInTheDocument();
+    expect(screen.getByText('Meeting Targets Patient Lima')).toBeInTheDocument();
+    expect(screen.queryByText('Low CGM Wear Patient India')).not.toBeInTheDocument();
 
     expect(within(table).getAllByRole('columnheader')).toHaveLength(10);
     expect(within(table).getByRole('columnheader', { name: /Patient Details/ })).toBeInTheDocument();
@@ -404,21 +404,21 @@ describe('TideDashboardV2', () => {
 
     renderComponent();
 
-    expect(await screen.findByText('Filtered Patient 3')).toBeInTheDocument();
+    expect(await screen.findByText('Filtered Patient Mike')).toBeInTheDocument();
   }, TEST_TIMEOUT_MS);
 
   describe('Patient Drawer', () => {
     it('opens when a patient row is clicked and clears the drawer query when closed', async () => {
       renderComponent();
 
-      expect(await screen.findByText('Very Low Patient 1')).toBeInTheDocument();
+      expect(await screen.findByText('Very Low Patient Alpha')).toBeInTheDocument();
       expect(screen.queryByTestId('drawer-patient-name')).not.toBeInTheDocument(); // Drawer not open yet
 
       // Clicking a row opens the drawer on the Overview tab and records it in the URL
-      await userEvent.click(screen.getByText('Very Low Patient 1'));
+      await userEvent.click(screen.getByText('Very Low Patient Alpha'));
 
       // Expect div with drawer-patient-name attribute exists (drawer is open)
-      expect(await screen.findByTestId('drawer-patient-name')).toHaveTextContent('Very Low Patient 1');
+      expect(await screen.findByTestId('drawer-patient-name')).toHaveTextContent('Very Low Patient Alpha');
 
       expect(screen.getByRole('tab', { name: 'Overview' })).toHaveAttribute('aria-selected', 'true');
       expect(history.location.pathname).toBe('/clinic-workspace/tide-dashboard');
@@ -440,7 +440,7 @@ describe('TideDashboardV2', () => {
       renderComponent();
 
       // Expect div with drawer-patient-name attribute exists (drawer is open)
-      expect(await screen.findByTestId('drawer-patient-name')).toHaveTextContent('Very Low Patient 2');
+      expect(await screen.findByTestId('drawer-patient-name')).toHaveTextContent('Very Low Patient Bravo');
       expect(screen.getByRole('tab', { name: 'Stacked Daily View' })).toHaveAttribute('aria-selected', 'true');
     }, TEST_TIMEOUT_MS);
   });
