@@ -42,8 +42,10 @@ const inferLastCompletedStep = (requestId, patientId, data, patient, pdf, hasCli
   // Incorrect Patient --- (occurs when user switches patient partway through fetching)
   const hasOtherPdfInState = !!pdf.opts?.requestId && pdf.opts.requestId !== requestId;
   const hasOtherDataInState = !!data.metaData.patientId && data.metaData.patientId !== patientId;
+  const pdfPatientId = (pdf.data?.agpCGM || pdf.data?.agpBGM)?.metaData?.patientId;
+  const hasOtherPatientPdfInState = !!pdfPatientId && pdfPatientId !== patientId;
 
-  if (hasOtherPdfInState || hasOtherDataInState) return STATUS.CLEARING_CACHE;
+  if (hasOtherPdfInState || hasOtherPatientPdfInState || hasOtherDataInState) return STATUS.CLEARING_CACHE;
 
   // Insufficient Data States ---
   const hasNoPatientData = data.metaData?.size === 0;

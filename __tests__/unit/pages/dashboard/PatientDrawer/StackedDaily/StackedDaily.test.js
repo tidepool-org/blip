@@ -8,9 +8,9 @@ import { MemoryRouter } from 'react-router-dom';
 import configureStore from 'redux-mock-store';
 import { thunk } from 'redux-thunk';
 
+import { mean, merge } from 'lodash';
 import StackedDaily from '@app/components/PatientDrawer/StackedDaily';
 import { STATUS } from '@app/components/PatientDrawer/useAgpCGM';
-import { mean } from 'lodash';
 import { MS_IN_DAY } from '../../../../../../app/core/constants';
 
 // Mock connected-react-router
@@ -243,6 +243,24 @@ describe('StackedDaily Component', () => {
 
       // Should now show 14 days (7 + 7)
       expect(screen.getByTestId('day-count-text')).toHaveTextContent('Showing 14 of 15 days');
+    });
+
+    it('should show the past period data notice only once all days are visible', async () => {
+      const user = userEvent.setup();
+
+      // The 15 days of data, for a period that starts on Jan 1 at 3:00 PM
+      renderComponent(merge({}, manyDaysData, {
+        agpCGMData: { agpCGM: { data: { current: { endpoints: { range: [Date.parse('2024-01-01T15:00:00.000Z'), Date.parse('2024-01-15T15:00:00.000Z')] } } } } },
+      }));
+
+      // The oldest day is not visible yet
+      expect(screen.queryByText(/not included in summary calculations/)).not.toBeInTheDocument();
+
+      // Show all 15 days
+      await user.click(screen.getByTestId('view-more-button'));
+      await user.click(screen.getByTestId('view-more-button'));
+
+      expect(screen.getByText(/not included in summary calculations/)).toBeInTheDocument();
     });
   });
 
