@@ -699,12 +699,20 @@ describe('TideDashboard', () => {
       expect(getTableRow(5, 3).querySelectorAll('td')[2].textContent).contains('69');
 
       // Confirm seventh table is sorted appropriately
+      expect(getTableRow(6, 0).querySelectorAll('th')[6].textContent).contains('% TIR');
+      expect(getTableRow(6, 1).querySelectorAll('td')[5].textContent).contains('74 %'); // 74.06%
+      expect(getTableRow(6, 2).querySelectorAll('td')[5].textContent).contains('74 %'); // 73.62%
+      expect(getTableRow(6, 3).querySelectorAll('td')[5].textContent).contains('73 %');
+      expect(getTableRow(6, 4).querySelectorAll('td')[5].textContent).contains('72 %');
+      expect(getTableRow(6, 5).querySelectorAll('td')[5].textContent).contains('71 %');
+
+      // Values above 0% and below 1% are shown as <1 %, rather than rounded to 0 % or 1 %
       expect(getTableRow(6, 0).querySelectorAll('th')[4].textContent).contains('% Time < 54');
-      expect(getTableRow(6, 1).querySelectorAll('td')[3].textContent).contains('0 %');
-      expect(getTableRow(6, 2).querySelectorAll('td')[3].textContent).contains('1 %');
-      expect(getTableRow(6, 3).querySelectorAll('td')[3].textContent).contains('1 %');
-      expect(getTableRow(6, 4).querySelectorAll('td')[3].textContent).contains('0 %');
-      expect(getTableRow(6, 5).querySelectorAll('td')[3].textContent).contains('0 %');
+      expect(getTableRow(6, 1).querySelectorAll('td')[3].textContent).contains('<1 %'); // 0.088%
+      expect(getTableRow(6, 2).querySelectorAll('td')[3].textContent).contains('<1 %'); // 0.607%
+      expect(getTableRow(6, 3).querySelectorAll('td')[3].textContent).contains('<1 %'); // 0.679%
+      expect(getTableRow(6, 4).querySelectorAll('td')[3].textContent).contains('<1 %'); // 0.253%
+      expect(getTableRow(6, 5).querySelectorAll('td')[3].textContent).contains('<1 %'); // 0.237%
 
       // Confirm eighth table is sorted appropriately
       expect(getTableRow(7, 0).querySelectorAll('th')[2].textContent).contains('Days Since Last Data');

@@ -15,7 +15,7 @@ export const DeltaBar = React.memo(props => {
   const labelMaxPercentage = 100;
 
   const labels = map(values, value => (Math.abs(value) <= labelMaxPercentage
-    ? formatStatsPercentage(Math.abs(value / 100))
+    ? formatStatsPercentage(Math.abs(value / 100), { showLessThanOne: false })
     : labelMaxPercentage
   ));
 

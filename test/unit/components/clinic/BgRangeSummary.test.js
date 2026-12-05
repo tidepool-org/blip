@@ -68,10 +68,10 @@ describe('BgRangeSummary', () => {
     });
 
     const veryLow = popover()[0].querySelector('.range-summary-value-veryLow');
-    expect(veryLow.textContent).to.equal('0%');
+    expect(veryLow.textContent).to.equal('<1%'); // 0.04%
 
     const low = popover()[0].querySelector('.range-summary-value-low');
-    expect(low.textContent).to.equal('0%');
+    expect(low.textContent).to.equal('<1%'); // 0.4%
 
     const target = popover()[0].querySelector('.range-summary-value-target');
     expect(target.textContent).to.equal('70%');
@@ -102,6 +102,42 @@ describe('BgRangeSummary', () => {
 
     const cgmUse = popover()[0].querySelector('.range-summary-cgm-use');
     expect(cgmUse.textContent).to.equal('% CGM Use: 78 %');
+  });
+
+  it('should show a value above 0% and below 1% as <1%, with the other values still summing to 100%', async () => {
+    const { container } = render(<BgRangeSummary {...{
+      ...defaultProps,
+      data: {
+        veryLow: 0.004,
+        low: 0.023,
+        target: 0.702,
+        high: 0.251,
+        veryHigh: 0.02,
+      },
+    }} />);
+
+    const summaryBars = container.querySelectorAll('.range-summary-bars');
+    const popover = () => document.querySelectorAll('.range-summary-data');
+
+    fireEvent.mouseOver(summaryBars[0]);
+    await waitFor(() => {
+      expect(popover()[0].style.visibility).to.equal('');
+    });
+
+    const veryLow = popover()[0].querySelector('.range-summary-value-veryLow');
+    expect(veryLow.textContent).to.equal('<1%'); // 0.4%
+
+    const low = popover()[0].querySelector('.range-summary-value-low');
+    expect(low.textContent).to.equal('2%');
+
+    const target = popover()[0].querySelector('.range-summary-value-target');
+    expect(target.textContent).to.equal('70%');
+
+    const high = popover()[0].querySelector('.range-summary-value-high');
+    expect(high.textContent).to.equal('26%'); // 25.1%, increased to ensure the rounded sum is 100%
+
+    const veryHigh = popover()[0].querySelector('.range-summary-value-veryHigh');
+    expect(veryHigh.textContent).to.equal('2%');
   });
 
   context('has extremeHigh data', () => {
@@ -159,10 +195,10 @@ describe('BgRangeSummary', () => {
       });
 
       const veryLow = popover()[0].querySelector('.range-summary-value-veryLow');
-      expect(veryLow.textContent).to.equal('0%');
+      expect(veryLow.textContent).to.equal('<1%'); // 0.04%
 
       const low = popover()[0].querySelector('.range-summary-value-low');
-      expect(low.textContent).to.equal('0%');
+      expect(low.textContent).to.equal('<1%'); // 0.4%
 
       const target = popover()[0].querySelector('.range-summary-value-target');
       expect(target.textContent).to.equal('70%');

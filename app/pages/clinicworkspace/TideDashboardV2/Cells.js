@@ -25,6 +25,9 @@ import {
 } from './tideDashboardSlice';
 
 import { useFlags } from 'launchdarkly-react-client-sdk';
+import { utils as vizUtils } from '@tidepool/viz';
+
+const { formatStatsPercentage } = vizUtils.stat;
 
 export const COMPACT = '@container (max-width: 1200px)';
 
@@ -93,7 +96,7 @@ export const TimeInRangePercentBarChartCell = ({ patient, summaryPeriod }) => {
 
 export const TimeInTargetPercentCell = ({ patient, summaryPeriod }) => {
   const rawValue = patient?.summary?.cgmStats?.periods?.[summaryPeriod]?.timeInTargetPercent;
-  let value = utils.formatDecimal(rawValue * 100, 0);
+  let value = formatStatsPercentage(rawValue);
 
   if (isUndefined(rawValue)) value = '';
 
@@ -102,28 +105,28 @@ export const TimeInTargetPercentCell = ({ patient, summaryPeriod }) => {
 
 export const TimeInVeryLowPercentCell = ({ patient, summaryPeriod }) => {
   const rawValue = patient?.summary?.cgmStats?.periods?.[summaryPeriod]?.timeInVeryLowPercent;
-  const value = utils.formatDecimal(rawValue * 100, 0);
+  const value = formatStatsPercentage(rawValue);
 
   return <NumericTemplateCell value={value} isPercent />;
 };
 
 export const TimeInAnyLowPercentCell = ({ patient, summaryPeriod }) => {
   const rawValue = patient?.summary?.cgmStats?.periods?.[summaryPeriod]?.timeInAnyLowPercent;
-  const value = utils.formatDecimal(rawValue * 100, 0);
+  const value = formatStatsPercentage(rawValue);
 
   return <NumericTemplateCell value={value} isPercent />;
 };
 
 export const TimeInVeryHighPercentCell = ({ patient, summaryPeriod }) => {
   const rawValue = patient?.summary?.cgmStats?.periods?.[summaryPeriod]?.timeInVeryHighPercent;
-  const value = utils.formatDecimal(rawValue * 100, 0);
+  const value = formatStatsPercentage(rawValue);
 
   return <NumericTemplateCell value={value} isPercent />;
 };
 
 export const TimeInAnyHighPercentCell = ({ patient, summaryPeriod }) => {
   const rawValue = patient?.summary?.cgmStats?.periods?.[summaryPeriod]?.timeInAnyHighPercent;
-  const value = utils.formatDecimal(rawValue * 100, 0);
+  const value = formatStatsPercentage(rawValue);
 
   return <NumericTemplateCell value={value} isPercent />;
 };
@@ -140,7 +143,7 @@ export const GMICell = ({ patient, summaryPeriod }) => {
 
 export const CGMUseCell = ({ patient, summaryPeriod }) => {
   const rawValue = patient?.summary?.cgmStats?.periods?.[summaryPeriod]?.timeCGMUsePercent;
-  const value = utils.formatDecimal(rawValue * 100, 0);
+  const value = formatStatsPercentage(rawValue);
 
   return <NumericTemplateCell value={value} isPercent/>;
 };
