@@ -45,7 +45,7 @@ const labelStyles = { fontSize: 1, fontWeight: 'medium', color: vizColors.blue50
 
 const panelStyles = { flex: 1, minWidth: 0, flexDirection: 'column', gap: 2, p: 3, border: 'card', borderRadius: 'default' };
 
-const SectionHeading = ({ number, optional = false, disabled = false, children }) => {
+const SectionHeading = ({ number, optional = false, children }) => {
   const { t } = useTranslation();
 
   return (
@@ -62,13 +62,13 @@ const SectionHeading = ({ number, optional = false, disabled = false, children }
           fontSize: 0,
           fontWeight: 'bold',
           pt: '2px',
-          bg: disabled ? 'lightestGrey' : 'indigo00',
-          color: disabled ? 'gray50' : 'indigo50',
+          bg: 'indigo00',
+          color: 'indigo50',
         }}
       >
         {number}
       </Flex>
-      <Subheading sx={{ fontWeight: 'bold', color: disabled ? 'gray50' : 'text.primary' }}>
+      <Subheading sx={{ fontWeight: 'bold', color: 'text.primary' }}>
         {children}
         {optional && <Text as="span" sx={{ fontWeight: 'regular' }}> {t('(optional)')}</Text>}
       </Subheading>
@@ -79,7 +79,6 @@ const SectionHeading = ({ number, optional = false, disabled = false, children }
 SectionHeading.propTypes = {
   number: PropTypes.number.isRequired,
   optional: PropTypes.bool,
-  disabled: PropTypes.bool,
   children: PropTypes.node.isRequired,
 };
 
@@ -144,8 +143,6 @@ const MergeWorkspacesDialog = ({
     noOptionsMessage: ({ inputValue }) => (inputValue && (nameError(schema, inputValue) || createBlockedMessage)) || t('No options'),
   });
 
-  const workspaceSelectProps = { ...selectProps, placeholder: t('Select a workspace') };
-
   return (
     <>
       <Dialog
@@ -163,7 +160,7 @@ const MergeWorkspacesDialog = ({
         </DialogTitle>
         <DialogContent sx={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
           <Body1 sx={{ fontWeight: 'medium' }}>
-            {t('Merging moves every patient from one workspace into another, then permanently deletes the workspace they came from.')}&nbsp;
+            {t('Merge two workspaces by moving all patients from a source workspace into a target workspace. Once the merge is complete, the source workspace is permanently deleted.')}&nbsp;
             <Link
               id="merge-workspaces-support-link"
               href={URL_MERGE_WORKSPACES_INFO}
@@ -184,7 +181,8 @@ const MergeWorkspacesDialog = ({
                   <Pill text={t('Deleted after merge')} label={t('Deleted after merge')} colorPalette={colors.status.declined} />
                 </Flex>
                 <Select
-                  {...workspaceSelectProps}
+                  {...selectProps}
+                  placeholder={t('Select a source workspace')}
                   name="merge-workspaces-from"
                   inputId="merge-workspaces-from"
                   classNamePrefix="MergeWorkspacesFrom"
@@ -193,7 +191,7 @@ const MergeWorkspacesDialog = ({
                   options={options.filter(option => option.value !== targetId)}
                 />
                 <Caption>
-                  {t('Patients from this list will merge into the new workspace. If there are duplicate MRN or site names, the copy from this workspace will be renamed before the merge.')}
+                  {t('Patients from this list will merge into the target workspace. If there are duplicate MRN or site names, the copy from this workspace will be renamed before the merge.')}
                 </Caption>
               </Flex>
               <Icon
@@ -221,10 +219,11 @@ const MergeWorkspacesDialog = ({
               <Flex sx={panelStyles}>
                 <Flex sx={{ alignItems: 'center', justifyContent: 'space-between', gap: 2 }}>
                   <Label htmlFor="merge-workspaces-into" sx={{ ...labelStyles, width: 'auto' }}>{t('Merge into')}</Label>
-                  <Pill text={t('Your New Workspace')} label={t('Your New Workspace')} colorPalette={colors.status.pending} />
+                  <Pill text={t('Updated Workspace')} label={t('Updated Workspace')} colorPalette={colors.status.pending} />
                 </Flex>
                 <Select
-                  {...workspaceSelectProps}
+                  {...selectProps}
+                  placeholder={t('Select a target workspace')}
                   name="merge-workspaces-into"
                   inputId="merge-workspaces-into"
                   classNamePrefix="MergeWorkspacesInto"
@@ -233,27 +232,27 @@ const MergeWorkspacesDialog = ({
                   options={options.filter(option => option.value !== sourceId)}
                 />
                 <Caption>
-                  {t('This will be the new merged workspace. The patients, tags and sites will not be changed from the original workspace.')}
+                  {t('This will be the updated workspace that now includes patients from the source workspace. The patients, tags and sites that already exist in this workspace will not be changed.')}
                 </Caption>
               </Flex>
             </Flex>
           </Flex>
 
           <Flex sx={{ flexDirection: 'column', gap: 3 }}>
-            <SectionHeading number={2} optional>{t('Review what will change')}</SectionHeading>
+            <SectionHeading number={2} optional>{t('Preview your updated workspace')}</SectionHeading>
             <Flex sx={{ ...panelStyles, flexDirection: 'row', alignItems: 'center', gap: 3, [mobile]: { flexDirection: 'column', alignItems: 'stretch' } }}>
               <Body1 sx={{ flex: 1 }}>
-                {t('The Merge Report lists the patients in both workspaces and any duplicates the merge would create. Selecting only a workspace to merge into, with the "Merge from" field left blank, will provide a list of the duplicate patients within that workspace. Downloading it does not merge anything.')}
-                {!targetId && <>&nbsp;{t('Select a workspace to merge into to download one.')}</>}
+                {t('The merge report lists the patients in both workspaces and any duplicates that the merge would create. If you just want to see duplicates within a single workspace within the merge report, select only one workspace. Downloading the merge report will not start the merge.')}
               </Body1>
               <Button
                 id="merge-workspaces-report"
                 variant="secondary"
                 icon={GetAppRoundedIcon}
                 iconPosition="left"
-                disabled={!targetId}
+                disabled={!sourceId && !targetId}
                 processing={generatingReport}
-                onClick={() => onGenerateReport({ targetId, sourceId })}
+                // One workspace on its own gets its duplicates report.
+                onClick={() => onGenerateReport(targetId ? { targetId, sourceId } : { targetId: sourceId, sourceId: null })}
                 sx={{ flexShrink: 0 }}
               >
                 {t('Download Merge Report')}
@@ -262,48 +261,42 @@ const MergeWorkspacesDialog = ({
           </Flex>
 
           <Flex sx={{ flexDirection: 'column', gap: 3 }}>
-            <SectionHeading number={3} optional disabled={!sourceId || !targetId}>{t('Label the moved patients')}</SectionHeading>
-            {sourceId && targetId ? (
-              <>
-                <Body1>
-                  {t('Optionally assign a tag, a site, or both to every patient from {{source}}, so they are easy to find after the merge. A new tag or site will be created in {{target}} if it doesn\'t already exist.', { source: sourceName, target: targetName })}
-                </Body1>
-                <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 3, [mobile]: { gridTemplateColumns: '1fr' } }}>
-                  <Box>
-                    <Label htmlFor="merge-workspaces-tag" sx={labelStyles}>{t('Tag')}</Label>
-                    <CreatableSelect
-                      {...creatableSelectProps(clinicPatientTagSchema, tagLimitMessage)}
-                      name="merge-workspaces-tag"
-                      inputId="merge-workspaces-tag"
-                      classNamePrefix="MergeWorkspacesTag"
-                      placeholder={t('Select or create a tag')}
-                      value={toOption(sourcePatientTag)}
-                      onChange={option => setSourcePatientTag(option?.value || null)}
-                      onCreateOption={name => setSourcePatientTag(name.trim())}
-                      options={tagOptions}
-                    />
-                  </Box>
-                  <Box>
-                    <Label htmlFor="merge-workspaces-site" sx={labelStyles}>{t('Site')}</Label>
-                    <CreatableSelect
-                      {...creatableSelectProps(clinicSiteSchema)}
-                      name="merge-workspaces-site"
-                      inputId="merge-workspaces-site"
-                      classNamePrefix="MergeWorkspacesSite"
-                      placeholder={t('Select or create a site')}
-                      value={toOption(sourcePatientSite)}
-                      onChange={option => setSourcePatientSite(option?.value || null)}
-                      onCreateOption={name => setSourcePatientSite(name.trim())}
-                      options={siteOptions}
-                    />
-                  </Box>
-                </Box>
-              </>
-            ) : (
-              <Body1 sx={{ color: 'gray50' }}>
-                {t('Once both workspaces are selected, you can assign a tag, a site, or both to every moved patient.')}
-              </Body1>
-            )}
+            <SectionHeading number={3} optional>{t('Add labels to patients in your source workspace')}</SectionHeading>
+            <Body1>
+              {t('Assign a tag, a site, or both to every patient from the source workspace, so they are easy to find after the merge. A new tag or site will be created in the target workspace if it doesn\'t already exist.')}
+            </Body1>
+            <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 3, [mobile]: { gridTemplateColumns: '1fr' } }}>
+              <Box>
+                <Label htmlFor="merge-workspaces-tag" sx={labelStyles}>{t('Tag')}</Label>
+                <CreatableSelect
+                  {...creatableSelectProps(clinicPatientTagSchema, tagLimitMessage)}
+                  name="merge-workspaces-tag"
+                  inputId="merge-workspaces-tag"
+                  classNamePrefix="MergeWorkspacesTag"
+                  placeholder={t('Select or create a tag')}
+                  isDisabled={!sourceId || !targetId}
+                  value={toOption(sourcePatientTag)}
+                  onChange={option => setSourcePatientTag(option?.value || null)}
+                  onCreateOption={name => setSourcePatientTag(name.trim())}
+                  options={tagOptions}
+                />
+              </Box>
+              <Box>
+                <Label htmlFor="merge-workspaces-site" sx={labelStyles}>{t('Site')}</Label>
+                <CreatableSelect
+                  {...creatableSelectProps(clinicSiteSchema)}
+                  name="merge-workspaces-site"
+                  inputId="merge-workspaces-site"
+                  classNamePrefix="MergeWorkspacesSite"
+                  placeholder={t('Select or create a site')}
+                  isDisabled={!sourceId || !targetId}
+                  value={toOption(sourcePatientSite)}
+                  onChange={option => setSourcePatientSite(option?.value || null)}
+                  onCreateOption={name => setSourcePatientSite(name.trim())}
+                  options={siteOptions}
+                />
+              </Box>
+            </Box>
           </Flex>
         </DialogContent>
         <DialogActions>

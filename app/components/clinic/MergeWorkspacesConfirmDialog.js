@@ -46,17 +46,17 @@ const MergeWorkspacesConfirmDialog = ({
 
   let labelsText = null;
   if (sourcePatientTag && sourcePatientSite) {
-    labelsText = t('Moved patients get the tag {{tag}} and the site {{site}}.', { tag: sourcePatientTag, site: sourcePatientSite });
+    labelsText = t('The moved patients will be assigned the tag \'{{tag}}\' and the site \'{{site}}\'.', { tag: sourcePatientTag, site: sourcePatientSite });
   } else if (sourcePatientTag) {
-    labelsText = t('Moved patients get the tag {{tag}}.', { tag: sourcePatientTag });
+    labelsText = t('The moved patients will be assigned the tag \'{{tag}}\'.', { tag: sourcePatientTag });
   } else if (sourcePatientSite) {
-    labelsText = t('Moved patients get the site {{site}}.', { site: sourcePatientSite });
+    labelsText = t('The moved patients will be assigned the site \'{{site}}\'.', { site: sourcePatientSite });
   }
 
   const checklist = [
-    { text: t('Every patient in {{source}} moves into {{target}}.', { source: sourceName, target: targetName }) },
+    { text: t('Every patient in {{source}} will move into {{target}}.', { source: sourceName, target: targetName }) },
     labelsText && { text: labelsText },
-    { text: t('{{source}} is permanently deleted. This can\'t be undone.', { source: sourceName }), danger: true },
+    { text: t('{{source}} will be permanently deleted. This can\'t be undone.', { source: sourceName }), danger: true },
   ].filter(Boolean);
 
   return (
@@ -132,7 +132,7 @@ const MergeWorkspacesConfirmDialog = ({
           checked={confirmed}
           onChange={event => setConfirmed(event.target.checked)}
           themeProps={{ sx: { 'span': { lineHeight: 2 }, bg: 'lightestGrey', p: 3, borderRadius: 'default' } }}
-          label={t('I confirm that I have the authority to do this merge, I understand this action is not reversible, and I am doing it in cooperation with Tidepool\'s team.')}
+          label={t('I confirm that I have the authority to do this merge and I understand this action is not reversible.')}
         />
       </DialogContent>
       <DialogActions>
