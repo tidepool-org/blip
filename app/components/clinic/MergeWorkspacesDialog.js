@@ -213,6 +213,7 @@ const MergeWorkspacesDialog = ({
                   borderColor: 'blueGray10',
                   bg: 'white',
                   color: 'indigo30',
+                  pointerEvents: 'none',
                   [mobile]: { transform: 'rotate(90deg)' },
                 }}
               />
@@ -262,41 +263,43 @@ const MergeWorkspacesDialog = ({
 
           <Flex sx={{ flexDirection: 'column', gap: 3 }}>
             <SectionHeading number={3} optional>{t('Add labels to patients in your source workspace')}</SectionHeading>
-            <Body1>
-              {t('Assign a tag, a site, or both to every patient from the source workspace, so they are easy to find after the merge. A new tag or site will be created in the target workspace if it doesn\'t already exist.')}
-            </Body1>
-            <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 3, [mobile]: { gridTemplateColumns: '1fr' } }}>
-              <Box>
-                <Label htmlFor="merge-workspaces-tag" sx={labelStyles}>{t('Tag')}</Label>
-                <CreatableSelect
-                  {...creatableSelectProps(clinicPatientTagSchema, tagLimitMessage)}
-                  name="merge-workspaces-tag"
-                  inputId="merge-workspaces-tag"
-                  classNamePrefix="MergeWorkspacesTag"
-                  placeholder={t('Select or create a tag')}
-                  isDisabled={!sourceId || !targetId}
-                  value={toOption(sourcePatientTag)}
-                  onChange={option => setSourcePatientTag(option?.value || null)}
-                  onCreateOption={name => setSourcePatientTag(name.trim())}
-                  options={tagOptions}
-                />
+            <Flex sx={{ ...panelStyles, gap: 3 }}>
+              <Body1>
+                {t('Assign a tag, a site, or both to every patient from the source workspace, so they are easy to find after the merge. A new tag or site will be created in the target workspace if it doesn\'t already exist.')}
+              </Body1>
+              <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 3, [mobile]: { gridTemplateColumns: '1fr' } }}>
+                <Box>
+                  <Label htmlFor="merge-workspaces-tag" sx={labelStyles}>{t('Tag')}</Label>
+                  <CreatableSelect
+                    {...creatableSelectProps(clinicPatientTagSchema, tagLimitMessage)}
+                    name="merge-workspaces-tag"
+                    inputId="merge-workspaces-tag"
+                    classNamePrefix="MergeWorkspacesTag"
+                    placeholder={t('Select or create a tag')}
+                    isDisabled={!sourceId || !targetId}
+                    value={toOption(sourcePatientTag)}
+                    onChange={option => setSourcePatientTag(option?.value || null)}
+                    onCreateOption={name => setSourcePatientTag(name.trim())}
+                    options={tagOptions}
+                  />
+                </Box>
+                <Box>
+                  <Label htmlFor="merge-workspaces-site" sx={labelStyles}>{t('Site')}</Label>
+                  <CreatableSelect
+                    {...creatableSelectProps(clinicSiteSchema)}
+                    name="merge-workspaces-site"
+                    inputId="merge-workspaces-site"
+                    classNamePrefix="MergeWorkspacesSite"
+                    placeholder={t('Select or create a site')}
+                    isDisabled={!sourceId || !targetId}
+                    value={toOption(sourcePatientSite)}
+                    onChange={option => setSourcePatientSite(option?.value || null)}
+                    onCreateOption={name => setSourcePatientSite(name.trim())}
+                    options={siteOptions}
+                  />
+                </Box>
               </Box>
-              <Box>
-                <Label htmlFor="merge-workspaces-site" sx={labelStyles}>{t('Site')}</Label>
-                <CreatableSelect
-                  {...creatableSelectProps(clinicSiteSchema)}
-                  name="merge-workspaces-site"
-                  inputId="merge-workspaces-site"
-                  classNamePrefix="MergeWorkspacesSite"
-                  placeholder={t('Select or create a site')}
-                  isDisabled={!sourceId || !targetId}
-                  value={toOption(sourcePatientSite)}
-                  onChange={option => setSourcePatientSite(option?.value || null)}
-                  onCreateOption={name => setSourcePatientSite(name.trim())}
-                  options={siteOptions}
-                />
-              </Box>
-            </Box>
+            </Flex>
           </Flex>
         </DialogContent>
         <DialogActions>
