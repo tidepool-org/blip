@@ -6232,6 +6232,34 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@tidepool/design-system@npm:0.4.0":
+  version: 0.4.0
+  resolution: "@tidepool/design-system@npm:0.4.0"
+  dependencies:
+    "@babel/runtime": 7.23.1
+    classnames: 2.3.2
+    lodash: 4.17.21
+    material-ui-popup-state: 1.9.3
+    react-dates: 21.8.0
+    react-select: 5.7.7
+    react-snap-carousel: 0.5.1
+  peerDependencies:
+    "@emotion/react": ^11.5.0
+    "@emotion/styled": ^11.3.0
+    "@material-ui/core": ^4.12.4
+    "@material-ui/icons": ^4.11.3
+    "@material-ui/lab": ^4.0.0-alpha.61
+    i18next: ">=23.6.0"
+    moment: ^2.29.4
+    prop-types: ^15.8.1
+    react: ^16.14.0 || ^17 || ^18
+    react-dom: ^16.14.0 || ^17 || ^18
+    react-i18next: ^13.3.1
+    theme-ui: ^0.16.1
+  checksum: 4a476b74dda1874749e522278dc6195530209de66c4f991ab3a73bb1d520a5e335c7bb02dc96e4a1431086fa2dd59473449e2f3b4540062653ba79a24d6077a0
+  languageName: node
+  linkType: hard
+
 "@tidepool/viz@npm:1.62.0-web-design-system.1":
   version: 1.62.0-web-design-system.1
   resolution: "@tidepool/viz@npm:1.62.0-web-design-system.1"
@@ -8382,7 +8410,7 @@ __metadata:
     "@testing-library/react": 12.1.5
     "@testing-library/react-hooks": 8.0.1
     "@testing-library/user-event": 14.6.1
-    "@tidepool/design-system": 0.3.0
+    "@tidepool/design-system": 0.4.0
     "@tidepool/viz": 1.62.0-web-design-system.1
     "@types/jest": 29.5.14
     async: 2.6.4
