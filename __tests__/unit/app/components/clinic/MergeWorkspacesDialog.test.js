@@ -50,7 +50,6 @@ describe('MergeWorkspacesDialog', () => {
   const siteInput = () => screen.getByLabelText('Site');
   // Without a portal, the modal marks the test container aria-hidden, so role queries opt in to hidden nodes.
   const reportButton = () => screen.getByRole('button', { name: 'Download Merge Report', hidden: true });
-  const reportHint = 'Select a workspace to merge into to download one.';
   const mergeDialog = () => within(screen.getByRole('dialog', { name: 'Merge Workspaces', hidden: true }));
   const confirmDialog = () => within(screen.getByRole('dialog', { name: 'Confirm Merge', hidden: true }));
   const mergeButton = () => mergeDialog().getByRole('button', { name: 'Merge', hidden: true });
@@ -96,16 +95,15 @@ describe('MergeWorkspacesDialog', () => {
     expect(optionNames()).toEqual(['East Hospital', 'North Clinic']);
   });
 
-  it('should enable Download Merge Report once a workspace to merge into is chosen and pass one or both ids', async () => {
+  it('should enable Download Merge Report once either workspace is chosen and request a lone workspace\'s duplicates', async () => {
     render(dialog());
     expect(reportButton()).toBeDisabled();
-    expect(screen.getByText(reportHint, { exact: false })).toBeInTheDocument();
 
     await choose(fromInput(), 'North Clinic');
-    expect(reportButton()).toBeDisabled();
+    await userEvent.click(reportButton());
+    expect(props.onGenerateReport).toHaveBeenLastCalledWith({ targetId: 'north', sourceId: null });
 
     await choose(intoInput(), 'South Clinic');
-    expect(screen.queryByText(reportHint, { exact: false })).not.toBeInTheDocument();
     await userEvent.click(reportButton());
     expect(props.onGenerateReport).toHaveBeenLastCalledWith({ targetId: 'south', sourceId: 'north' });
 
@@ -162,21 +160,21 @@ describe('MergeWorkspacesDialog', () => {
   });
 
   describe('tag and site for source patients', () => {
-    it('should show a placeholder sentence until both workspaces are chosen, then the fields', async () => {
-      const placeholder = 'Once both workspaces are selected, you can assign a tag, a site, or both to every moved patient.';
+    it('should show the text and disabled tag and site fields until both workspaces are chosen', async () => {
       render(dialog());
+      expect(screen.getByText(
+        'Assign a tag, a site, or both to every patient from the source workspace, so they are easy to find after the merge. A new tag or site will be created in the target workspace if it doesn\'t already exist.'
+      )).toBeInTheDocument();
+      expect(tagInput()).toBeDisabled();
+      expect(siteInput()).toBeDisabled();
+
       await choose(intoInput(), 'South Clinic');
-      expect(screen.getByText(placeholder)).toBeInTheDocument();
-      expect(screen.queryByLabelText('Tag')).not.toBeInTheDocument();
-      expect(screen.queryByLabelText('Site')).not.toBeInTheDocument();
+      expect(tagInput()).toBeDisabled();
+      expect(siteInput()).toBeDisabled();
 
       await choose(fromInput(), 'North Clinic');
-      expect(screen.queryByText(placeholder)).not.toBeInTheDocument();
-      expect(tagInput()).toBeInTheDocument();
-      expect(siteInput()).toBeInTheDocument();
-      expect(screen.getByText(
-        'Optionally assign a tag, a site, or both to every patient from North Clinic, so they are easy to find after the merge. A new tag or site will be created in South Clinic if it doesn\'t already exist.'
-      )).toBeInTheDocument();
+      expect(tagInput()).toBeEnabled();
+      expect(siteInput()).toBeEnabled();
     });
 
     it('should offer the tags and sites of the workspace being merged into', async () => {
