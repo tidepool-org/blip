@@ -5,7 +5,7 @@ import { withTranslation } from 'react-i18next';
 import isEqual from 'lodash/isEqual';
 import map from 'lodash/map';
 import { utils as vizUtils, colors as vizColors } from '@tidepool/viz';
-const { formatStatsPercentage } = vizUtils.stat;
+const { bankersRound, formatStatsPercentage } = vizUtils.stat;
 
 import { colors, radii } from '../../themes/baseTheme';
 
@@ -14,8 +14,9 @@ export const DeltaBar = React.memo(props => {
   const values = [delta, 0].sort();
   const labelMaxPercentage = 100;
 
+  // The delta is rounded before it is formatted, so that a change below 1% is labelled as 0 or 1
   const labels = map(values, value => (Math.abs(value) <= labelMaxPercentage
-    ? formatStatsPercentage(Math.abs(value / 100), { showLessThanOne: false })
+    ? formatStatsPercentage(Math.abs(bankersRound(value) / 100))
     : labelMaxPercentage
   ));
 
