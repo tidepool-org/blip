@@ -20,6 +20,9 @@ import working from './working';
 import pdf from './pdf';
 import data from './data';
 import patientListFilters from './patientListFilters';
+import tideDashboard from '../../pages/clinicworkspace/TideDashboardV2/tideDashboardSlice';
+import tideDashboardFilters from '../../pages/clinicworkspace/TideDashboardV2/tideDashboardFiltersSlice';
+import isFiltersHydrated from './isFiltersHydratedSlice';
 
 import {
   bgPrefs,
@@ -109,4 +112,7 @@ export default combineReducers({
   pendoData,
   clinicMRNsForPatientFormValidation,
   patientListFilters,
+  tideDashboard,
+  tideDashboardFilters,
+  isFiltersHydrated,
 });
