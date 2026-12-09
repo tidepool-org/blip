@@ -133,6 +133,37 @@ describe('Cells', () => {
 
       expect(screen.getByText('1 %')).toBeInTheDocument(); // timeInVeryLowPercent 0.0134
     });
+
+    it('renders a time in very low above 0% and below 1% as <1 %', () => {
+      const periods = {
+        '1d': { timeInVeryLowPercent: 0.004 },
+        '7d': { timeInVeryLowPercent: 0 },
+        '14d': { timeInVeryLowPercent: 0.006 },
+        '30d': { timeInVeryLowPercent: 0.01 },
+      };
+
+      const multiPeriodPatient = { summary: { cgmStats: { periods } } };
+
+      const ui = (props) => <Provider store={store}><TimeInVeryLowPercentCell {...props} /></Provider>;
+
+      // Would have rounded down to 0 %
+      const { rerender } = render(ui({ patient: multiPeriodPatient, summaryPeriod: '1d' }));
+      expect(screen.getByText('<1 %')).toBeInTheDocument(); // timeInVeryLowPercent 0.004
+
+      // Exactly 0% is still 0 %
+      rerender(ui({ patient: multiPeriodPatient, summaryPeriod: '7d' }));
+      expect(screen.queryByText('<1 %')).not.toBeInTheDocument();
+      expect(screen.getByText('0 %')).toBeInTheDocument();
+
+      // Would have rounded up to 1 %
+      rerender(ui({ patient: multiPeriodPatient, summaryPeriod: '14d' }));
+      expect(screen.getByText('<1 %')).toBeInTheDocument(); // timeInVeryLowPercent 0.006
+
+      // Exactly 1% is still 1 %
+      rerender(ui({ patient: multiPeriodPatient, summaryPeriod: '30d' }));
+      expect(screen.queryByText('<1 %')).not.toBeInTheDocument();
+      expect(screen.getByText('1 %')).toBeInTheDocument();
+    });
   });
 
   describe('TimeInAnyLowPercentCell', () => {
@@ -164,6 +195,54 @@ describe('Cells', () => {
       renderComponent(<ChangeTIRCell patient={patient} summaryPeriod="14d" />);
 
       expect(screen.getByText('15')).toBeInTheDocument(); // compact layout value
+    });
+  });
+
+  describe('percentage cells', () => {
+    it('render a percentage above 0% and below 1% as <1 %', () => {
+      const periods = {
+        '14d': {
+          timeInTargetPercent: 0.004,
+          timeInAnyLowPercent: 0.006,
+          timeInVeryHighPercent: 0.004,
+          timeInAnyHighPercent: 0.006,
+          timeCGMUsePercent: 0.004,
+        },
+      };
+
+      const lowPercentagePatient = { summary: { cgmStats: { periods } } };
+
+      const ui = (cell) => <Provider store={store}>{cell}</Provider>;
+
+      const { rerender } = render(ui(<TimeInTargetPercentCell patient={lowPercentagePatient} summaryPeriod="14d" />));
+      expect(screen.getByText('<1 %')).toBeInTheDocument(); // timeInTargetPercent 0.004
+
+      rerender(ui(<TimeInAnyLowPercentCell patient={lowPercentagePatient} summaryPeriod="14d" />));
+      expect(screen.getByText('<1 %')).toBeInTheDocument(); // timeInAnyLowPercent 0.006
+
+      rerender(ui(<TimeInVeryHighPercentCell patient={lowPercentagePatient} summaryPeriod="14d" />));
+      expect(screen.getByText('<1 %')).toBeInTheDocument(); // timeInVeryHighPercent 0.004
+
+      rerender(ui(<TimeInAnyHighPercentCell patient={lowPercentagePatient} summaryPeriod="14d" />));
+      expect(screen.getByText('<1 %')).toBeInTheDocument(); // timeInAnyHighPercent 0.006
+
+      rerender(ui(<CGMUseCell patient={lowPercentagePatient} summaryPeriod="14d" />));
+      expect(screen.getByText('<1 %')).toBeInTheDocument(); // timeCGMUsePercent 0.004
+    });
+
+    it('rounds a change in time in range above 0% and below 1%', () => {
+      const periods = { '14d': { timeInTargetPercentDelta: 0.004 }, '30d': { timeInTargetPercentDelta: -0.006 } };
+      const smallChangePatient = { summary: { cgmStats: { periods } } };
+
+      const ui = (props) => <Provider store={store}><ChangeTIRCell {...props} /></Provider>;
+
+      const { rerender } = render(ui({ patient: smallChangePatient, summaryPeriod: '14d' }));
+      expect(screen.queryByText('<1')).not.toBeInTheDocument();
+      expect(screen.getByText('0')).toBeInTheDocument(); // timeInTargetPercentDelta 0.004
+
+      rerender(ui({ patient: smallChangePatient, summaryPeriod: '30d' }));
+      expect(screen.queryByText('<1')).not.toBeInTheDocument();
+      expect(screen.getByText('1')).toBeInTheDocument(); // timeInTargetPercentDelta -0.006
     });
   });
 
