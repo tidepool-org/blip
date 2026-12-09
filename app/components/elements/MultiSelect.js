@@ -15,7 +15,11 @@ const t = i18next.t.bind(i18next);
 
 const selectElementStyleOverrides = {
   option: base => ({ ...base, paddingLeft: '4px', paddingRight: '4px', fontSize: 14, color: colors.blueGreyDark }),
-  placeholder: base => ({ ...base, fontSize: 14, color: colors.blueGreyMedium }),
+  placeholder: (base, { isDisabled }) => ({
+    ...base,
+    fontSize: 14,
+    color: isDisabled ? colors.text.primaryDisabled : colors.blueGreyMedium,
+  }),
   groupHeading: base => ({ ...base, textTransform: 'none', fontWeight: 'normal', paddingLeft: '4px', paddingRight: '0' }),
   menu: base => ({ ...base, top: 'unset' }),
   menuList: base => ({ ...base, padding: '10px' }),
