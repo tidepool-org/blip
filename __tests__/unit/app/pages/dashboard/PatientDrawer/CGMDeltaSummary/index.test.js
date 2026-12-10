@@ -7,6 +7,7 @@
 
 import React from 'react';
 import { render, screen, within } from '@testing-library/react';
+import merge from 'lodash/merge';
 
 import CGMDeltaSummary from '@app/components/PatientDrawer/CGMDeltaSummary';
 
@@ -134,6 +135,17 @@ const offsetAgpCGM = {
   },
 };
 
+const offsetAgpCGMWithMoreVeryLow = merge({}, offsetAgpCGM, {
+  data: { current: { stats: { timeInRange: { counts: {
+    veryLow: 76, // 1.9%
+    low: 12, // 0.3%
+    target: 3173,
+    high: 588,
+    veryHigh: 126,
+    total: 3975,
+  } } } } },
+});
+
 describe('PatientDrawer/CGMDeltaSummary', () => {
   describe('When data is not present', () => {
     it('renders nothing', () => {
@@ -160,7 +172,7 @@ describe('PatientDrawer/CGMDeltaSummary', () => {
 
   describe('When data is present', () => {
     it('renders the data in the expected format', () => {
-      render(<CGMDeltaSummary agpCGM={agpCGM} offsetAgpCGM={offsetAgpCGM} />);
+      const { rerender } = render(<CGMDeltaSummary agpCGM={agpCGM} offsetAgpCGM={offsetAgpCGM} />);
 
       const veryLowContainer = screen.getByTestId('cgm-delta-summary-very-low');
       const lowContainer = screen.getByTestId('cgm-delta-summary-low');
@@ -172,7 +184,7 @@ describe('PatientDrawer/CGMDeltaSummary', () => {
       expect(veryLowContainer).toBeInTheDocument();
       expect(within(veryLowContainer).getByText('Time in Very Low')).toBeInTheDocument();
       expect(within(veryLowContainer).getByText('Did not change')).toBeInTheDocument();
-      expect(within(veryLowContainer).getByText('Was 1%')).toBeInTheDocument();
+      expect(within(veryLowContainer).getByText('Was <1%')).toBeInTheDocument(); // 0.91%
 
       expect(lowContainer).toBeInTheDocument();
       expect(within(lowContainer).getByText('Time in Low')).toBeInTheDocument();
@@ -198,6 +210,16 @@ describe('PatientDrawer/CGMDeltaSummary', () => {
       expect(within(cgmActiveContainer).getByText('Time CGM Active')).toBeInTheDocument();
       expect(within(cgmActiveContainer).getByText('Increased by 2.4%')).toBeInTheDocument();
       expect(within(cgmActiveContainer).getByText('Was 98.2%')).toBeInTheDocument();
+
+      // Only a previous Time in Very Low above 0% and below 1% reads as <1%
+      rerender(<CGMDeltaSummary agpCGM={agpCGM} offsetAgpCGM={offsetAgpCGMWithMoreVeryLow} />);
+
+      expect(within(veryLowContainer).queryByText('Was <1%')).not.toBeInTheDocument();
+      expect(within(veryLowContainer).getByText('Was 2%')).toBeInTheDocument(); // 1.9%
+      expect(within(veryLowContainer).getByText('Decreased by 1%')).toBeInTheDocument();
+
+      expect(within(lowContainer).getByText('Was 0%')).toBeInTheDocument(); // 0.3%
+      expect(within(lowContainer).getByText('Increased by 2%')).toBeInTheDocument();
     });
   });
 });
