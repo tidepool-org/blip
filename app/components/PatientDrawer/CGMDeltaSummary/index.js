@@ -35,13 +35,16 @@ const formatVeryLowChangeCopy = (t, currentFraction, previousFraction, currentPe
   const currOut = formatStatsPercentage(currentFraction, { showLessThanOne: true });
   const prevOut = formatStatsPercentage(previousFraction, { showLessThanOne: true });
 
+  // If the values are the exact same, render that they didn't change
   if (currOut === prevOut) return t('Did not change');
 
+  // If both values are 0% < x < 1%, render "Increased/Decreased by <1%"
   if (prevOut === '0'  && currOut === '<1') return t('Increased by {{ delta }}%', { delta: '<1' });
   if (prevOut === '<1' && currOut === '1')  return t('Increased by {{ delta }}%', { delta: '<1' });
   if (prevOut === '<1' && currOut === '0')  return t('Decreased by {{ delta }}%', { delta: '<1' });
   if (prevOut === '1'  && currOut === '<1') return t('Decreased by {{ delta }}%', { delta: '<1' });
 
+  // Otherwise, render the default copy
   return formatPercentChangeCopy(t, currentPercent, previousPercent);
 };
 
