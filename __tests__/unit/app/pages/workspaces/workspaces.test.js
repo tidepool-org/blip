@@ -191,13 +191,13 @@ describe('Workspaces', () => {
         expect(trackMetric).toHaveBeenCalledWith('Clinic - Workspaces - Merge report', { targetId: 'alpha' });
       });
 
-      it('should show the Clinic Success toast without retrying when the report is refused', async () => {
+      it('should show the download-failed toast without retrying when the report is refused', async () => {
         recordRequests(reportUrl, () => new HttpResponse(null, { status: 403 }));
         renderPage();
         await openDialog();
         await userEvent.click(reportButton());
 
-        await screen.findByText('Contact Clinic Success to review your merge report');
+        await screen.findByText('Download failed. Contact Tidepool\'s Clinic Success team to review your merge report.');
         expect(requests).toHaveLength(1);
         expect(utils.downloadBlob).not.toHaveBeenCalled();
       });
@@ -213,7 +213,7 @@ describe('Workspaces', () => {
         await choose('Tag', 'Imported');
         await confirmMerge();
 
-        await screen.findByText('Merge successful');
+        await screen.findByText('Merge successful!');
         expect(requests).toEqual([{
           clinicId: 'alpha',
           body: { sourceId: 'beta', sourcePatientTag: 'Imported', confirmed: true },
@@ -236,17 +236,17 @@ describe('Workspaces', () => {
         await openDialog();
         await confirmMerge();
 
-        await screen.findByText('Merge successful');
+        await screen.findByText('Merge successful!');
         expect(store.getState().blip.selectedClinicId).toBeNull();
       });
 
-      it('should send the merge once, show the Clinic Success toast and keep both dialogs open when it fails', async () => {
+      it('should send the merge once, show the merge-failed toast and keep both dialogs open when it fails', async () => {
         recordRequests(mergeUrl, () => new HttpResponse(null, { status: 502 }));
         renderPage();
         await openDialog();
         await confirmMerge();
 
-        await screen.findByText('Contact Clinic Success to review your merge report');
+        await screen.findByText('Merge failed. Contact Tidepool\'s Clinic Success team to complete your merge.');
         expect(requests).toHaveLength(1);
         expect(dialogOpen('mergeWorkspacesDialog')).toBe(true);
         expect(dialogOpen('mergeWorkspacesConfirmDialog')).toBe(true);
