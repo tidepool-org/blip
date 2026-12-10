@@ -6,6 +6,8 @@ const CssMinimizerPlugin = require('css-minimizer-webpack-plugin');
 const CopyWebpackPlugin = require('copy-webpack-plugin');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const RollbarSourceMapPlugin = require('rollbar-sourcemap-webpack-plugin');
+const CompressionPlugin = require('compression-webpack-plugin');
+const zlib = require('zlib');
 const ReactRefreshWebpackPlugin = require('@pmmmwh/react-refresh-webpack-plugin');
 const terser = require('terser');
 const fs = require('fs');
@@ -193,6 +195,23 @@ if (isDev) {
       accessToken: ROLLBAR_POST_SERVER_TOKEN,
       version: VERSION_SHA,
       publicPath: 'https://dynamichost',
+    }),
+    /** Precompress for express-static-gzip in server.js */
+    new CompressionPlugin({
+      filename: '[path][base].gz',
+      algorithm: 'gzip',
+      compressionOptions: { level: 9 },
+      test: /\.(js|css|svg)$/,
+      threshold: 1024,
+      minRatio: 0.8,
+    }),
+    new CompressionPlugin({
+      filename: '[path][base].br',
+      algorithm: 'brotliCompress',
+      compressionOptions: { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 11 } },
+      test: /\.(js|css|svg)$/,
+      threshold: 1024,
+      minRatio: 0.8,
     })
   );
 }

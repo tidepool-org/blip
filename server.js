@@ -5,6 +5,7 @@ const path = require('node:path');
 const express = require('express');
 const helmet = require('helmet');
 const bodyParser = require('body-parser');
+const expressStaticGzip = require('express-static-gzip');
 const crypto = require('node:crypto');
 
 const config = require('./config.server.js');
@@ -142,7 +143,13 @@ app.get('/silent-check-sso.html', (req, res) => {
   res.send(res.locals.ssoHtmlWithNonces);
 });
 
-app.use(express.static(staticDir, { index: false }));
+// Serves the .br/.gz files the production build writes next to each asset
+app.use(expressStaticGzip(staticDir, {
+  index: false,
+  enableBrotli: true,
+  orderPreference: ['br'],
+  serveStatic: { index: false },
+}));
 
 //So that we can use react-router and browser history
 app.get('*', (req, res) => {
