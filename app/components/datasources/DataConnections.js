@@ -33,6 +33,7 @@ import { Box, BoxProps } from 'theme-ui';
 import dexcomLogo from '../../core/icons/dexcom_logo.png';
 import libreLogo from '../../core/icons/libre_logo.svg';
 import ouraLogo from '../../core/icons/oura_logo.png';
+import tandemLogo from '../../core/icons/tandem_logo.png';
 import twiistLogo from '../../core/icons/twiist_logo.svg';
 import { colors } from '../../themes/baseTheme';
 
@@ -77,7 +78,7 @@ export const providers = {
   oura: {
     id: 'oauth/oura',
     displayName: 'Oura',
-    displayOrderIndex: 3,
+    displayOrderIndex: 4,
     restrictedTokenCreate: {
         paths: [
           '/v1/oauth/oura',
@@ -91,6 +92,23 @@ export const providers = {
     requiresLoggedInUser: true,
     requiresExistingDataSource: true,
     connectedMessage: t('Data donation only, not viewable on the platform'),
+  },
+  tandem: {
+    id: 'oauth/tandem',
+    displayName: 'Tandem',
+    displayOrderIndex: 3,
+    restrictedTokenCreate: {
+        paths: [
+          '/v1/oauth/tandem',
+        ],
+    },
+    dataSourceFilter: {
+      providerType: 'oauth',
+      providerName: 'tandem',
+    },
+    logoImage: tandemLogo,
+    awaitingDataMessage: t('Awaiting data, this can take up to an hour'),
+    justConnectedBannerTitle: t('Data from Tandem is on its way. This may take up to an hour.'),
   },
   twiist: {
     id: 'oauth/twiist',
@@ -117,6 +135,7 @@ export const getActiveProviders = (overrides = {}) => {
     abbott: true,
     dexcom: true,
     oura: true,
+    tandem: true,
     twiist: true,
   });
 
@@ -248,7 +267,7 @@ export const getConnectStateUI = (patient, isLoggedInUser, providerName) => {
   const showProviderConnectedMessage = !!providerConnectedMessage && !!dataSource?.lastImportTime;
 
   if (!dataSource?.lastImportTime && !providers[providerName]?.indeterminateDataImportTime) {
-    patientConnectedMessage = t('Awaiting data, this can take a few minutes');
+    patientConnectedMessage = providers[providerName]?.awaitingDataMessage || t('Awaiting data, this can take a few minutes');
     patientConnectedText = t('Connected');
   } else if (!dataSource?.latestDataTime) {
     patientConnectedMessage = t('No data found as of {{timeAgo}}', { timeAgo });

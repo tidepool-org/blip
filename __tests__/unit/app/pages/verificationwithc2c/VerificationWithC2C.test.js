@@ -65,7 +65,7 @@ describe('VerificationWithC2C', () => {
     expect(screen.getByText('Choose how you manage your diabetes')).toBeInTheDocument();
 
     // One Connect button per allowed provider
-    expect(screen.getAllByRole('button', { name: /Connect/ })).toHaveLength(3);
+    expect(screen.getAllByRole('button', { name: /Connect/ })).toHaveLength(4);
     expect(screen.getByRole('button', { name: /I have a different device/ })).toBeInTheDocument();
 
     // On the C2C page to start
@@ -80,16 +80,13 @@ describe('VerificationWithC2C', () => {
     expect(history.location.search).toBe('?restrictedTokenId=abc123');
   });
 
-  it('only renders the abbott, dexcom, and twiist providers', async () => {
+  it('only renders the twiist, dexcom, abbott, and tandem providers, in that order', async () => {
     renderComponent();
 
-    const allowedProviders = ['abbott', 'dexcom', 'twiist'];
+    const renderedProviders = screen.getAllByAltText(/.+/).map(img => img.getAttribute('alt'));
 
-    allowedProviders.forEach(providerName => {
-      expect(screen.getByAltText(providerName)).toBeInTheDocument();
-    });
-
-    expect(screen.getAllByRole('button', { name: /Connect/ })).toHaveLength(allowedProviders.length);
+    expect(renderedProviders).toEqual(['twiist', 'dexcom', 'abbott', 'tandem']);
+    expect(screen.getAllByRole('button', { name: /Connect/ })).toHaveLength(renderedProviders.length);
   });
 
   it('dispatches connectDataSourceSuccess with the provider id and popup url when the token is valid', async () => {
@@ -103,6 +100,19 @@ describe('VerificationWithC2C', () => {
     await waitFor(() => expect(actions.sync.connectDataSourceSuccess).toHaveBeenCalledWith(
       'oauth/twiist',      // providerId
       'http://app.tidepool.test/v1/oauth/twiist/authorize?restricted_token=abc123',  // data connection popup url
+    ));
+  });
+
+  it('opens the tandem authorize popup when tandem is connected with a valid token', async () => {
+    renderComponent();
+
+    mockUnwrap.mockResolvedValue({ isValid: true });
+    await userEvent.click(screen.getAllByRole('button', { name: /Connect/ })[3]);
+    expect(mockValidateRestrictedToken).toHaveBeenCalledWith({ restrictedToken: 'abc123', providerName: 'tandem' });
+
+    await waitFor(() => expect(actions.sync.connectDataSourceSuccess).toHaveBeenCalledWith(
+      'oauth/tandem',
+      'http://app.tidepool.test/v1/oauth/tandem/authorize?restricted_token=abc123',
     ));
   });
 
