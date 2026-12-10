@@ -31,6 +31,20 @@ const formatPercentChangeCopy = (t, currentValue, previousValue) => {
   }
 };
 
+const formatVeryLowChangeCopy = (t, currentFraction, previousFraction, currentPercent, previousPercent) => {
+  const currOut = formatStatsPercentage(currentFraction, { showLessThanOne: true });
+  const prevOut = formatStatsPercentage(previousFraction, { showLessThanOne: true });
+
+  if (currOut === prevOut) return t('Did not change');
+
+  if (prevOut === '0'  && currOut === '<1') return t('Increased by {{ delta }}%', { delta: '<1' });
+  if (prevOut === '<1' && currOut === '1')  return t('Increased by {{ delta }}%', { delta: '<1' });
+  if (prevOut === '<1' && currOut === '0')  return t('Decreased by {{ delta }}%', { delta: '<1' });
+  if (prevOut === '1'  && currOut === '<1') return t('Decreased by {{ delta }}%', { delta: '<1' });
+
+  return formatPercentChangeCopy(t, currentPercent, previousPercent);
+};
+
 const Category = styled(Flex)`
   flex-direction: column;
   align-items: center;
@@ -124,10 +138,19 @@ const getRenderedValues = (agpCGM, offsetAgpCGM, t) => {
   const timeInHighPercentDeltaCopy = formatPercentChangeCopy(t, timeInHighPercent, offsetTimeInHighPercent);
   const timeInTargetPercentDeltaCopy = formatPercentChangeCopy(t, timeInTargetPercent, offsetTimeInTargetPercent);
   const timeInLowPercentDeltaCopy = formatPercentChangeCopy(t, timeInLowPercent, offsetTimeInLowPercent);
-  const timeInVeryLowPercentDeltaCopy = formatPercentChangeCopy(t, timeInVeryLowPercent, offsetTimeInVeryLowPercent);
+  const timeInVeryLowPercentDeltaCopy = formatVeryLowChangeCopy(
+    t,
+    timeInVeryLowFraction,
+    offsetTimeInVeryLowFraction,
+    timeInVeryLowPercent,
+    offsetTimeInVeryLowPercent
+  );
 
   const offsetSensorUsageAGP = bankersRound(offsetSensorUsageAGPRaw, 1);
   const sensorUsageAGPDeltaCopy = formatPercentChangeCopy(t, bankersRound(sensorUsageAGP, 1), bankersRound(offsetSensorUsageAGPRaw, 1));
+
+  // Render values between 0% and 1% as '<1%'
+  const offsetTimeInVeryLowPercentFormatted = formatStatsPercentage(offsetTimeInVeryLowFraction, { showLessThanOne: true });
 
   return {
     dateRange,
@@ -143,7 +166,7 @@ const getRenderedValues = (agpCGM, offsetAgpCGM, t) => {
     offsetTimeInHighPercent,
     offsetTimeInTargetPercent,
     offsetTimeInLowPercent,
-    offsetTimeInVeryLowPercent: formatStatsPercentage(offsetTimeInVeryLowFraction, { showLessThanOne: true }),
+    offsetTimeInVeryLowPercent: offsetTimeInVeryLowPercentFormatted,
 
     sensorUsageAGPDeltaCopy,
     offsetSensorUsageAGP,
