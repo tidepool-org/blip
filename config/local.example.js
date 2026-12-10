@@ -35,6 +35,7 @@ const environments = {
   qa3: 'https://qa3.development.tidepool.org',
   qa4: 'https://qa4.development.tidepool.org',
   qa5: 'https://qa5.development.tidepool.org',
+  qa6: 'https://qa6.development.tidepool.org',
   int: 'https://int-app.tidepool.org',
   prd: 'https://app.tidepool.org',
 };
