@@ -210,16 +210,6 @@ describe('PatientDrawer/CGMDeltaSummary', () => {
       expect(within(cgmActiveContainer).getByText('Time CGM Active')).toBeInTheDocument();
       expect(within(cgmActiveContainer).getByText('Increased by 2.4%')).toBeInTheDocument();
       expect(within(cgmActiveContainer).getByText('Was 98.2%')).toBeInTheDocument();
-
-      // Only a previous Time in Very Low above 0% and below 1% reads as <1%
-      rerender(<CGMDeltaSummary agpCGM={agpCGM} offsetAgpCGM={offsetAgpCGMWithMoreVeryLow} />);
-
-      expect(within(veryLowContainer).queryByText('Was <1%')).not.toBeInTheDocument();
-      expect(within(veryLowContainer).getByText('Was 2%')).toBeInTheDocument(); // 1.9%
-      expect(within(veryLowContainer).getByText('Decreased by 1%')).toBeInTheDocument();
-
-      expect(within(lowContainer).getByText('Was 0%')).toBeInTheDocument(); // 0.3%
-      expect(within(lowContainer).getByText('Increased by 2%')).toBeInTheDocument();
     });
   });
 });

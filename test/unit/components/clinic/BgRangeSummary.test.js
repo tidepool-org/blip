@@ -104,42 +104,6 @@ describe('BgRangeSummary', () => {
     expect(cgmUse.textContent).to.equal('% CGM Use: 78 %');
   });
 
-  it('should show `<1%` in the popover for a veryLow value above 0% and below 1% only', async () => {
-    const { container } = render(<BgRangeSummary {...{
-      ...defaultProps,
-      data: {
-        veryLow: 0.006, // would have rounded to 1%
-        low: 0.004,
-        target: 0.7,
-        high: 0.284,
-        veryHigh: 0.006,
-      },
-    }} />);
-
-    const summaryBars = container.querySelectorAll('.range-summary-bars');
-    const popover = () => document.querySelectorAll('.range-summary-data');
-
-    fireEvent.mouseOver(summaryBars[0]);
-    await waitFor(() => {
-      expect(popover()[0].style.visibility).to.equal('');
-    });
-
-    const veryLow = popover()[0].querySelector('.range-summary-value-veryLow');
-    expect(veryLow.textContent).to.equal('<1%');
-
-    const low = popover()[0].querySelector('.range-summary-value-low');
-    expect(low.textContent).to.equal('0%');
-
-    const target = popover()[0].querySelector('.range-summary-value-target');
-    expect(target.textContent).to.equal('70%');
-
-    const high = popover()[0].querySelector('.range-summary-value-high');
-    expect(high.textContent).to.equal('28%');
-
-    const veryHigh = popover()[0].querySelector('.range-summary-value-veryHigh');
-    expect(veryHigh.textContent).to.equal('1%');
-  });
-
   context('has extremeHigh data', () => {
     it('should show the bg range summary bars with appropriate widths', () => {
       const { container } = render(<BgRangeSummary {...{

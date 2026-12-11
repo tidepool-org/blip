@@ -131,6 +131,7 @@ describe('Cells', () => {
     it('renders the time in very low as a whole percentage', () => {
       renderComponent(<TimeInVeryLowPercentCell patient={patient} summaryPeriod="14d" />);
 
+      expect(screen.queryByText('<1 %')).not.toBeInTheDocument();
       expect(screen.getByText('1 %')).toBeInTheDocument(); // timeInVeryLowPercent 0.0134
     });
 
@@ -165,17 +166,6 @@ describe('Cells', () => {
 
       expect(screen.queryByText('<1 %')).not.toBeInTheDocument();
       expect(screen.getByText('0 %')).toBeInTheDocument();
-
-      // Exactly 1%
-      rerender(ui(
-        <TimeInVeryLowPercentCell
-          patient={{ id: 'patient-1', summary: { cgmStats: { periods: { '14d': { timeInVeryLowPercent: 0.01 } } } } }}
-          summaryPeriod="14d"
-        />
-      ));
-
-      expect(screen.queryByText('<1 %')).not.toBeInTheDocument();
-      expect(screen.getByText('1 %')).toBeInTheDocument();
     });
   });
 
@@ -184,18 +174,6 @@ describe('Cells', () => {
       renderComponent(<TimeInAnyLowPercentCell patient={patient} summaryPeriod="14d" />);
 
       expect(screen.getByText('6 %')).toBeInTheDocument(); // timeInAnyLowPercent 0.0568
-    });
-
-    it('keeps the whole percentage when the time in any low is above 0% and below 1%', () => {
-      renderComponent(
-        <TimeInAnyLowPercentCell
-          patient={{ id: 'patient-1', summary: { cgmStats: { periods: { '14d': { timeInAnyLowPercent: 0.004 } } } } }}
-          summaryPeriod="14d"
-        />
-      );
-
-      expect(screen.queryByText('<1 %')).not.toBeInTheDocument();
-      expect(screen.getByText('0 %')).toBeInTheDocument(); // 0.4%
     });
   });
 

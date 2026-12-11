@@ -51,8 +51,6 @@ export default class CGMExclusionQuery {
     return param.endsWith('Delta');
   }
 
-  // Pass `adjustForRounding: false` when the view doesn't round values across the cutoff,
-  // so the query compares the raw value as given, e.g. X >= 1% queries X >= 1%
   addRule(name, param, operator, value, opts = {}) {
     const { adjustForRounding = true } = opts;
 
