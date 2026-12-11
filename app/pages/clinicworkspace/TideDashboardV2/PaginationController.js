@@ -14,18 +14,24 @@ const PaginationController = ({ total, resolvedOffset }) => {
 
   const handleChangeOffset = (newOffset) => dispatch(setOffset(newOffset));
 
+  if (!total) return null;
+
+  const showControls = total > LIMIT;
+
   return (
     <Grid sx={{ gridTemplateColumns: '1fr 2fr 1fr', borderBottom: `1px solid ${vizColors.gray10}` }}>
       <Flex sx={{ alignItems: 'flex-end', padding: '0 0 24px 12px' }}>
         <PatientCount offset={resolvedOffset ?? offset} limit={LIMIT} total={total} />
       </Flex>
       <Flex pb={4} sx={{ maxWidth: '640px', justifyContent: 'center', margin: '0 auto' }}>
-        <PageControls
-          limit={LIMIT}
-          total={total}
-          offset={offset}
-          onOffsetChange={handleChangeOffset}
-        />
+        {showControls &&
+          <PageControls
+            limit={LIMIT}
+            total={total}
+            offset={offset}
+            onOffsetChange={handleChangeOffset}
+          />
+        }
       </Flex>
     </Grid>
   );
