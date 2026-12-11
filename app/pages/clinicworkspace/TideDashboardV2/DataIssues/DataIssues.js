@@ -137,7 +137,9 @@ const DataIssues = ({ api }) => {
           '&:hover': { cursor: 'pointer', borderColor: vizColors.gray30 },
         }}
       >
-        <Text sx={{ fontSize: 2 }}>{t('Device Issues ({{count}})', { count: patients.length })}</Text>
+        <Text sx={{ fontSize: 1, color: vizColors.purple90 }}>
+          {t('Device Issues ({{count}})', { count: patients.length })}
+        </Text>
 
         <Icon
           variant="static"

@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Flex, Box } from 'theme-ui';
 import { utils as vizUtils, colors as vizColors } from '@tidepool/viz';
 import styled from '@emotion/styled';
-const { bankersRound } = vizUtils.stat;
+const { bankersRound, formatStatsPercentage } = vizUtils.stat;
 const { getTimezoneFromTimePrefs } = vizUtils.datetime;
 import { MS_IN_HOUR } from '../../../core/constants';
 
@@ -29,6 +29,23 @@ const formatPercentChangeCopy = (t, currentValue, previousValue) => {
   } else {
     return t('Decreased by {{ delta }}%', { delta: renderedDelta });
   }
+};
+
+const formatVeryLowChangeCopy = (t, currentFraction, previousFraction, currentPercent, previousPercent) => {
+  const currOut = formatStatsPercentage(currentFraction, { showLessThanOne: true });
+  const prevOut = formatStatsPercentage(previousFraction, { showLessThanOne: true });
+
+  // If the values are the exact same, render that they didn't change
+  if (currOut === prevOut) return t('Did not change');
+
+  // If both values are 0% < x < 1%, render "Increased/Decreased by <1%"
+  if (prevOut === '0'  && currOut === '<1') return t('Increased by {{ delta }}%', { delta: '<1' });
+  if (prevOut === '<1' && currOut === '1')  return t('Increased by {{ delta }}%', { delta: '<1' });
+  if (prevOut === '<1' && currOut === '0')  return t('Decreased by {{ delta }}%', { delta: '<1' });
+  if (prevOut === '1'  && currOut === '<1') return t('Decreased by {{ delta }}%', { delta: '<1' });
+
+  // Otherwise, render the default copy
+  return formatPercentChangeCopy(t, currentPercent, previousPercent);
 };
 
 const Category = styled(Flex)`
@@ -124,10 +141,19 @@ const getRenderedValues = (agpCGM, offsetAgpCGM, t) => {
   const timeInHighPercentDeltaCopy = formatPercentChangeCopy(t, timeInHighPercent, offsetTimeInHighPercent);
   const timeInTargetPercentDeltaCopy = formatPercentChangeCopy(t, timeInTargetPercent, offsetTimeInTargetPercent);
   const timeInLowPercentDeltaCopy = formatPercentChangeCopy(t, timeInLowPercent, offsetTimeInLowPercent);
-  const timeInVeryLowPercentDeltaCopy = formatPercentChangeCopy(t, timeInVeryLowPercent, offsetTimeInVeryLowPercent);
+  const timeInVeryLowPercentDeltaCopy = formatVeryLowChangeCopy(
+    t,
+    timeInVeryLowFraction,
+    offsetTimeInVeryLowFraction,
+    timeInVeryLowPercent,
+    offsetTimeInVeryLowPercent
+  );
 
   const offsetSensorUsageAGP = bankersRound(offsetSensorUsageAGPRaw, 1);
   const sensorUsageAGPDeltaCopy = formatPercentChangeCopy(t, bankersRound(sensorUsageAGP, 1), bankersRound(offsetSensorUsageAGPRaw, 1));
+
+  // Render values between 0% and 1% as '<1%'
+  const offsetTimeInVeryLowPercentFormatted = formatStatsPercentage(offsetTimeInVeryLowFraction, { showLessThanOne: true });
 
   return {
     dateRange,
@@ -143,7 +169,7 @@ const getRenderedValues = (agpCGM, offsetAgpCGM, t) => {
     offsetTimeInHighPercent,
     offsetTimeInTargetPercent,
     offsetTimeInLowPercent,
-    offsetTimeInVeryLowPercent,
+    offsetTimeInVeryLowPercent: offsetTimeInVeryLowPercentFormatted,
 
     sensorUsageAGPDeltaCopy,
     offsetSensorUsageAGP,

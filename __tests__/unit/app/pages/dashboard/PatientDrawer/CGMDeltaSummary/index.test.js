@@ -7,6 +7,7 @@
 
 import React from 'react';
 import { render, screen, within } from '@testing-library/react';
+import merge from 'lodash/merge';
 
 import CGMDeltaSummary from '@app/components/PatientDrawer/CGMDeltaSummary';
 
@@ -134,6 +135,17 @@ const offsetAgpCGM = {
   },
 };
 
+const offsetAgpCGMWithMoreVeryLow = merge({}, offsetAgpCGM, {
+  data: { current: { stats: { timeInRange: { counts: {
+    veryLow: 76, // 1.9%
+    low: 12, // 0.3%
+    target: 3173,
+    high: 588,
+    veryHigh: 126,
+    total: 3975,
+  } } } } },
+});
+
 describe('PatientDrawer/CGMDeltaSummary', () => {
   describe('When data is not present', () => {
     it('renders nothing', () => {
@@ -160,7 +172,7 @@ describe('PatientDrawer/CGMDeltaSummary', () => {
 
   describe('When data is present', () => {
     it('renders the data in the expected format', () => {
-      render(<CGMDeltaSummary agpCGM={agpCGM} offsetAgpCGM={offsetAgpCGM} />);
+      const { rerender } = render(<CGMDeltaSummary agpCGM={agpCGM} offsetAgpCGM={offsetAgpCGM} />);
 
       const veryLowContainer = screen.getByTestId('cgm-delta-summary-very-low');
       const lowContainer = screen.getByTestId('cgm-delta-summary-low');
@@ -172,7 +184,7 @@ describe('PatientDrawer/CGMDeltaSummary', () => {
       expect(veryLowContainer).toBeInTheDocument();
       expect(within(veryLowContainer).getByText('Time in Very Low')).toBeInTheDocument();
       expect(within(veryLowContainer).getByText('Did not change')).toBeInTheDocument();
-      expect(within(veryLowContainer).getByText('Was 1%')).toBeInTheDocument();
+      expect(within(veryLowContainer).getByText('Was <1%')).toBeInTheDocument(); // 0.91%
 
       expect(lowContainer).toBeInTheDocument();
       expect(within(lowContainer).getByText('Time in Low')).toBeInTheDocument();

@@ -68,7 +68,7 @@ describe('BgRangeSummary', () => {
     });
 
     const veryLow = popover()[0].querySelector('.range-summary-value-veryLow');
-    expect(veryLow.textContent).to.equal('0%');
+    expect(veryLow.textContent).to.equal('<1%'); // 0.04%, only veryLow shows <1%
 
     const low = popover()[0].querySelector('.range-summary-value-low');
     expect(low.textContent).to.equal('0%');
@@ -159,7 +159,7 @@ describe('BgRangeSummary', () => {
       });
 
       const veryLow = popover()[0].querySelector('.range-summary-value-veryLow');
-      expect(veryLow.textContent).to.equal('0%');
+      expect(veryLow.textContent).to.equal('<1%'); // 0.04%, only veryLow shows <1%
 
       const low = popover()[0].querySelector('.range-summary-value-low');
       expect(low.textContent).to.equal('0%');

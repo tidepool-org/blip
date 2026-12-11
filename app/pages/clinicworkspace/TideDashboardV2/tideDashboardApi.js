@@ -8,7 +8,7 @@ import CGMExclusionQuery from './CGMExclusionQuery';
 const { VERY_LOW, ANY_LOW, DROP_IN_TIR, ANY_HIGH, VERY_HIGH, LOW_CGM_WEAR, TARGET } = CATEGORY;
 
 export const tideDashboardExclusionQuery = new CGMExclusionQuery()
-  .addRule(VERY_LOW, 'cgm.timeInVeryLowPercent', '>=', 0.01)         // queries >0.005
+  .addRule(VERY_LOW, 'cgm.timeInVeryLowPercent', '>=', 0.01, { adjustForRounding: false }) // queries >=0.01
   .addRule(ANY_LOW, 'cgm.timeInAnyLowPercent', '>=', 0.04)           // queries >=0.035
   .addRule(DROP_IN_TIR, 'cgm.timeInTargetPercentDelta', '<=', -0.15) // queries <-0.145
   .addRule(ANY_HIGH, 'cgm.timeInAnyHighPercent', '>=', 0.25)         // queries >0.245
