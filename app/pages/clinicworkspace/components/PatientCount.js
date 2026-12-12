@@ -15,7 +15,7 @@ const PatientCount = ({ total = 0, offset = 0, limit }) => {
   // Only one page worth of results
   if (total <= limit) return (
     <Text sx={{ fontSize: 0, color: vizColors.gray30 }}>
-      {t('Showing {{total}} patients', { total })}
+      {t('Showing {{ count }} patients', { count: total })}
     </Text>
   );
 
