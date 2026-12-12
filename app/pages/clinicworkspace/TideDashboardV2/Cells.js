@@ -24,8 +24,6 @@ import {
   setDataConnectionsModalPatientId,
 } from './tideDashboardSlice';
 
-import { useFlags } from 'launchdarkly-react-client-sdk';
-
 export const COMPACT = '@container (max-width: 1200px)';
 
 export const PatientCell = ({ patient, showEmail = false }) => {
@@ -78,8 +76,6 @@ export const TimeInRangePercentBarChartCell = ({ patient, summaryPeriod }) => {
   const clinic = useSelector(state => state.blip.clinics?.[selectedClinicId]);
   const clinicBgUnits = clinic?.preferredBgUnits || MGDL_UNITS;
 
-  const { showExtremeHigh } = useFlags();
-
   return <BgSummaryCell
     id={patient?.id}
     summary={patient?.summary?.cgmStats?.periods?.[summaryPeriod]}
@@ -87,7 +83,7 @@ export const TimeInRangePercentBarChartCell = ({ patient, summaryPeriod }) => {
     activeSummaryPeriod={summaryPeriod}
     glycemicRanges={patient?.glycemicRanges}
     clinicBgUnits={clinicBgUnits}
-    showExtremeHigh={showExtremeHigh || false}
+    showExtremeHigh={false}
   />;
 };
 

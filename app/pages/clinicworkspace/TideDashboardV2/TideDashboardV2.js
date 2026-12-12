@@ -43,6 +43,7 @@ const tableContainerProps = {
 
     // Sort is fixed per category, so the sort label is not interactive
     '.MuiTableSortLabel-root': { cursor: 'default', interactivity: 'inert' },
+    '.MuiTableCell-head': { cursor: 'default' },
   },
 };
 
