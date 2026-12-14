@@ -11,6 +11,7 @@ import DeltaBar from '../../../components/elements/DeltaBar';
 import utils from '../../../core/utils';
 import { trackMetric } from '../../../core/metricUtils';
 
+import isNil from 'lodash/isNil';
 import isUndefined from 'lodash/isUndefined';
 
 import PopoverMenu from '../../../components/elements/PopoverMenu';
@@ -151,7 +152,7 @@ export const ChangeTIRHeader = withTranslation()(({ t }) => (
 export const ChangeTIRCell = ({ patient, summaryPeriod }) => {
   const rawValue = patient?.summary?.cgmStats?.periods?.[summaryPeriod]?.timeInTargetPercentDelta;
 
-  if (!rawValue) return <Text sx={{ fontWeight: 'medium' }}>-</Text>;
+  if (isNil(rawValue)) return <Text sx={{ fontWeight: 'medium' }}>-</Text>;
 
   const value = utils.formatDecimal(rawValue * 100, 0);
 
