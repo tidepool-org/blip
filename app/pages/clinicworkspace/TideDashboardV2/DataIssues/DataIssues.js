@@ -2,6 +2,8 @@ import React, { useCallback, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useHistory } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import noop from 'lodash/noop';
+import sortBy from 'lodash/sortBy';
 import { Box, Flex, Text } from 'theme-ui';
 import { colors as vizColors } from '@tidepool/viz';
 import KeyboardArrowLeftIcon from '@material-ui/icons/KeyboardArrowLeft';
@@ -39,11 +41,22 @@ const usePatientFromClinic = (patientId) => {
   return patient;
 };
 
+const containerProps = {
+  sx: {
+    containerType: 'inline-size',
+
+    // Sort is fixed, so the sort label is not interactive
+    '.MuiTableSortLabel-root': { cursor: 'default', interactivity: 'inert' },
+  },
+};
+
 const DataIssues = ({ api }) => {
   const { t } = useTranslation();
   const history = useHistory();
   const pageName = useClinicMetricsPageName();
-  const { patients } = useTideReportNoDataPatients();
+
+  const { patients: noDataPatients } = useTideReportNoDataPatients();
+  const patients = sortBy(noDataPatients, 'lastData');
 
   const [activePatientId, setActivePatientId] = useState(null);
   const [isAccordionOpen, setIsAccordionOpen] = useState(false);
@@ -92,6 +105,7 @@ const DataIssues = ({ api }) => {
       title: t('Days Since Last Data'),
       field: 'daysSinceLastData',
       align: 'center',
+      sortable: true,
       render: patient => <DaysSinceLastDataCell patient={patient} />,
     },
     {
@@ -161,8 +175,11 @@ const DataIssues = ({ api }) => {
             columns={columns}
             data={patients}
             emptyContentNode={<EmptyContentNode />}
-            containerProps={{ sx: { containerType: 'inline-size' } }}
+            containerProps={containerProps}
             onClickRow={handleClickRow}
+            onSort={noop} // disabled
+            order="desc"
+            orderBy="daysSinceLastData"
           />
         </Box>
       </Box>

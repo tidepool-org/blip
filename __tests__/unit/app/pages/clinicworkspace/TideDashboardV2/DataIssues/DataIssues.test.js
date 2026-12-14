@@ -172,9 +172,9 @@ describe('DataIssues', () => {
     await userEvent.click(within(screen.getByTestId('tideDashboardDataIssuesTable-row-0')).getByRole('button', { name: 'View' }));
     expect(history.location.pathname).toBe('/dashboard/tide');
 
-    // Unlike the main table, rows always open trends rather than the patient drawer
+    // Unlike the main table, rows always open trends rather than the patient drawer.
     await userEvent.click(screen.getByTestId('tideDashboardDataIssuesTable-row-0-fullName'));
-    expect(history.location.pathname).toBe('/patients/patient-1/data/trends');
+    expect(history.location.pathname).toBe('/patients/patient-2/data/trends');
     expect(history.location.search).toBe('?dashboard=tide');
   });
 });
