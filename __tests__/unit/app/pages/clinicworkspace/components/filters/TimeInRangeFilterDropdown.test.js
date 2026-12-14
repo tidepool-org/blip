@@ -130,7 +130,7 @@ describe('TimeInRangeFilterDropdown', () => {
 
       await userEvent.click(screen.getByRole('button', { name: /Time in Range/ }));
 
-      // This is the only option using a "Less than" threshold (the rest use "Greater than")
+      // This is the only option using a "Less than" threshold (the rest use "Greater than or equal to")
       expect(screen.getByText(/Less than 70%/)).toBeInTheDocument();
 
       await userEvent.click(screen.getByRole('checkbox', { name: /Not meeting TIR/ }));
@@ -142,11 +142,11 @@ describe('TimeInRangeFilterDropdown', () => {
       renderComponent({ timeInRange: [] });
       await userEvent.click(screen.getByRole('button', { name: /Time in Range/ }));
 
-      expect(screen.getByText('Greater than 1% Time <54 mg/dL')).toBeInTheDocument(); // Very Low
-      expect(screen.getByText('Greater than 4% Time <70 mg/dL')).toBeInTheDocument(); // Low
+      expect(screen.getByText('Greater than or equal to 1% Time <54 mg/dL')).toBeInTheDocument(); // Very Low
+      expect(screen.getByText('Greater than or equal to 4% Time <70 mg/dL')).toBeInTheDocument(); // Low
       expect(screen.getByText('Less than 70% Time between 70-180 mg/dL')).toBeInTheDocument(); // Not meeting TIR
-      expect(screen.getByText('Greater than 25% Time >180 mg/dL')).toBeInTheDocument(); // High
-      expect(screen.getByText('Greater than 5% Time >250 mg/dL')).toBeInTheDocument(); // Very High
+      expect(screen.getByText('Greater than or equal to 25% Time >180 mg/dL')).toBeInTheDocument(); // High
+      expect(screen.getByText('Greater than or equal to 5% Time >250 mg/dL')).toBeInTheDocument(); // Very High
     });
 
     it('renders the range definitions in mmol/L units', async () => {
@@ -160,11 +160,11 @@ describe('TimeInRangeFilterDropdown', () => {
       renderComponent({ timeInRange: [] });
       await userEvent.click(screen.getByRole('button', { name: /Time in Range/ }));
 
-      expect(screen.getByText('Greater than 1% Time <3.0 mmol/L')).toBeInTheDocument(); // Very Low
-      expect(screen.getByText('Greater than 4% Time <3.9 mmol/L')).toBeInTheDocument(); // Low
+      expect(screen.getByText('Greater than or equal to 1% Time <3.0 mmol/L')).toBeInTheDocument(); // Very Low
+      expect(screen.getByText('Greater than or equal to 4% Time <3.9 mmol/L')).toBeInTheDocument(); // Low
       expect(screen.getByText('Less than 70% Time between 3.9-10.0 mmol/L')).toBeInTheDocument(); // Not meeting TIR
-      expect(screen.getByText('Greater than 25% Time >10.0 mmol/L')).toBeInTheDocument(); // High
-      expect(screen.getByText('Greater than 5% Time >13.9 mmol/L')).toBeInTheDocument(); // Very High
+      expect(screen.getByText('Greater than or equal to 25% Time >10.0 mmol/L')).toBeInTheDocument(); // High
+      expect(screen.getByText('Greater than or equal to 5% Time >13.9 mmol/L')).toBeInTheDocument(); // Very High
     });
   });
 });
