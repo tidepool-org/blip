@@ -45,7 +45,8 @@ const containerProps = {
   sx: {
     containerType: 'inline-size',
 
-    // Sort is fixed, so the sort label is not interactive
+    // Sort is fixed, so the header and sort label are not interactive
+    '.MuiTableHead-root .MuiTableRow-root': { cursor: 'default' },
     '.MuiTableSortLabel-root': { cursor: 'default', interactivity: 'inert' },
   },
 };
