@@ -6204,9 +6204,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@tidepool/viz@npm:1.107.0-web-4858-very-low-pct.1":
-  version: 1.107.0-web-4858-very-low-pct.1
-  resolution: "@tidepool/viz@npm:1.107.0-web-4858-very-low-pct.1"
+"@tidepool/viz@npm:1.107.0-web-4858-very-low-pct.2":
+  version: 1.107.0-web-4858-very-low-pct.2
+  resolution: "@tidepool/viz@npm:1.107.0-web-4858-very-low-pct.2"
   dependencies:
     bluebird: 3.7.2
     bows: 1.7.2
@@ -6267,7 +6267,7 @@ __metadata:
     react-dom: 16.x
     react-redux: 8.x
     redux: 4.x
-  checksum: 605b2182dc6742ae225dda4110aad5bf8fdecf8453721e5f4837ac101fa6579886dc476ed07454027f7212dcc6396630a04ffcd6890fa36b220e7bc724fc5aef
+  checksum: f1193aee32b66235a3d216335229363dc22239198b8f4dd3b5809f24f9205fea0b6383011cdd13dbcba14fa0ce4eda37548535d030c36b5d4e78b3dae50b5abf
   languageName: node
   linkType: hard
 
@@ -8353,7 +8353,7 @@ __metadata:
     "@testing-library/react": 12.1.5
     "@testing-library/react-hooks": 8.0.1
     "@testing-library/user-event": 14.6.1
-    "@tidepool/viz": 1.107.0-web-4858-very-low-pct.1
+    "@tidepool/viz": 1.107.0-web-4858-very-low-pct.2
     "@types/jest": 29.5.14
     async: 2.6.4
     autoprefixer: 10.4.16
