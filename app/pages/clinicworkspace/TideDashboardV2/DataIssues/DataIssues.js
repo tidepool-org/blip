@@ -139,7 +139,11 @@ const DataIssues = ({ api }) => {
   return (
     <Box id="tide-dashboard-data-issues" my={5}>
       <Flex
+        tabIndex={0}
         onClick={() => setIsAccordionOpen(isOpen => !isOpen)}
+        onKeyDown={evt => {
+          if (evt.key === ' ' || evt.key === 'Enter') setIsAccordionOpen(isOpen => !isOpen);
+        }}
         className="data-issues-section-label"
         sx={{
           justifyContent: 'space-between',
