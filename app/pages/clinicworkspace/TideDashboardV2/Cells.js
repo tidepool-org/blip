@@ -25,6 +25,9 @@ import {
 } from './tideDashboardSlice';
 
 import { useFlags } from 'launchdarkly-react-client-sdk';
+import { utils as vizUtils } from '@tidepool/viz';
+
+const { formatStatsPercentage } = vizUtils.stat;
 
 export const COMPACT = '@container (max-width: 1200px)';
 
@@ -102,7 +105,7 @@ export const TimeInTargetPercentCell = ({ patient, summaryPeriod }) => {
 
 export const TimeInVeryLowPercentCell = ({ patient, summaryPeriod }) => {
   const rawValue = patient?.summary?.cgmStats?.periods?.[summaryPeriod]?.timeInVeryLowPercent;
-  const value = utils.formatDecimal(rawValue * 100, 0);
+  const value = formatStatsPercentage(rawValue, { showLessThanOne: true });
 
   return <NumericTemplateCell value={value} isPercent />;
 };

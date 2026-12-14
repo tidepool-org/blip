@@ -11,20 +11,20 @@ describe ('tideDashboardApi', () => {
 
     it('returns correct query args for VERY_LOW category', () => {
       expect(tideDashboardExclusionQuery.getQueryParams(VERY_LOW)).toStrictEqual({
-        'cgm.timeInVeryLowPercent': '>0.005', // >= 1%
+        'cgm.timeInVeryLowPercent': '>=0.01', // >= 1%
       });
     });
 
     it('returns correct query args for ANY_LOW category', () => {
       expect(tideDashboardExclusionQuery.getQueryParams(ANY_LOW)).toStrictEqual({
-        'cgm.timeInVeryLowPercent': '<=0.005', // < 1%
+        'cgm.timeInVeryLowPercent': '<0.01', // < 1%
         'cgm.timeInAnyLowPercent': '>=0.035', // >= 4%
       });
     });
 
     it('returns correct query args for DROP_IN_TIR category', () => {
       expect(tideDashboardExclusionQuery.getQueryParams(DROP_IN_TIR)).toStrictEqual({
-        'cgm.timeInVeryLowPercent': '<=0.005', // < 1%
+        'cgm.timeInVeryLowPercent': '<0.01', // < 1%
         'cgm.timeInAnyLowPercent': '<0.035', // < 4%
         'cgm.timeInTargetPercentDelta': '<-0.145', // <= -15%
       });
@@ -32,7 +32,7 @@ describe ('tideDashboardApi', () => {
 
     it('returns correct query args for ANY_HIGH category', () => {
       expect(tideDashboardExclusionQuery.getQueryParams(ANY_HIGH)).toStrictEqual({
-        'cgm.timeInVeryLowPercent': '<=0.005', // < 1%
+        'cgm.timeInVeryLowPercent': '<0.01', // < 1%
         'cgm.timeInAnyLowPercent': '<0.035', // < 4%
         'cgm.timeInTargetPercentDelta': '>=-0.145', // > -15%
         includeNullDeltas: 'cgm.timeInTargetPercentDelta',
@@ -42,7 +42,7 @@ describe ('tideDashboardApi', () => {
 
     it('returns correct query args for VERY_HIGH category', () => {
       expect(tideDashboardExclusionQuery.getQueryParams(VERY_HIGH)).toStrictEqual({
-        'cgm.timeInVeryLowPercent': '<=0.005', // < 1%
+        'cgm.timeInVeryLowPercent': '<0.01', // < 1%
         'cgm.timeInAnyLowPercent': '<0.035', // < 4%
         'cgm.timeInTargetPercentDelta': '>=-0.145', // > -15%
         includeNullDeltas: 'cgm.timeInTargetPercentDelta',
@@ -53,7 +53,7 @@ describe ('tideDashboardApi', () => {
 
     it('returns correct query args for LOW_CGM_WEAR category', () => {
       expect(tideDashboardExclusionQuery.getQueryParams(LOW_CGM_WEAR)).toStrictEqual({
-        'cgm.timeInVeryLowPercent': '<=0.005', // < 1%
+        'cgm.timeInVeryLowPercent': '<0.01', // < 1%
         'cgm.timeInAnyLowPercent': '<0.035', // < 4%
         'cgm.timeInTargetPercentDelta': '>=-0.145', // > -15%
         includeNullDeltas: 'cgm.timeInTargetPercentDelta',
@@ -65,7 +65,7 @@ describe ('tideDashboardApi', () => {
 
     it('returns correct query args for TARGET category', () => {
       expect(tideDashboardExclusionQuery.getQueryParams(TARGET)).toStrictEqual({
-        'cgm.timeInVeryLowPercent': '<=0.005', // < 1%
+        'cgm.timeInVeryLowPercent': '<0.01', // < 1%
         'cgm.timeInAnyLowPercent': '<0.035', // < 4%
         'cgm.timeInTargetPercentDelta': '>=-0.145', // > -15%
         includeNullDeltas: 'cgm.timeInTargetPercentDelta',
@@ -97,7 +97,7 @@ describe ('tideDashboardApi', () => {
         sites: 'siteId1,siteId2',
         omitNonStandardRanges: true,
         'cgm.timeInAnyLowPercent': '>=0.035',
-        'cgm.timeInVeryLowPercent': '<=0.005',
+        'cgm.timeInVeryLowPercent': '<0.01',
         sort: '-timeInAnyLowPercent',
         sortType: 'cgm',
       });
@@ -123,7 +123,7 @@ describe ('tideDashboardApi', () => {
         sites: undefined,
         omitNonStandardRanges: true,
         'cgm.timeInAnyLowPercent': '>=0.035',
-        'cgm.timeInVeryLowPercent': '<=0.005',
+        'cgm.timeInVeryLowPercent': '<0.01',
         sort: '-timeInAnyLowPercent',
         sortType: 'cgm',
       });
