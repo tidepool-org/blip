@@ -121,13 +121,13 @@ const buildColumnTypes = (t, category, summaryPeriod, thresholds) => ({
   tags: {
     title: t('Tags'),
     field: 'tags',
-    align: 'center',
+    align: 'left',
     render: patient => <TagListCell patient={patient} />,
   },
   lastReviewed: {
     title: t('Last Reviewed'),
     field: 'lastReviewed',
-    align: 'center',
+    align: 'left',
     render: patient => <PatientLastReviewedCell patient={patient} />,
   },
   moreMenu: {
