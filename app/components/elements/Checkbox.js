@@ -21,6 +21,8 @@ const StyledCheckbox = styled(Base)`
   &.checked {
     color: ${colors.purpleMedium};
     background-color: ${colors.white} !important;
+    /* Keeps the white fill, which shows through the tick, inside the box on non-white backgrounds. */
+    clip-path: inset(12.5% round 8.33%);
   }
 
   &.disabled {

@@ -26,16 +26,16 @@ describe('MergeWorkspacesConfirmDialog', () => {
   const checklist = () => screen.getAllByRole('listitem').map(item => item.textContent);
 
   it.each([
-    ['a tag and a site', { sourcePatientTag: 'Imported', sourcePatientSite: 'Main Campus' }, 'Moved patients get the tag Imported and the site Main Campus.'],
-    ['only a tag', { sourcePatientTag: 'Imported' }, 'Moved patients get the tag Imported.'],
-    ['only a site', { sourcePatientSite: 'Main Campus' }, 'Moved patients get the site Main Campus.'],
+    ['a tag and a site', { sourcePatientTag: 'Imported', sourcePatientSite: 'Main Campus' }, 'The moved patients will be assigned the tag \'Imported\' and the site \'Main Campus\'.'],
+    ['only a tag', { sourcePatientTag: 'Imported' }, 'The moved patients will be assigned the tag \'Imported\'.'],
+    ['only a site', { sourcePatientSite: 'Main Campus' }, 'The moved patients will be assigned the site \'Main Campus\'.'],
   ])('should list the move, %s and the permanent deletion', (_, labels, labelsLine) => {
     render(<MergeWorkspacesConfirmDialog {...props} {...labels} />);
 
     expect(checklist()).toEqual([
-      'Every patient in North Clinic moves into South Clinic.',
+      'Every patient in North Clinic will move into South Clinic.',
       labelsLine,
-      'North Clinic is permanently deleted. This can\'t be undone.',
+      'North Clinic will be permanently deleted. This can\'t be undone.',
     ]);
   });
 
@@ -43,8 +43,8 @@ describe('MergeWorkspacesConfirmDialog', () => {
     render(<MergeWorkspacesConfirmDialog {...props} />);
 
     expect(checklist()).toEqual([
-      'Every patient in North Clinic moves into South Clinic.',
-      'North Clinic is permanently deleted. This can\'t be undone.',
+      'Every patient in North Clinic will move into South Clinic.',
+      'North Clinic will be permanently deleted. This can\'t be undone.',
     ]);
   });
 

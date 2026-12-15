@@ -229,7 +229,7 @@ export const Workspaces = (props) => {
       utils.downloadBlob(blob, filename);
       setToast({ message: t('Your merge report will download shortly.'), variant: 'success' });
     } catch {
-      setToast({ message: t('Contact Clinic Success to review your merge report'), variant: 'danger' });
+      setToast({ message: t('Download failed. Contact Tidepool\'s Clinic Success team to review your merge report.'), variant: 'danger' });
     }
   }
 
@@ -240,12 +240,12 @@ export const Workspaces = (props) => {
     try {
       await mergeClinic(payload).unwrap();
     } catch {
-      setToast({ message: t('Contact Clinic Success to review your merge report'), variant: 'danger' });
+      setToast({ message: t('Merge failed. Contact Tidepool\'s Clinic Success team to complete your merge.'), variant: 'danger' });
       return;
     }
 
     setShowMergeDialog(false);
-    setToast({ message: t('Merge successful'), variant: 'success' });
+    setToast({ message: t('Merge successful!'), variant: 'success' });
 
     // The refetch merges into the store, so the deleted source is removed from it here.
     dispatch(actions.sync.mergeClinicSuccess(sourceId));
