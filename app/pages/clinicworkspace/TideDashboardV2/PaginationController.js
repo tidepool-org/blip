@@ -13,8 +13,8 @@ const PaginationController = ({ total, resolvedOffset }) => {
   const offset = useSelector(state => state.blip.tideDashboard.offset);
 
   const handleChangeOffset = (newOffset) => {
+    window?.scrollTo({ top: 0, behavior: 'smooth' });
     dispatch(setOffset(newOffset));
-    window?.scrollTo({ top: 0, behaviour: 'smooth' });
   };
 
   if (!total) return null;
