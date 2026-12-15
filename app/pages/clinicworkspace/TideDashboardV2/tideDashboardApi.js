@@ -4,7 +4,7 @@ import { CATEGORY } from './tideDashboardSlice';
 
 const { VERY_LOW, ANY_LOW, DROP_IN_TIR, ANY_HIGH, VERY_HIGH, LOW_CGM_WEAR, TARGET } = CATEGORY;
 
-export const getQuerySet = (summaryPeriod) => {
+export const getCGMExclusionQuerySet = (summaryPeriod) => {
   if (summaryPeriod === '1d') {
     return summaryPeriod1DayQuerySet;
   }
@@ -39,7 +39,7 @@ export const buildGetTideDashboardPatientsParams = (
   const formattedSites = sites?.length > 0 ? sites.join(',') : undefined;
 
   const sort = getDefaultSort(category);
-  const querySet = getQuerySet(summaryPeriod);
+  const querySet = getCGMExclusionQuerySet(summaryPeriod);
   const cgmQueryParams = querySet.getQueryParams(category);
 
   return {
