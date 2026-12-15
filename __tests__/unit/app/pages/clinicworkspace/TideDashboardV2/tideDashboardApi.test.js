@@ -1,18 +1,18 @@
-import { buildGetTideDashboardPatientsParams, getDefaultSort, getQuerySet } from '@app/pages/clinicworkspace/TideDashboardV2/tideDashboardApi';
+import { buildGetTideDashboardPatientsParams, getCGMExclusionQuerySet } from '@app/pages/clinicworkspace/TideDashboardV2/tideDashboardApi';
 import { defaultQuerySet, summaryPeriod1DayQuerySet } from '@app/pages/clinicworkspace/TideDashboardV2/CGMExclusionQuerySets';
 import { CATEGORY } from '@app/pages/clinicworkspace/TideDashboardV2/tideDashboardSlice';
 
 describe ('tideDashboardApi', () => {
-  describe('getQuerySet', () => {
+  describe('getCGMExclusionQuerySet', () => {
     it('returns the 24h query set for the 1d summary period', () => {
-      expect(getQuerySet('1d')).toBe(summaryPeriod1DayQuerySet);
+      expect(getCGMExclusionQuerySet('1d')).toBe(summaryPeriod1DayQuerySet);
     });
 
     it('returns the default query set for every other summary period', () => {
-      expect(getQuerySet('7d')).toBe(defaultQuerySet);
-      expect(getQuerySet('14d')).toBe(defaultQuerySet);
-      expect(getQuerySet('30d')).toBe(defaultQuerySet);
-      expect(getQuerySet(undefined)).toBe(defaultQuerySet);
+      expect(getCGMExclusionQuerySet('7d')).toBe(defaultQuerySet);
+      expect(getCGMExclusionQuerySet('14d')).toBe(defaultQuerySet);
+      expect(getCGMExclusionQuerySet('30d')).toBe(defaultQuerySet);
+      expect(getCGMExclusionQuerySet(undefined)).toBe(defaultQuerySet);
     });
   });
 
