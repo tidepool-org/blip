@@ -141,9 +141,14 @@ const DataIssues = ({ api }) => {
     <Box id="tide-dashboard-data-issues" my={5}>
       <Flex
         tabIndex={0}
+        role="button"
+        aria-expanded={isAccordionOpen}
         onClick={() => setIsAccordionOpen(isOpen => !isOpen)}
         onKeyDown={evt => {
-          if (evt.key === ' ' || evt.key === 'Enter') setIsAccordionOpen(isOpen => !isOpen);
+          if (evt.key === ' ' || evt.key === 'Enter') {
+            evt.preventDefault();
+            setIsAccordionOpen(isOpen => !isOpen);
+          }
         }}
         className="data-issues-section-label"
         sx={{
