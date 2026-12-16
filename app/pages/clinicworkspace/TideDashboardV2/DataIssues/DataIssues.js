@@ -19,6 +19,7 @@ import {
   DaysSinceLastDataCell,
   PatientLastReviewedCell,
   MoreMenuCell,
+  getDaysSinceLastData,
 } from './Cells';
 
 import EmptyContentNode from '../EmptyContentNode';
@@ -55,9 +56,15 @@ const DataIssues = ({ api }) => {
   const { t } = useTranslation();
   const history = useHistory();
   const pageName = useClinicMetricsPageName();
+  const timezoneName = useSelector(state => state.blip.timePrefs?.timezoneName);
 
   const { patients: noDataPatients } = useTideReportNoDataPatients();
-  const patients = sortBy(noDataPatients, 'lastData');
+
+  // Highest daysSinceLastData first, then by name; patients who never sent data go to end
+  const patients = sortBy(noDataPatients, [
+    p => (p.lastData ? -getDaysSinceLastData(p.lastData, timezoneName) : Infinity),
+    p => p.fullName?.toLowerCase(),
+  ]);
 
   const [activePatientId, setActivePatientId] = useState(null);
   const [isAccordionOpen, setIsAccordionOpen] = useState(false);

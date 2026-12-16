@@ -88,17 +88,21 @@ export const DexcomConnectionStatusCell = ({ patient, onOpenDataConnectionsModal
   );
 };
 
+export const getDaysSinceLastData = (lastData, timezoneName) => {
+  const timezone = timezoneName || new Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const startOfLastDataDay = moment.utc(lastData).tz(timezone).startOf('day');
+  const startOfCurrentDay = moment.utc().tz(timezone).startOf('day');
+
+  return startOfCurrentDay.diff(startOfLastDataDay, 'days');
+};
+
 export const DaysSinceLastDataCell = ({ patient }) => {
   const timePrefs = useSelector(state => state.blip.timePrefs);
 
   const daysSinceLastData = useMemo(() => {
     if (!patient?.lastData) return null;
 
-    const timezone = timePrefs?.timezoneName || new Intl.DateTimeFormat().resolvedOptions().timeZone;
-    const startOfLastDataDay = moment.utc(patient.lastData).tz(timezone).startOf('day');
-    const startOfCurrentDay = moment.utc().tz(timezone).startOf('day');
-
-    return startOfCurrentDay.diff(startOfLastDataDay, 'days');
+    return getDaysSinceLastData(patient.lastData, timePrefs?.timezoneName);
   }, [patient?.lastData, timePrefs?.timezoneName]);
 
   return (
