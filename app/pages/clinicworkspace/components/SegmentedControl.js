@@ -11,6 +11,7 @@ export const SegmentedControl = ({ children }) => (
       borderRadius: 3,
       backgroundColor: vizColors.white,
       padding: 1,
+      flexWrap: 'wrap',
       gap: 1,
     }}
   >

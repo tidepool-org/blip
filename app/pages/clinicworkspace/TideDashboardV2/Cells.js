@@ -11,6 +11,7 @@ import DeltaBar from '../../../components/elements/DeltaBar';
 import utils from '../../../core/utils';
 import { trackMetric } from '../../../core/metricUtils';
 
+import isNil from 'lodash/isNil';
 import isUndefined from 'lodash/isUndefined';
 
 import PopoverMenu from '../../../components/elements/PopoverMenu';
@@ -23,8 +24,6 @@ import {
   setDataConnectionsModalIsOpen,
   setDataConnectionsModalPatientId,
 } from './tideDashboardSlice';
-
-import { useFlags } from 'launchdarkly-react-client-sdk';
 
 export const COMPACT = '@container (max-width: 1200px)';
 
@@ -78,8 +77,6 @@ export const TimeInRangePercentBarChartCell = ({ patient, summaryPeriod }) => {
   const clinic = useSelector(state => state.blip.clinics?.[selectedClinicId]);
   const clinicBgUnits = clinic?.preferredBgUnits || MGDL_UNITS;
 
-  const { showExtremeHigh } = useFlags();
-
   return <BgSummaryCell
     id={patient?.id}
     summary={patient?.summary?.cgmStats?.periods?.[summaryPeriod]}
@@ -87,7 +84,7 @@ export const TimeInRangePercentBarChartCell = ({ patient, summaryPeriod }) => {
     activeSummaryPeriod={summaryPeriod}
     glycemicRanges={patient?.glycemicRanges}
     clinicBgUnits={clinicBgUnits}
-    showExtremeHigh={showExtremeHigh || false}
+    showExtremeHigh={false}
   />;
 };
 
@@ -155,7 +152,7 @@ export const ChangeTIRHeader = withTranslation()(({ t }) => (
 export const ChangeTIRCell = ({ patient, summaryPeriod }) => {
   const rawValue = patient?.summary?.cgmStats?.periods?.[summaryPeriod]?.timeInTargetPercentDelta;
 
-  if (!rawValue) return <Text sx={{ fontWeight: 'medium' }}>-</Text>;
+  if (isNil(rawValue)) return <Text sx={{ fontWeight: 'medium' }}>-</Text>;
 
   const value = utils.formatDecimal(rawValue * 100, 0);
 

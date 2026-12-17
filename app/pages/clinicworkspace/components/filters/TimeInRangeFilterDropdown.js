@@ -31,13 +31,13 @@ import { timeInRangeFilterThresholds } from '../../../../core/clinicUtils';
 const getRangeDefinition = (t, { comparator, threshold, bgRange, isBounded }) => {
   if (isBounded) {
     return comparator === '<'
-      ? t('Less than {{threshold}}% Time between {{bgRange}}', { threshold, bgRange })
-      : t('Greater than {{threshold}}% Time between {{bgRange}}', { threshold, bgRange });
+      ? t('Less than or equal to {{threshold}}% Time between {{bgRange}}', { threshold, bgRange })
+      : t('Greater than or equal to {{threshold}}% Time between {{bgRange}}', { threshold, bgRange });
   }
 
   return comparator === '<'
-    ? t('Less than {{threshold}}% Time {{bgRange}}', { threshold, bgRange })
-    : t('Greater than {{threshold}}% Time {{bgRange}}', { threshold, bgRange });
+    ? t('Less than or equal to {{threshold}}% Time {{bgRange}}', { threshold, bgRange })
+    : t('Greater than or equal to {{threshold}}% Time {{bgRange}}', { threshold, bgRange });
 };
 
 const getTimeInRangeFilterOptions = (showExtremeHigh = false, t) => [
