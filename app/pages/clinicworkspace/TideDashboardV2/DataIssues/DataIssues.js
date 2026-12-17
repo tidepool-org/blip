@@ -2,6 +2,8 @@ import React, { useCallback, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useHistory } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import noop from 'lodash/noop';
+import sortBy from 'lodash/sortBy';
 import { Box, Flex, Text } from 'theme-ui';
 import { colors as vizColors } from '@tidepool/viz';
 import KeyboardArrowLeftIcon from '@material-ui/icons/KeyboardArrowLeft';
@@ -17,6 +19,7 @@ import {
   DaysSinceLastDataCell,
   PatientLastReviewedCell,
   MoreMenuCell,
+  getDaysSinceLastData,
 } from './Cells';
 
 import EmptyContentNode from '../EmptyContentNode';
@@ -39,11 +42,29 @@ const usePatientFromClinic = (patientId) => {
   return patient;
 };
 
+const containerProps = {
+  sx: {
+    containerType: 'inline-size',
+
+    // Sort is fixed, so the header and sort label are not interactive
+    '.MuiTableHead-root .MuiTableRow-root': { cursor: 'default' },
+    '.MuiTableSortLabel-root': { cursor: 'default', interactivity: 'inert' },
+  },
+};
+
 const DataIssues = ({ api }) => {
   const { t } = useTranslation();
   const history = useHistory();
   const pageName = useClinicMetricsPageName();
-  const { patients } = useTideReportNoDataPatients();
+  const timezoneName = useSelector(state => state.blip.timePrefs?.timezoneName);
+
+  const { patients: noDataPatients } = useTideReportNoDataPatients();
+
+  // Highest daysSinceLastData first, then by name; patients who never sent data go to end
+  const patients = sortBy(noDataPatients, [
+    p => (p.lastData ? -getDaysSinceLastData(p.lastData, timezoneName) : Infinity),
+    p => p.fullName?.toLowerCase(),
+  ]);
 
   const [activePatientId, setActivePatientId] = useState(null);
   const [isAccordionOpen, setIsAccordionOpen] = useState(false);
@@ -92,18 +113,19 @@ const DataIssues = ({ api }) => {
       title: t('Days Since Last Data'),
       field: 'daysSinceLastData',
       align: 'center',
+      sortable: true,
       render: patient => <DaysSinceLastDataCell patient={patient} />,
     },
     {
       title: t('Tags'),
       field: 'tags',
-      align: 'center',
+      align: 'left',
       render: patient => <TagListCell patient={patient} />,
     },
     {
       title: t('Last Reviewed'),
       field: 'lastReviewed',
-      align: 'center',
+      align: 'left',
       render: patient => <PatientLastReviewedCell patient={patient} />,
     },
     {
@@ -125,7 +147,16 @@ const DataIssues = ({ api }) => {
   return (
     <Box id="tide-dashboard-data-issues" my={5}>
       <Flex
+        tabIndex={0}
+        role="button"
+        aria-expanded={isAccordionOpen}
         onClick={() => setIsAccordionOpen(isOpen => !isOpen)}
+        onKeyDown={evt => {
+          if (evt.key === ' ' || evt.key === 'Enter') {
+            evt.preventDefault();
+            setIsAccordionOpen(isOpen => !isOpen);
+          }
+        }}
         className="data-issues-section-label"
         sx={{
           justifyContent: 'space-between',
@@ -161,8 +192,11 @@ const DataIssues = ({ api }) => {
             columns={columns}
             data={patients}
             emptyContentNode={<EmptyContentNode />}
-            containerProps={{ sx: { containerType: 'inline-size' } }}
+            containerProps={containerProps}
             onClickRow={handleClickRow}
+            onSort={noop} // disabled
+            order="desc"
+            orderBy="daysSinceLastData"
           />
         </Box>
       </Box>

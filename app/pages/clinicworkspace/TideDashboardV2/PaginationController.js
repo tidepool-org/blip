@@ -12,7 +12,14 @@ const PaginationController = ({ total, resolvedOffset }) => {
   const dispatch = useDispatch();
   const offset = useSelector(state => state.blip.tideDashboard.offset);
 
-  const handleChangeOffset = (newOffset) => dispatch(setOffset(newOffset));
+  const handleChangeOffset = (newOffset) => {
+    window?.scrollTo({ top: 0, behavior: 'smooth' });
+    dispatch(setOffset(newOffset));
+  };
+
+  if (!total) return null;
+
+  const showControls = total > LIMIT;
 
   return (
     <Grid sx={{ gridTemplateColumns: '1fr 2fr 1fr', borderBottom: `1px solid ${vizColors.gray10}` }}>
@@ -20,12 +27,14 @@ const PaginationController = ({ total, resolvedOffset }) => {
         <PatientCount offset={resolvedOffset ?? offset} limit={LIMIT} total={total} />
       </Flex>
       <Flex pb={4} sx={{ maxWidth: '640px', justifyContent: 'center', margin: '0 auto' }}>
-        <PageControls
-          limit={LIMIT}
-          total={total}
-          offset={offset}
-          onOffsetChange={handleChangeOffset}
-        />
+        {showControls &&
+          <PageControls
+            limit={LIMIT}
+            total={total}
+            offset={offset}
+            onOffsetChange={handleChangeOffset}
+          />
+        }
       </Flex>
     </Grid>
   );
