@@ -24,7 +24,7 @@ const useTableColumns = () => {
         title: t('Patient Details'),
         field: 'fullName',
         align: 'left',
-        render: patient => <PatientCell patient={patient} />,
+        render: patient => <PatientCell patient={patient} showEmail={true} />,
       },
       (showTags && {
         title: t('Tags'),
