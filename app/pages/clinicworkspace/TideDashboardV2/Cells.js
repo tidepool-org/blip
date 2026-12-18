@@ -213,7 +213,6 @@ export const PatientLastReviewedCell = ({ patient }) => {
 };
 
 export default {
-  PatientCell,
   NumericTemplateCell,
   AvgGlucoseCell,
   TimeInRangePercentBarChartCell,
