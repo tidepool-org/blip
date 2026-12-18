@@ -10,6 +10,7 @@ const lastContactApi = RTKQueryApi.injectEndpoints({
         url: `/clinics/${clinicId}/patients/${patientId}/connect/${providerName}`,
         method: 'POST',
       }),
+      extraOptions: { maxRetries: 0 },
       invalidatesTags: [CONNECTION_ISSUES_PATIENTS],
     }),
   }),
