@@ -12,6 +12,7 @@ import { colors as vizColors } from '@tidepool/viz';
 import moment from 'moment-timezone';
 import { ISSUE_TYPE } from '../connectionIssuesApi';
 import { getCurrentDataSourceForProvider } from '../../../../components/datasources/DataConnections';
+import * as ErrorMessages from '../../../../redux/constants/errorMessages';
 
 const { STALE_INVITE, EXPIRED_INVITE, STALE_DATA, DISCONNECTED, ERROR } = ISSUE_TYPE;
 
@@ -59,7 +60,11 @@ const LastContact = ({ patient }) => {
           message: t('Invite Resent'),
           variant: 'success',
         });
-      });
+      })
+      .catch(() => setToast({
+        message: ErrorMessages.ERR_SENDING_PATIENT_DATA_PROVIDER_CONNECT_REQUEST,
+        variant: 'danger',
+      }));
   };
 
   if (!providerName) return null;
