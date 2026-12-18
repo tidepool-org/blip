@@ -902,6 +902,81 @@ describe('Settings', () => {
     expect(radioOptions.at(0).text()).to.equal('Tandem t:slim X2 (Serial #: 1234)');
   });
 
+  describe('device selection with multiple pump serials', () => {
+    const pumpSettings = (id, source, deviceSerialNumber, date) => ({
+      type: 'pumpSettings',
+      normalTime: moment(`${date}T00:00:00Z`).valueOf(),
+      source,
+      deviceSerialNumber,
+      id,
+    });
+
+    const mountWithSettings = (combined) => mountWrapper({
+      data: { data: { combined }, timePrefs: { timezoneName: 'UTC' } },
+    });
+
+    const deviceOptions = () => wrapper.find('RadioGroup#device').find('Radio');
+    const settingsIds = () => _.map(document.body.querySelectorAll('input[name="settings"]'), 'value');
+
+    it('lists each Tandem pump serial as its own device option', () => {
+      mountWithSettings([
+        pumpSettings('a1', 'Tandem', '1234', '2024-10-01'),
+        pumpSettings('b1', 'Tandem', '9876', '2024-11-01'),
+      ]);
+
+      expect(deviceOptions()).to.have.lengthOf(2);
+
+      _.forEach(['9876', '1234'], (serial, index) => {
+        const text = deviceOptions().at(index).text();
+        expect(text.endsWith(`(Serial #: ${serial})`)).to.be.true;
+        expect(text.match(/Serial #:/g)).to.have.lengthOf(1);
+      });
+    });
+
+    it('shows the selected Tandem pump\'s own settings and history', () => {
+      mountWithSettings([
+        pumpSettings('a1', 'Tandem', '1234', '2024-09-01'),
+        pumpSettings('b1', 'Tandem', '9876', '2024-09-15'),
+        pumpSettings('b2', 'Tandem', '9876', '2024-10-01'),
+        pumpSettings('a2', 'Tandem', '1234', '2024-11-01'),
+      ]);
+
+      expect(_.last(pumpSettingsContainerProps).pumpSettings.id).to.equal('a2');
+      expect(settingsIds()).to.eql(['a2', 'a1']);
+
+      wrapper.find('button#device-selection').simulate('click');
+      fireEvent.click(document.body.querySelector('input[name="device"][value="Tandem:9876"]'));
+      wrapper.find('button#apply-device-selection').simulate('click');
+
+      expect(_.last(pumpSettingsContainerProps).pumpSettings.id).to.equal('b2');
+      expect(settingsIds()).to.eql(['b2', 'b1']);
+    });
+
+    it('keeps Tandem settings with one serial, or no known serial, as a single option', () => {
+      mountWithSettings([
+        pumpSettings('a1', 'Tandem', '1234', '2024-10-01'),
+        pumpSettings('a2', 'Tandem', '1234', '2024-11-01'),
+      ]);
+      expect(deviceOptions()).to.have.lengthOf(1);
+
+      cleanup();
+      mountWithSettings([
+        pumpSettings('c1', 'Tandem', undefined, '2024-10-01'),
+        pumpSettings('c2', 'Tandem', 'Unknown', '2024-11-01'),
+      ]);
+      expect(deviceOptions()).to.have.lengthOf(1);
+    });
+
+    it('keeps a non-Tandem source with two serials as a single option', () => {
+      mountWithSettings([
+        pumpSettings('m1', 'Medtronic', '5678', '2024-10-01'),
+        pumpSettings('m2', 'Medtronic', '1111', '2024-11-01'),
+      ]);
+
+      expect(deviceOptions()).to.have.lengthOf(1);
+    });
+  });
+
   it('generates settings selection options correctly with a single entry from a single source', () => {
     clock.jump(new Date('2023-01-02T00:00:00Z').getTime());
     mountWrapper({

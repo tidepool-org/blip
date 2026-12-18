@@ -139,13 +139,13 @@ const Settings = ({
   const settingsQueryComplete = data?.query?.chartType === 'settings';
 
   /**
-   * array of arrays, each containing a source and its settings objects
-   * sorted by most recent settings
+   * array of arrays, each containing a device key and its settings objects
+   * sorted by most recent settings. The key is the source, or source and serial for Tandem pumps.
    * @type {Array<[string, Array<Object>]>}
    * @example
    * [
-   *   ['medtronic', [{settings}, {settings}]],
-   *   ['tandem', [{settings}]]
+   *   ['Medtronic', [{settings}, {settings}]],
+   *   ['Tandem:1234567', [{settings}]]
    * ]
    */
   const groupedData = useMemo(() => {
@@ -153,7 +153,12 @@ const Settings = ({
 
     const sortedData = _.sortBy(_.filter(_.cloneDeep(combinedData), { type: 'pumpSettings' }), 'normalTime');
 
-    let groupedBySource = _.groupBy(sortedData, 'source');
+    // Tandem users can have two pumps, so each Tandem serial gets its own entry
+    let groupedBySource = _.groupBy(sortedData, ({ source, deviceSerialNumber }) => (
+      _.toLower(source) === 'tandem' && deviceSerialNumber && deviceSerialNumber !== 'Unknown'
+        ? `${source}:${deviceSerialNumber}`
+        : source
+    ));
 
     if (_.has(groupedBySource, 'Unspecified Data Source')) {
       groupedBySource = _.omit(groupedBySource, 'Unspecified Data Source');
@@ -199,7 +204,7 @@ const Settings = ({
   );
 
   const devices = useMemo(() => _.map(groupedData, (group) => {
-    const source = group[0];
+    const source = group[1][0]?.source;
     const serial = group[1][0]?.deviceSerialNumber || '';
     const serialText = serial === 'Unknown' ? '' : `(Serial #: ${serial})`;
     const sourceName = deviceName(_.toLower(source));
@@ -208,7 +213,7 @@ const Settings = ({
     const friendlyName = getDeviceName(deviceInMetaData || {});
 
     return {
-      value: source,
+      value: group[0],
       label: (
         <span>
           <span style={{ fontWeight: 'bold' }}>

@@ -61,7 +61,7 @@ export const DeviceSelection = (props) => {
             themeProps={{ sx: { color: colors.stat.text } }}
             label={
               <Text sx={{ textWrap: 'wrap', overflowWrap: 'break-word' }}>
-                {getDeviceName(device)}
+                {getDeviceName(device, { devices })}
               </Text>
             }
           />
