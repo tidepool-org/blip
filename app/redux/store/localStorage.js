@@ -26,19 +26,26 @@ export const getTideDashboardFiltersKey = (userId, clinicId) => {
   return `tideDashboardFilters/${userId}/${clinicId}`;
 };
 
-// TODO: Save local state for getConnectionIssuesFiltersKey
 export const getConnectionIssuesFiltersKey = (userId, clinicId) => {
   return `connectionIssuesFilters/${userId}/${clinicId}`;
 };
 
 export const persistWorkspaceStateToLocalStorage = throttle(state => {
-  const { selectedClinicId, loggedInUserId, isFiltersHydrated, tideDashboardFilters } = state.blip || {};
+  const {
+    selectedClinicId,
+    loggedInUserId,
+    isFiltersHydrated,
+    tideDashboardFilters,
+    connectionIssuesFilters,
+  } = state.blip || {};
 
   saveLocalState({ selectedClinicId });
 
   if (loggedInUserId && selectedClinicId && isFiltersHydrated) {
     const tideDashboardFiltersKey = getTideDashboardFiltersKey(loggedInUserId, selectedClinicId);
+    const connectionIssuesFiltersKey = getConnectionIssuesFiltersKey(loggedInUserId, selectedClinicId);
 
     saveLocalState(tideDashboardFilters, tideDashboardFiltersKey);
+    saveLocalState(connectionIssuesFilters, connectionIssuesFiltersKey);
   }
 }, 1000);

@@ -8,7 +8,7 @@ const isFiltersHydratedSlice = createSlice({
   reducers: {},
   extraReducers: (builder) => {
     builder
-      // When selectClinic() is called, tideDashboardFilters are hydrated from localStorage
+      // When selectClinic() is called tideDashboardFilters and connectionIssuesFilters are hydrated from localStorage
       .addCase(SELECT_CLINIC_SUCCESS, () => true)
       .addCase(LOGOUT_REQUEST, () => false);
   },

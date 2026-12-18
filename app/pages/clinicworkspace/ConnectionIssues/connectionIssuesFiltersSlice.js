@@ -10,7 +10,6 @@ const connectionIssuesFiltersSlice = createSlice({
   name: 'connectionIssuesFilters',
   initialState: getInitialState(),
   reducers: {
-    setConnectionIssuesFilters: (_state, action) => action.payload || getInitialState(),
     setPatientTagsFilter: (state, action) => {
       state.patientTags = action.payload;
     },
@@ -27,7 +26,6 @@ const connectionIssuesFiltersSlice = createSlice({
 });
 
 export const {
-  setConnectionIssuesFilters,
   setClinicSitesFilter,
   setPatientTagsFilter,
   resetConnectionIssuesFilters,
