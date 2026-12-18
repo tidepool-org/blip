@@ -7,7 +7,13 @@ import noop from 'lodash/noop';
 import ActiveFiltersTray from '../../components/filters/ActiveFiltersTray';
 import ClearFilterButtons, { PATIENT_QUERY_STATE } from '../../components/ClearFilterButtons';
 import { Box } from 'theme-ui';
-import { setClinicSitesFilter, setPatientTagsFilter } from '../connectionIssuesFiltersSlice';
+
+import {
+  setClinicSitesFilter,
+  setPatientTagsFilter,
+  resetConnectionIssuesFilters,
+} from '../connectionIssuesFiltersSlice';
+
 import { setOffset } from '../connectionIssuesSlice';
 
 export const getPatientQueryState = (patientTags, clinicSites) => {
@@ -26,8 +32,7 @@ const AppliedFiltersList = ({ patientCount = 0 }) => {
   const activeFilters = { clinicSites, patientTags };
 
   const handleResetFilters = () => {
-    dispatch(setPatientTagsFilter([]));
-    dispatch(setClinicSitesFilter([]));
+    dispatch(resetConnectionIssuesFilters());
     dispatch(setOffset(0));
   };
 
