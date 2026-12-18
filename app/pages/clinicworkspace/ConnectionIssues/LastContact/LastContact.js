@@ -62,7 +62,7 @@ const LastContact = ({ patient }) => {
         });
       })
       .catch(() => setToast({
-        message: ErrorMessages.ERR_SENDING_PATIENT_DATA_PROVIDER_CONNECT_REQUEST,
+        message: ErrorMessages.ERR_GENERIC,
         variant: 'danger',
       }));
   };
