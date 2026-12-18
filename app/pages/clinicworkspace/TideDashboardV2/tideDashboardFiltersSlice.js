@@ -39,11 +39,6 @@ const tideDashboardFiltersSlice = createSlice({
       return action.payload?.tideDashboardFilters || getInitialState();
     });
   },
-  extraReducers: (builder) => {
-    builder.addCase(SELECT_CLINIC_SUCCESS, (_state, action) => {
-      return action.payload?.tideDashboardFilters || getInitialState();
-    });
-  },
 });
 
 export const {

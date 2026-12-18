@@ -139,8 +139,6 @@ const TideDashboardV2 = ({ api }) => {
 
       <DataIssues api={api} />
 
-      <DataIssues api={api} />
-
       <PatientDrawerController api={api} patients={patients} />
       <EditPatientDialogController api={api} patients={patients} />
       <DataConnectionsDialogController patients={patients}/>
