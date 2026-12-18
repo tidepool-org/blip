@@ -8,6 +8,10 @@ const useClinicMetricsPageName = () => {
     return 'TIDE Dashboard';
   }
 
+  if (pathname.startsWith('/clinic-workspace/connection-issues')) {
+    return 'Connection Issues Dashboard';
+  }
+
   if (pathname.startsWith('/clinic-workspace')) {
     return 'Population Health';
   }
