@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useSelector, useDispatch } from 'react-redux';
 import { SegmentedControl, Segment } from '../../components/SegmentedControl';
 import { setCategory, setOffset } from '../connectionIssuesSlice';
+import { Flex } from 'theme-ui';
 
 export const CATEGORY = {
   DEFAULT: 'DEFAULT',
@@ -25,7 +26,7 @@ const FilterByCategory = () => {
     dispatch(setOffset(0));
   };
 
-  return (
+  return (<Flex mb={3} sx={{ justifyContent: 'center' }}>
     <SegmentedControl>
       <Segment selected={category === DEFAULT} onClick={() => handleChange(DEFAULT)}>{t('All Issues')}</Segment>
       <Segment selected={category === STALE_DATA} onClick={() => handleChange(STALE_DATA)}>{t('Stale Data')}</Segment>
@@ -34,7 +35,7 @@ const FilterByCategory = () => {
       <Segment selected={category === INVITE_SENT} onClick={() => handleChange(INVITE_SENT)}>{t('Invite Sent')}</Segment>
       <Segment selected={category === HIDDEN} onClick={() => handleChange(HIDDEN)}>{t('Hidden Issues')}</Segment>
     </SegmentedControl>
-  );
+  </Flex>);
 };
 
 export default FilterByCategory;

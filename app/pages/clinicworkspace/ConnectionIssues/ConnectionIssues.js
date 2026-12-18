@@ -7,12 +7,15 @@ import { Flex, Text } from 'theme-ui';
 
 import FilterByCategory from './filters/FilterByCategory';
 import PaginationController from './PaginationController';
+import FetchError from './FetchError';
 
 import { resetConnectionIssuesState } from './connectionIssuesSlice';
 import { useGetConnectionIssuesPatientsQuery } from './connectionIssuesApi';
 import useTableColumns from './useTableColumns';
 
 const LIMIT = 12;
+
+const tableContainerProps = { sx: { transition: 'all 0.1s' } };
 
 const ConnectionIssues = () => {
   const dispatch = useDispatch();
@@ -23,21 +26,29 @@ const ConnectionIssues = () => {
 
   const columns = useTableColumns();
 
-  const { data } = useGetConnectionIssuesPatientsQuery(
+  const { data, currentData, isFetching, isError } = useGetConnectionIssuesPatientsQuery(
     { clinicId: selectedClinicId, offset, category, limit: LIMIT },
     { skip: !selectedClinicId }
   );
+
+  // Sync offset to data fetching resolution
+  const resolvedOffset = data?.offset ?? offset;
 
   // reset state on dismount
   useEffect(() => {
     return () => dispatch(resetConnectionIssuesState());
   }, []);
 
+  if (isError) return <FetchError />;
+
   if (!data) return null;
 
   const patients = data?.data || [];
 
   const total = data?.meta?.count || 0;
+
+  const isDataStale = isFetching && !currentData;
+  const containerProps = { sx: { ...tableContainerProps.sx, opacity: isDataStale ? 0.25 : 1 } };
 
   return (
     <>
@@ -49,9 +60,7 @@ const ConnectionIssues = () => {
         </Trans>
       </Flex>
 
-      <Flex mb={3} sx={{ justifyContent: 'center' }}>
-        <FilterByCategory />
-      </Flex>
+      <FilterByCategory />
 
       <Table
         id="deviceIssuesPatientsTable"
@@ -59,10 +68,11 @@ const ConnectionIssues = () => {
         label="deviceIssuesPatientsTable"
         columns={columns}
         data={patients}
+        containerProps={containerProps}
         // emptyContentNode={}
       />
 
-      <PaginationController total={total} />
+      <PaginationController total={total} resolvedOffset={resolvedOffset} />
     </>
   );
 };

@@ -44,6 +44,10 @@ const connectionIssuesApi = RTKQueryApi.injectEndpoints({
           },
         };
       },
+      transformResponse: (response, _meta, arg) => ({
+        ...response,
+        offset: arg.offset,
+      }),
     }),
   }),
 });
