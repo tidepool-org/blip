@@ -3,12 +3,14 @@ import { useTranslation } from 'react-i18next';
 import { Box, Text, Flex } from 'theme-ui';
 import { providers, getCurrentDataSourceForProvider } from '../../../components/datasources/DataConnections';
 import { colors as vizColors } from '@tidepool/viz';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import ErrorRoundedIcon from '@material-ui/icons/ErrorRounded';
 import EditIcon from '@material-ui/icons/EditRounded';
 import DataInIcon from '../../../core/icons/DataInIcon.svg';
 import Icon from '../../../components/elements/Icon';
 import { getDaysAgo } from './helpers';
+import useClinicMetricsPageName from '../useClinicMetricsPageName';
+import { trackMetric } from '../../../core/metricUtils';
 
 import { ISSUE_TYPE } from './connectionIssuesApi';
 const { STALE_DATA, DISCONNECTED, ERROR, EXPIRED_INVITE, STALE_INVITE } = ISSUE_TYPE;
@@ -161,13 +163,18 @@ export const StatusSummaryCell = ({ patient }) => {
 export const MoreMenuCell = ({ patient }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
+  const clinicId = useSelector(state => state.blip.selectedClinicId);
+  const pageName = useClinicMetricsPageName();
+  const source = 'action menu';
 
   const handleOpenEditPatientDialog = () => {
+    trackMetric('Clinic - Edit patient', { clinicId, pageName, source });
     dispatch(setEditPatientDialogIsOpen(true));
     dispatch(setEditPatientDialogPatientId(patient.id));
   };
 
   const handleOpenDataConnectionsModal = () => {
+    trackMetric('Clinic - Edit patient data connections', { clinicId, pageName, source });
     dispatch(setDataConnectionsModalIsOpen(true));
     dispatch(setDataConnectionsModalPatientId(patient.id));
   };
