@@ -1,38 +1,43 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { Trans } from 'react-i18next';
+import { Trans, useTranslation } from 'react-i18next';
 import { colors as vizColors } from '@tidepool/viz';
 import Table from '../../../components/elements/Table';
 import { Flex, Text } from 'theme-ui';
 
+import AppliedFiltersList from './filters/AppliedFiltersList';
 import FilterByCategory from './filters/FilterByCategory';
+import FilterByTags from './filters/FilterByTags';
+import FilterBySites from './filters/FilterBySites';
 import PaginationController from './PaginationController';
 import FetchError from './FetchError';
+import EmptyContentNode from './EmptyNodeContent';
 
 import { resetConnectionIssuesState } from './connectionIssuesSlice';
-import { useGetConnectionIssuesPatientsQuery } from './connectionIssuesApi';
 import useTableColumns from './useTableColumns';
+import useConnectionIssuesPatients from './useConnectionIssuesPatients';
 
-const LIMIT = 12;
-
-const tableContainerProps = { sx: { transition: 'all 0.1s' } };
+const tableContainerProps = {
+  sx: {
+    containerType: 'inline-size',
+    transition: 'all 0.1s',
+  },
+};
 
 const ConnectionIssues = () => {
+  const { t } = useTranslation();
   const dispatch = useDispatch();
 
-  const selectedClinicId = useSelector(state => state.blip.selectedClinicId);
-  const category = useSelector(state => state.blip.connectionIssues.category);
   const offset = useSelector(state => state.blip.connectionIssues.offset);
+
+  const { data, currentData, isFetching, isError } = useConnectionIssuesPatients();
 
   const columns = useTableColumns();
 
-  const { data, currentData, isFetching, isError } = useGetConnectionIssuesPatientsQuery(
-    { clinicId: selectedClinicId, offset, category, limit: LIMIT },
-    { skip: !selectedClinicId }
-  );
-
   // Sync offset to data fetching resolution
   const resolvedOffset = data?.offset ?? offset;
+
+  const emptyContentNode = useMemo(() => <EmptyContentNode />, []);
 
   // reset state on dismount
   useEffect(() => {
@@ -60,8 +65,15 @@ const ConnectionIssues = () => {
         </Trans>
       </Flex>
 
+      <Flex id="connection-issues-filters" mb={3} sx={{ gap: 2, alignItems: 'center', flexWrap: 'wrap' }}>
+        <Text sx={{ fontSize: 0, color: 'grays.4' }}>{t('Filter By')}</Text>
+        <FilterByTags />
+        <FilterBySites />
+      </Flex>
+
       <FilterByCategory />
 
+      <AppliedFiltersList patientCount={total} />
       <Table
         id="deviceIssuesPatientsTable"
         variant="condensed"
@@ -69,7 +81,7 @@ const ConnectionIssues = () => {
         columns={columns}
         data={patients}
         containerProps={containerProps}
-        // emptyContentNode={}
+        emptyContentNode={emptyContentNode}
       />
 
       <PaginationController total={total} resolvedOffset={resolvedOffset} />

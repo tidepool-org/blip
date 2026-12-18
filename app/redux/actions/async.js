@@ -18,7 +18,7 @@ import utils from '../../core/utils';
 import { clinicUIDetails } from '../../core/clinicUtils.js';
 import { getDismissedAltRangeBannerKey, isRangeWithNonStandardTarget } from '../../providers/AppBanner/appBannerHelpers.js';
 import { getGlycemicRangesPreset } from '../../core/glycemicRangesUtils.js';
-import { getTideDashboardFiltersKey, loadLocalState, persistWorkspaceStateToLocalStorage } from '../store/localStorage';
+import { getTideDashboardFiltersKey, getConnectionIssuesFiltersKey, loadLocalState, persistWorkspaceStateToLocalStorage } from '../store/localStorage';
 
 // Upload record lookups in flight at once, a courtesy to the backend rather than a browser limit
 const UPLOAD_FETCH_CONCURRENCY = 5;
@@ -3176,7 +3176,11 @@ export function selectClinic(api, clinicId) {
 
     const tideDashboardFiltersKey = getTideDashboardFiltersKey(loggedInUserId, clinicId);
     const tideDashboardFilters = loggedInUserId && clinicId ? loadLocalState(tideDashboardFiltersKey) : undefined;
-    dispatch(sync.selectClinicSuccess(clinicId, tideDashboardFilters));
+
+    const connectionIssuesFiltersKey = getConnectionIssuesFiltersKey(loggedInUserId, clinicId);
+    const connectionIssuesFilters = loggedInUserId && clinicId ? loadLocalState(connectionIssuesFiltersKey) : undefined;
+
+    dispatch(sync.selectClinicSuccess(clinicId, tideDashboardFilters, connectionIssuesFilters));
 
     const clinic = clinics[clinicId];
 
