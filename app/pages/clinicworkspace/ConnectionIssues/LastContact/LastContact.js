@@ -13,6 +13,8 @@ import moment from 'moment-timezone';
 import { ISSUE_TYPE } from '../connectionIssuesApi';
 import { getCurrentDataSourceForProvider } from '../../../../components/datasources/DataConnections';
 import * as ErrorMessages from '../../../../redux/constants/errorMessages';
+import useClinicMetricsPageName from '../../useClinicMetricsPageName';
+import { trackMetric } from '../../../../core/metricUtils';
 
 const { STALE_INVITE, EXPIRED_INVITE, STALE_DATA, DISCONNECTED, ERROR } = ISSUE_TYPE;
 
@@ -47,12 +49,15 @@ const LastContact = ({ patient }) => {
   const { t } = useTranslation();
   const { set: setToast } = useToasts();
   const selectedClinicId = useSelector(state => state.blip.selectedClinicId);
+  const pageName = useClinicMetricsPageName();
 
   const [resendInvite, { isLoading: isResendingInvite }] = useResendInviteMutation();
 
   const { connectionIssueSource: providerName } = patient;
 
   const handleClick = () => {
+    trackMetric('Clinic - Resend DataSource connect email confirm', { clinicId: selectedClinicId, pageName });
+
     resendInvite({ clinicId: selectedClinicId, patientId: patient.id, providerName })
       .unwrap()
       .then(() => {
