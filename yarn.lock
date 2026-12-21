@@ -6204,9 +6204,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@tidepool/viz@npm:1.62.0-web-4760-tandem-serial-number-identification.2":
-  version: 1.62.0-web-4760-tandem-serial-number-identification.2
-  resolution: "@tidepool/viz@npm:1.62.0-web-4760-tandem-serial-number-identification.2"
+"@tidepool/viz@npm:1.62.0-web-4760-tandem-serial-number-identification.3":
+  version: 1.62.0-web-4760-tandem-serial-number-identification.3
+  resolution: "@tidepool/viz@npm:1.62.0-web-4760-tandem-serial-number-identification.3"
   dependencies:
     bluebird: 3.7.2
     bows: 1.7.2
@@ -6267,7 +6267,7 @@ __metadata:
     react-dom: 16.x
     react-redux: 8.x
     redux: 4.x
-  checksum: b228685a6cde15d3d2decd37c1933d66e76679bfe8db68f9b6963b1e38266e3520f788d9551ae39f3ceb38141126b6a84a6d8302078b1e66dbb39fb1a9cd39c3
+  checksum: b04814066d399846dde86712d668be2e122a1a61e4d9e43febbb6371d6e8d323d1411a63bf8d11c9cc00a7cdc0eff90e3f14f47653906472ed4a8f0988599b81
   languageName: node
   linkType: hard
 
@@ -8353,7 +8353,7 @@ __metadata:
     "@testing-library/react": 12.1.5
     "@testing-library/react-hooks": 8.0.1
     "@testing-library/user-event": 14.6.1
-    "@tidepool/viz": 1.62.0-web-4760-tandem-serial-number-identification.2
+    "@tidepool/viz": 1.62.0-web-4760-tandem-serial-number-identification.3
     "@types/jest": 29.5.14
     async: 2.6.4
     autoprefixer: 10.4.16
