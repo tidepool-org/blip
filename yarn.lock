@@ -6665,7 +6665,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/json-schema@npm:^7.0.8, @types/json-schema@npm:^7.0.9":
+"@types/json-schema@npm:^7.0.15, @types/json-schema@npm:^7.0.8, @types/json-schema@npm:^7.0.9":
   version: 7.0.15
   resolution: "@types/json-schema@npm:7.0.15"
   checksum: 97ed0cb44d4070aecea772b7b2e2ed971e10c81ec87dd4ecc160322ffa55ff330dace1793489540e3e318d90942064bb697cc0f8989391797792d919737b3b98
@@ -7495,6 +7495,20 @@ __metadata:
   languageName: node
   linkType: hard
 
+"ajv-formats@npm:^3.0.1":
+  version: 3.0.1
+  resolution: "ajv-formats@npm:3.0.1"
+  dependencies:
+    ajv: ^8.0.0
+  peerDependencies:
+    ajv: ^8.0.0
+  peerDependenciesMeta:
+    ajv:
+      optional: true
+  checksum: f4e1fe232d67fcafc02eafe373a7a9962351e0439dd0736647ca75c93c3da23b430b6502c255ab4315410ae330d4f3013ac9fe226c40b2524ca93a58e786d086
+  languageName: node
+  linkType: hard
+
 "ajv-keywords@npm:^3.5.2":
   version: 3.5.2
   resolution: "ajv-keywords@npm:3.5.2"
@@ -7536,6 +7550,18 @@ __metadata:
     require-from-string: ^2.0.2
     uri-js: ^4.2.2
   checksum: 4dc13714e316e67537c8b31bc063f99a1d9d9a497eb4bbd55191ac0dcd5e4985bbb71570352ad6f1e76684fb6d790928f96ba3b2d4fd6e10024be9612fe3f001
+  languageName: node
+  linkType: hard
+
+"ajv@npm:^8.20.0":
+  version: 8.20.0
+  resolution: "ajv@npm:8.20.0"
+  dependencies:
+    fast-deep-equal: ^3.1.3
+    fast-uri: ^3.0.1
+    json-schema-traverse: ^1.0.0
+    require-from-string: ^2.0.2
+  checksum: 4f18ca5fcccff8c8b9a4d6f1a6a3a70ffc888e787624ca66f2d0162e04e8f9f2d289d8a1acdb9520d18bffcee975e7a789a9f8292b5c2c577c408cd2c3308cad
   languageName: node
   linkType: hard
 
@@ -8370,6 +8396,7 @@ __metadata:
     canonicalize: 2.0.0
     chai: 4.3.10
     classnames: 2.3.2
+    compression-webpack-plugin: 12.0.0
     concurrently: 8.2.2
     connected-react-router: 6.9.3
     copy-webpack-plugin: 11.0.0
@@ -8391,6 +8418,7 @@ __metadata:
     eslint-plugin-react-hooks: 4.6.0
     eslint-plugin-testing-library: 7.1.1
     express: 4.22.3
+    express-static-gzip: 2.2.0
     file-loader: 6.2.0
     formik: 2.4.5
     formik-persist-values: 1.4.1
@@ -9373,6 +9401,18 @@ __metadata:
   dependencies:
     mime-db: ">= 1.43.0 < 2"
   checksum: 58321a85b375d39230405654721353f709d0c1442129e9a17081771b816302a012471a9b8f4864c7dbe02eef7f2aaac3c614795197092262e94b409c9be108f0
+  languageName: node
+  linkType: hard
+
+"compression-webpack-plugin@npm:12.0.0":
+  version: 12.0.0
+  resolution: "compression-webpack-plugin@npm:12.0.0"
+  dependencies:
+    schema-utils: ^4.2.0
+    serialize-javascript: ^7.0.3
+  peerDependencies:
+    webpack: ^5.1.0
+  checksum: b1b91026d7e612bba602cf01fef0dc04b74017461a6242ec33ed853fdfb1c7aeb6d1862c17c864c2045a8796dad9366bf19c6379da6354d4ff3ad5608bff72bf
   languageName: node
   linkType: hard
 
@@ -11860,6 +11900,16 @@ __metadata:
   languageName: node
   linkType: hard
 
+"express-static-gzip@npm:2.2.0":
+  version: 2.2.0
+  resolution: "express-static-gzip@npm:2.2.0"
+  dependencies:
+    parseurl: ^1.3.3
+    serve-static: ^1.16.2
+  checksum: 84e0a50047ecb9e3c49defd8559442c42b8b253df3665018250ed465e0b3434ec61b325118927bdf17d31b8aba3e6364d35196ee6b62e94e343049a3bbe27be0
+  languageName: node
+  linkType: hard
+
 "express@npm:4.22.3":
   version: 4.22.3
   resolution: "express@npm:4.22.3"
@@ -12020,6 +12070,13 @@ __metadata:
   version: 1.0.0
   resolution: "fast-shallow-equal@npm:1.0.0"
   checksum: ae89318ce43c0c46410d9511ac31520d59cfe675bad3d0b1cb5f900b2d635943d788b8370437178e91ae0d0412decc394229c03e69925ade929a8c02da241610
+  languageName: node
+  linkType: hard
+
+"fast-uri@npm:^3.0.1":
+  version: 3.1.9
+  resolution: "fast-uri@npm:3.1.9"
+  checksum: 4f882cff34cb1c4099b07285e5c7a628c62ff06d91f1a5b0aeb12d8ec002080bd2095ce5eec0855949d649dd8aeeff959a6f1db0f584f29b2e3e08fbb99d37fc
   languageName: node
   linkType: hard
 
@@ -17334,7 +17391,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"parseurl@npm:~1.3.2, parseurl@npm:~1.3.3":
+"parseurl@npm:^1.3.3, parseurl@npm:~1.3.2, parseurl@npm:~1.3.3":
   version: 1.3.3
   resolution: "parseurl@npm:1.3.3"
   checksum: 407cee8e0a3a4c5cd472559bca8b6a45b82c124e9a4703302326e9ab60fc1081442ada4e02628efef1eb16197ddc7f8822f5a91fd7d7c86b51f530aedb17dfa2
@@ -20041,6 +20098,25 @@ __metadata:
   languageName: node
   linkType: hard
 
+"schema-utils@npm:^4.2.0":
+  version: 4.8.7
+  resolution: "schema-utils@npm:4.8.7"
+  dependencies:
+    "@types/json-schema": ^7.0.15
+    ajv: ^8.20.0
+    ajv-formats: ^3.0.1
+    ajv-keywords: ^5.1.0
+  peerDependencies:
+    webpack: ^5.0.0
+  peerDependenciesMeta:
+    webpack:
+      optional: true
+  bin:
+    schema-utils: bin/schema-utils.js
+  checksum: a5f4be2d19c752d5723bda726d4a37a00e19a15ed7c5858f7187fd934b2157bb1821bd2618384d8dbd97fae935fdd86394aed7e6089aa6c283096cf7a40c6071
+  languageName: node
+  linkType: hard
+
 "screenfull@npm:^5.0.0":
   version: 5.2.0
   resolution: "screenfull@npm:5.2.0"
@@ -20156,6 +20232,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"serialize-javascript@npm:^7.0.3":
+  version: 7.1.6
+  resolution: "serialize-javascript@npm:7.1.6"
+  checksum: 02a1635ef273df9d7dc1fc38c2f017a5e13721c46c3fb29ab8e0ca8d8662a6be260c7491e8d3f76743a24b28bfbd8c82d8567ac0ba6db6813c92ceb2317402d6
+  languageName: node
+  linkType: hard
+
 "serialize-svg-path@npm:0.1.0":
   version: 0.1.0
   resolution: "serialize-svg-path@npm:0.1.0"
@@ -20178,7 +20261,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"serve-static@npm:~1.16.2":
+"serve-static@npm:^1.16.2, serve-static@npm:~1.16.2":
   version: 1.16.3
   resolution: "serve-static@npm:1.16.3"
   dependencies:
