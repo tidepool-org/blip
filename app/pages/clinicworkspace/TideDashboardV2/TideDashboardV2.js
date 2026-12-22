@@ -31,7 +31,6 @@ import EditPatientDialogController from './modals/EditPatientDialogController';
 import DataConnectionsDialogController from './modals/DataConnectionsDialogController';
 import { isValidAgpPeriod } from '../../../components/PatientDrawer';
 import { OVERVIEW_TAB_INDEX } from '../../../components/PatientDrawer/MenuBar';
-import DataIssues from './DataIssues/DataIssues';
 import noop from 'lodash/noop';
 
 const Gap = () => <Box sx={{ marginLeft: 'auto' }}></Box>;
