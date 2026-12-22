@@ -23,6 +23,7 @@ import patientListFilters from './patientListFilters';
 import tideDashboard from '../../pages/clinicworkspace/TideDashboardV2/tideDashboardSlice';
 import tideDashboardFilters from '../../pages/clinicworkspace/TideDashboardV2/tideDashboardFiltersSlice';
 import isFiltersHydrated from './isFiltersHydratedSlice';
+import connectionIssues from '../../pages/clinicworkspace/ConnectionIssues/connectionIssuesSlice';
 
 import {
   bgPrefs,
@@ -115,4 +116,5 @@ export default combineReducers({
   tideDashboard,
   tideDashboardFilters,
   isFiltersHydrated,
+  connectionIssues,
 });
