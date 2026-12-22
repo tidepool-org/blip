@@ -22,7 +22,7 @@ const agpCGM = {
         'bgExtents': {
           'bgMax': 401.00001001500004,
           'bgMin': 38.9999690761,
-          'bgDaysWorn': 30,
+          'bg24hPeriodsWorn': 30,
           'newestDatum': { 'time': 1736783190269 },
           'oldestDatum': { 'time': 1734249705225 },
         },
@@ -143,7 +143,7 @@ describe('PatientDrawer/CGMStatistics', () => {
     it('renders the data in the expected format', () => {
       render(<CGMStatistics agpCGM={agpCGM} />);
 
-      expect(screen.getByTestId('agp-table-time-range')).toHaveTextContent('Time RangeDecember 15, 2024 - January 13, 2025 (30 days)');
+      expect(screen.getByTestId('agp-table-time-range')).toHaveTextContent('Time Range30 Days: Dec 15, 2024 12:01 AM - Jan 13, 2025 7:46 AM');
       expect(screen.getByTestId('agp-table-cgm-active')).toHaveTextContent('Time CGM Active99.9%');
       expect(screen.getByTestId('agp-table-avg-glucose')).toHaveTextContent('Average Glucose(Goal <154 mg/dL)121 mg/dL');
       expect(screen.getByTestId('agp-table-gmi')).toHaveTextContent('Glucose Management Indicator(Goal <7%)6.2%');

@@ -239,8 +239,8 @@ describe('PrintDateRangeDialog', function () {
         },
         agpCGM: {
           disabled: false, endpoints: [
-            moment.utc(Date.parse('2020-03-11T00:00:00.000Z')).subtract(14, 'days').valueOf(),
-            Date.parse('2020-03-11T00:00:00.000Z'),
+            moment.utc(Date.parse('2020-03-10T00:00:00.000Z')).subtract(14, 'days').valueOf(),
+            Date.parse('2020-03-10T00:00:00.000Z'),
           ]
         },
         basics: {

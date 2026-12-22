@@ -119,6 +119,37 @@ describe('usePrintPDF', () => {
       expect(actions.worker.dataWorkerRemoveDataRequest).toHaveBeenCalledWith(null, patientId);
       expect(result.current.modalData.latestDatumByType).toBeNull();
     });
+
+    it('dispatches cache cleanup actions when the pdf data is for another patient', () => {
+      const store = mockStore({
+        blip: {
+          data: { metaData: { patientId: 'patient-1' } },
+          pdf: {
+            opts: { requestId: '1234-abcd-5678-qwer' },
+            data: { agpCGM: { metaData: { patientId: 'patient-5' } } },
+          },
+          allUsersMap: {
+            [patientId]: { userid: patientId, profile: {} },
+            [userId]: { userid: userId, profile: {}, roles: ['CLINIC_ADMIN'] },
+          },
+          currentPatientInViewId: patientId,
+          loggedInUserId: userId,
+          selectedClinicId: clinicId,
+          clinics: { [clinicId]: { patients: { [patientId]: { fullName: 'Test Patient' } } } },
+        },
+      });
+
+      const { result } = renderHook(
+        () => usePrintPDF(api, patientId, onPrintTriggered),
+        { wrapper: ({ children }) => <Provider store={store}>{children}</Provider> },
+      );
+
+      expect(result.current.status).toBe(STATUS.CLEARING_CACHE);
+      expect(onPrintTriggered).not.toHaveBeenCalled();
+      expect(actions.worker.removeGeneratedPDFS).toHaveBeenCalledTimes(1);
+      expect(actions.worker.dataWorkerRemoveDataRequest).toHaveBeenCalledWith(null, patientId);
+      expect(result.current.modalData.latestDatumByType).toBeNull();
+    });
   });
 
   describe('When no patient data is loaded into state', () => {

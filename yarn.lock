@@ -6204,9 +6204,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@tidepool/viz@npm:1.61.0":
-  version: 1.61.0
-  resolution: "@tidepool/viz@npm:1.61.0"
+"@tidepool/viz@npm:1.62.0-web-4740-align-agp.3":
+  version: 1.62.0-web-4740-align-agp.3
+  resolution: "@tidepool/viz@npm:1.62.0-web-4740-align-agp.3"
   dependencies:
     bluebird: 3.7.2
     bows: 1.7.2
@@ -6267,7 +6267,7 @@ __metadata:
     react-dom: 16.x
     react-redux: 8.x
     redux: 4.x
-  checksum: 7cc8bf196c93a359703005484d82677c61d8d95bda4059cdddd0e1126b05a76a48a405b53ef80fde4dd7662dfb99ab983f34b382aee0a425ca58af54ae0be8e8
+  checksum: ff62d1c73a6b010947989eaf37cb86c8e79948f45e67be9f0d3b4f90a616a280257193808884cb18554653fd6da7aeabd985805673c93e4d7831f77948a2f740
   languageName: node
   linkType: hard
 
@@ -8353,7 +8353,7 @@ __metadata:
     "@testing-library/react": 12.1.5
     "@testing-library/react-hooks": 8.0.1
     "@testing-library/user-event": 14.6.1
-    "@tidepool/viz": 1.61.0
+    "@tidepool/viz": 1.62.0-web-4740-align-agp.3
     "@types/jest": 29.5.14
     async: 2.6.4
     autoprefixer: 10.4.16

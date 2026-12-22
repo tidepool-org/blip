@@ -10,11 +10,12 @@ import { useGenerateAGPImages } from '../../../core/agpUtils';
 
 export const STATUS = {
   // States in order of happy path AGP generation sequence
-  INITIALIZED:    'INITIALIZED',
-  STATE_CLEARED:  'STATE_CLEARED',
-  PATIENT_LOADED: 'PATIENT_LOADED',
-  DATA_PROCESSED: 'DATA_PROCESSED',
-  SVGS_GENERATED: 'SVGS_GENERATED',
+  INITIALIZED:         'INITIALIZED',
+  STATE_CLEARED:       'STATE_CLEARED',
+  INITIAL_DATA_LOADED: 'INITIAL_DATA_LOADED',
+  PATIENT_LOADED:      'PATIENT_LOADED',
+  DATA_PROCESSED:      'DATA_PROCESSED',
+  SVGS_GENERATED:      'SVGS_GENERATED',
 
   // Other states
   NO_PATIENT_DATA:   'NO_PATIENT_DATA',
@@ -22,15 +23,17 @@ export const STATUS = {
 };
 
 // TODO: Revisit best way to listen for progress when we move away from blip.working
-const inferLastCompletedStep = (requestId, patientId, data, pdf) => {
+const inferLastCompletedStep = (requestId, patientId, data, pdf, hasFetchedAgpData) => {
   // If the outputted data for a step in the process exists, we infer that the step was successful.
   // We do the lookup in reverse order to return the LATEST completed step
 
   // Incorrect Patient --- (occurs when user switches patient partway through fetching)
+  const pdfPatientId = pdf.data?.agpCGM?.metaData?.patientId;
   const hasOtherPdfInState = !!pdf.opts?.requestId && pdf.opts.requestId !== requestId;
   const hasOtherDataInState = !!data.metaData.patientId && data.metaData.patientId !== patientId;
+  const hasOtherPatientPdfInState = !!pdfPatientId && pdfPatientId !== patientId;
 
-  if (hasOtherPdfInState || hasOtherDataInState) return STATUS.INITIALIZED;
+  if (hasOtherPdfInState || hasOtherPatientPdfInState || hasOtherDataInState) return STATUS.INITIALIZED;
 
   // Insufficient Data States ---
   const hasNoPatientData    = data.metaData?.size === 0;
@@ -42,33 +45,34 @@ const inferLastCompletedStep = (requestId, patientId, data, pdf) => {
   if (hasNoCGMData)        return STATUS.INSUFFICIENT_DATA;
 
   // Happy Path States ---
-  const hasImagesInState  = !!pdf?.opts?.svgDataURLS;
-  const hasPDFDataInState = !!pdf?.data;
-  const hasPatientInState = !!data?.metaData?.patientId;
+  const hasImagesInState      = !!pdf?.opts?.svgDataURLS;
+  const hasPDFDataInState     = !!pdf?.data;
+  const hasInitialDataInState = !!data?.metaData?.patientId;
+  const hasPatientInState     = hasInitialDataInState && hasFetchedAgpData;
 
-  if (hasImagesInState)  return STATUS.SVGS_GENERATED;
-  if (hasPDFDataInState) return STATUS.DATA_PROCESSED;
-  if (hasPatientInState) return STATUS.PATIENT_LOADED;
+  if (hasImagesInState)      return STATUS.SVGS_GENERATED;
+  if (hasPDFDataInState)     return STATUS.DATA_PROCESSED;
+  if (hasPatientInState)     return STATUS.PATIENT_LOADED;
+  if (hasInitialDataInState) return STATUS.INITIAL_DATA_LOADED;
 
   return STATUS.STATE_CLEARED;
 };
 
-const getFetchPatientOpts = (
-  agpPeriodInDays,
-  safetyFactorDays = 3,
-) => {
-  let daysToFetch = agpPeriodInDays * 2; // Fetch enough data for current AND past-period AGP (ie. double)
-  daysToFetch += safetyFactorDays;       // Request a few extra days in case of timezone mismatch.
+const getInitialFetchOpts = () => ({
+  forceDataWorkerAddDataRequest: true,
+  useCache: false,
+  syncTimePrefs: true,
+  initial: true,
+});
 
-  return {
-    initial: false,
-    startDate: moment.utc().subtract(daysToFetch, 'days').toISOString(),
-    endDate: moment.utc().add(1, 'days').toISOString(),
-    forceDataWorkerAddDataRequest: true,
-    useCache: false,
-    syncTimePrefs: true,
-  };
-};
+const getEarlierFetchOpts = (startDate, fetchedUntil) => ({
+  forceDataWorkerAddDataRequest: true,
+  useCache: false,
+  syncTimePrefs: true,
+  initial: false,
+  startDate: startDate,
+  endDate: moment.utc(fetchedUntil).subtract(1, 'ms').toISOString(),
+});
 
 const DEFAULT_AGP_PERIOD_IN_DAYS = 14;
 
@@ -86,7 +90,11 @@ const useAgpCGM = (
   const clinic = useSelector(state => state.blip.clinics[state.blip.selectedClinicId]);
   const patientId = clinicPatient?.id;
 
-  const lastCompletedStep = inferLastCompletedStep(requestId, patientId, data, pdf);
+  const opts = getOpts(requestId, data, agpPeriodInDays);
+  const startDate = opts && moment.utc(opts.offsetAgpCGM.endpoints[0]).toISOString();
+  const hasFetchedAgpData = !!startDate && data?.fetchedUntil <= startDate;
+
+  const lastCompletedStep = inferLastCompletedStep(requestId, patientId, data, pdf, hasFetchedAgpData);
 
   useEffect(() => {
     // Whenever a step is successfully completed, this effect triggers the next step in the sequence.
@@ -98,12 +106,16 @@ const useAgpCGM = (
         break;
 
       case STATUS.STATE_CLEARED:
-        const fetchPatientOpts = getFetchPatientOpts(agpPeriodInDays);
-        dispatch(actions.async.fetchPatientData(api, fetchPatientOpts, patientId));
+        const initialFetchOpts = getInitialFetchOpts();
+        dispatch(actions.async.fetchPatientData(api, initialFetchOpts, patientId));
+        break;
+
+      case STATUS.INITIAL_DATA_LOADED:
+        const earlierFetchOpts = getEarlierFetchOpts(startDate, data.fetchedUntil);
+        dispatch(actions.async.fetchPatientData(api, earlierFetchOpts, patientId));
         break;
 
       case STATUS.PATIENT_LOADED:
-        const opts    = getOpts(requestId, data, agpPeriodInDays);
         const queries = getQueries(data, clinicPatient, clinic, opts);
         const pdfOpts = { ...opts, patient: clinicPatient };
         dispatch(actions.worker.generatePDFRequest('combined', queries, pdfOpts, patientId));

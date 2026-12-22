@@ -1,16 +1,16 @@
 import React, { useRef, useMemo } from 'react';
 import { useDispatch } from 'react-redux';
 import { push } from 'connected-react-router';
-import { useTranslation } from 'react-i18next';
+import { useTranslation, Trans } from 'react-i18next';
 import { Flex, Box } from 'theme-ui';
 import sundial from 'sundial';
 import VerticalAlignTopRoundedIcon from '@material-ui/icons/VerticalAlignTopRounded';
 import { map, includes, get, chunk, mean, find } from 'lodash';
-import moment from 'moment';
+import moment from 'moment-timezone';
 
-import { components as vizComponents, utils as vizUtils } from '@tidepool/viz';
+import { components as vizComponents, utils as vizUtils, colors as vizColors } from '@tidepool/viz';
 const { Loader, SMBGTooltip, CBGTooltip } = vizComponents;
-const { getLocalizedCeiling } = vizUtils.datetime;
+const { getLocalizedCeiling, getTimezoneFromTimePrefs } = vizUtils.datetime;
 
 import tidelineBlip from 'tideline/plugins/blip';
 const chartDailyFactory = tidelineBlip.oneday;
@@ -21,6 +21,8 @@ import { STATUS } from './useAgpCGM';
 import { Body1, Body2 } from '../../components/elements/FontStyles';
 import Button from '../../components/elements/Button';
 import { STACKED_DAILY_TAB_INDEX } from './MenuBar';
+import Icon from '../../../components/elements/Icon';
+import InfoOutlinedIcon from '@material-ui/icons/InfoOutlined';
 import BgLegend from '../../components/chart/BgLegend';
 
 const CHART_HEIGHT = 200;
@@ -45,7 +47,9 @@ const StackedDaily = ({ patient, agpCGMData }) => {
   ).reverse();
 
   const [visibleDays, setVisibleDays] = React.useState(7);
+
   const dataByDate = agpCGMData?.agpCGM?.data?.current?.aggregationsByDate?.dataByDate;
+  const offsetDataByDate = agpCGMData?.offsetAgpCGM?.data?.current?.aggregationsByDate?.dataByDate;
 
   // Because dataByDate is an object with date keys, we need to sort it to get consistent ordering
   const sortedDataByDate = useMemo(() => {
@@ -66,7 +70,13 @@ const StackedDaily = ({ patient, agpCGMData }) => {
     while (currentDate.isSameOrBefore(endDate)) {
       const dateKey = currentDate.format('YYYY-MM-DD');
       const data = dataByDate[dateKey] || { cbg: [], smbg: [] };
-      allDatesInRange.push([dateKey, { ...data }]);
+      const offsetData = offsetDataByDate?.[dateKey] || {};
+
+      // Prepend some past-period data so the first chart doesn't have an empty half-day
+      const cbg = [...(offsetData.cbg || []), ...(data.cbg || [])];
+      const smbg = [...(offsetData.smbg || []), ...(data.smbg || [])];
+
+      allDatesInRange.push([dateKey, { ...data, cbg, smbg }]);
       currentDate.add(1, 'day');
     }
 
@@ -84,9 +94,19 @@ const StackedDaily = ({ patient, agpCGMData }) => {
       }
     }
     return arr;
-  }, [dataByDate]);
+  }, [dataByDate, offsetDataByDate]);
 
   const hasMoreDays = visibleDays < sortedDataByDate.length;
+
+  const timezone = getTimezoneFromTimePrefs(timePrefs);
+  const periodStartTime = agpCGMData?.agpCGM?.data?.current?.endpoints?.range?.[0];
+  const periodStart = moment.utc(periodStartTime).tz(timezone);
+
+  // The oldest chart has past-period data prepended, from midnight to the current period start
+  const prependStart = periodStart.clone().startOf('day');
+  const isOffsetTimeWindow = !!periodStartTime && !periodStart.isSame(prependStart);
+  const displayedPrependStart = prependStart.format('MMM D, h:mma');
+  const displayedPrependEnd = periodStart.format('h:mma');
 
   const visibleDaysText = visibleDays < sortedDataByDate.length
     ? t('Showing {{count}} of {{total}} days', { count: visibleDays, total: sortedDataByDate.length })
@@ -259,6 +279,14 @@ const StackedDaily = ({ patient, agpCGMData }) => {
           <Box className='chart-container' ref={addToRefs} data-testid="chart-container" />
         </Box>
       ))}
+
+
+      { !hasMoreDays && isOffsetTimeWindow &&
+        <Flex sx={{ background: vizColors.blue00, fontSize: 0, color: vizColors.blue50, padding: 2, mb: 2, mt: -2, alignItems: 'center', borderRadius: 4 }}>
+          <Icon icon={InfoOutlinedIcon} sx={{ fontSize: 1, mr: 1 }} />
+          <Trans>Data from <strong>{{ displayedPrependStart }} to {{ displayedPrependEnd }}</strong> is shown here but not included in summary calculations.</Trans>
+        </Flex>
+      }
 
       <Flex sx={{ justifyContent: 'space-between', alignItems: 'center', gap: 2 }}>
         <Box sx={{ flex: '1 1 0' }}>
