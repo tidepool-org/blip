@@ -148,7 +148,6 @@ app.use(expressStaticGzip(staticDir, {
   index: false,
   enableBrotli: true,
   orderPreference: ['br'],
-  serveStatic: { index: false },
 }));
 
 //So that we can use react-router and browser history
