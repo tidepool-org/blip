@@ -789,7 +789,7 @@ const TideDashboardSection = React.memo(props => {
     timeInExtremeHighPercent: t('Highest'),
     timeInVeryHighPercent: t('Very High'),
     timeInAnyHighPercent: t('High'),
-    dropInTimeInTargetPercent: t('Large Drop in Time in Range'),
+    dropInTimeInTargetPercent: t('Large Drop in Time in range'),
     timeInTargetPercent: t('Low Time in Range'),
     timeCGMUsePercent: t('Low CGM Wear Time'),
     meetingTargets: t('Meeting Targets'),
