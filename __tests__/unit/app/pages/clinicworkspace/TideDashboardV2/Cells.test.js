@@ -61,13 +61,13 @@ const patient = {
 describe('Cells', () => {
   let store;
 
-  const renderComponent = (cell) => {
-    render(
-      <MemoryRouter initialEntries={['/clinic-workspace/tide-dashboard']}>
-        <Provider store={store}>{cell}</Provider>
-      </MemoryRouter>
-    );
-  };
+  const ui = (cell) => (
+    <MemoryRouter initialEntries={['/clinic-workspace/tide-dashboard']}>
+      <Provider store={store}>{cell}</Provider>
+    </MemoryRouter>
+  );
+
+  const renderComponent = (cell) => render(ui(cell));
 
   beforeEach(() => {
     mockTrackMetric.mockClear();
@@ -131,7 +131,41 @@ describe('Cells', () => {
     it('renders the time in very low as a whole percentage', () => {
       renderComponent(<TimeInVeryLowPercentCell patient={patient} summaryPeriod="14d" />);
 
+      expect(screen.queryByText('<1 %')).not.toBeInTheDocument();
       expect(screen.getByText('1 %')).toBeInTheDocument(); // timeInVeryLowPercent 0.0134
+    });
+
+    it('renders `<1 %` when the time in very low is above 0% and below 1%', () => {
+      // A value that would have rounded down to 0%
+      const { rerender } = renderComponent(
+        <TimeInVeryLowPercentCell
+          patient={{ id: 'patient-1', summary: { cgmStats: { periods: { '14d': { timeInVeryLowPercent: 0.004 } } } } }}
+          summaryPeriod="14d"
+        />
+      );
+
+      expect(screen.getByText('<1 %')).toBeInTheDocument(); // 0.4%
+
+      // A value that would have rounded up to 1%
+      rerender(ui(
+        <TimeInVeryLowPercentCell
+          patient={{ id: 'patient-1', summary: { cgmStats: { periods: { '14d': { timeInVeryLowPercent: 0.0099 } } } } }}
+          summaryPeriod="14d"
+        />
+      ));
+
+      expect(screen.getByText('<1 %')).toBeInTheDocument(); // 0.99%
+
+      // No time in very low
+      rerender(ui(
+        <TimeInVeryLowPercentCell
+          patient={{ id: 'patient-1', summary: { cgmStats: { periods: { '14d': { timeInVeryLowPercent: 0 } } } } }}
+          summaryPeriod="14d"
+        />
+      ));
+
+      expect(screen.queryByText('<1 %')).not.toBeInTheDocument();
+      expect(screen.getByText('0 %')).toBeInTheDocument();
     });
   });
 
