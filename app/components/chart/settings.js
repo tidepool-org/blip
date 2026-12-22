@@ -209,7 +209,10 @@ const Settings = ({
     const serialText = serial === 'Unknown' ? '' : `(Serial #: ${serial})`;
     const sourceName = deviceName(_.toLower(source));
 
-    const deviceInMetaData = metaDataDevices.find(d => d.serialNumber === serial);
+    // One pump can be both a USB and a Tandem account device with the same serial, so match by deviceId first
+    const deviceId = group[1][0]?.deviceId;
+    const deviceInMetaData = (deviceId && _.find(metaDataDevices, { id: deviceId }))
+      || metaDataDevices.find(d => d.serialNumber === serial);
     const friendlyName = getDeviceName(deviceInMetaData || {});
 
     return {
@@ -437,7 +440,10 @@ const Settings = ({
               trackMetric(
                 prefixSettingsMetric('Device selection apply')
               );
-              if (pendingDevice !== activeDevice) setSelectedSettingsId(null);
+              if (pendingDevice !== activeDevice) {
+                setSelectedSettingsId(null);
+                setPendingSettings(null);
+              }
               setSelectedDevice(pendingDevice);
               deviceSelectionPopupState.close();
             }}

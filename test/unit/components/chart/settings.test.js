@@ -370,18 +370,18 @@ describe('Settings', () => {
   const store = mockStore(defaultState);
 
   // Data overrides default to the settings query results unless a test sets its own query
-  const settingsElement = (customProps = {}) => {
+  const settingsElement = (customProps = {}, state) => {
     const data = customProps.data && { query: { chartType: 'settings' }, ...customProps.data };
 
     return (
-      <Provider store={store}>
+      <Provider store={state ? mockStore(state) : store}>
         <Settings {...props} {...customProps} {...(data && { data })} />
       </Provider>
     );
   };
 
-  const mountWrapper = (customProps) => {
-    wrapper = renderWithCompat(settingsElement(customProps));
+  const mountWrapper = (customProps, state) => {
+    wrapper = renderWithCompat(settingsElement(customProps, state));
   };
 
   describe('render', () => {
@@ -911,9 +911,9 @@ describe('Settings', () => {
       id,
     });
 
-    const mountWithSettings = (combined) => mountWrapper({
+    const mountWithSettings = (combined, state) => mountWrapper({
       data: { data: { combined }, timePrefs: { timezoneName: 'UTC' } },
-    });
+    }, state);
 
     const deviceOptions = () => wrapper.find('RadioGroup#device').find('Radio');
     const settingsIds = () => _.map(document.body.querySelectorAll('input[name="settings"]'), 'value');
@@ -965,6 +965,28 @@ describe('Settings', () => {
         pumpSettings('c2', 'Tandem', 'Unknown', '2024-11-01'),
       ]);
       expect(deviceOptions()).to.have.lengthOf(1);
+    });
+
+    it('names a pump uploaded by USB and by Tandem account from the device its newest settings came from', () => {
+      const usbDevice = { id: 'tandemCIQ1234', deviceName: 'Tandem t:slim X2', serialNumber: '1234' };
+      const cloudDevice = { ...usbDevice, id: 'tandemCIQcloud:1234', fromTandemAccount: true };
+      const settingsFrom = (device, id, date) => ({ ...pumpSettings(id, 'Tandem', '1234', date), deviceId: device.id });
+
+      _.forEach([[usbDevice, cloudDevice], [cloudDevice, usbDevice]], (metaDataDevices) => {
+        _.forEach([
+          [cloudDevice, usbDevice, 'Tandem t:slim X2 (Serial #: 1234)'],
+          [usbDevice, cloudDevice, 'Tandem t:slim X2 (from Tandem Account) (Serial #: 1234)'],
+        ], ([olderDevice, newerDevice, expectedName]) => {
+          cleanup();
+          mountWithSettings([
+            settingsFrom(olderDevice, 'older', '2024-10-01'),
+            settingsFrom(newerDevice, 'newer', '2024-11-01'),
+          ], _.set(_.cloneDeep(defaultState), 'blip.data.metaData.devices', metaDataDevices));
+
+          expect(deviceOptions()).to.have.lengthOf(1);
+          expect(deviceOptions().at(0).text()).to.equal(expectedName);
+        });
+      });
     });
 
     it('keeps a non-Tandem source with two serials as a single option', () => {
@@ -1440,7 +1462,7 @@ describe('Settings', () => {
       expect(settingsButtonText()).to.include('Sep 12, 2024 - Sep 13, 2024 : Active for 1 day');
     });
 
-    it('opens a newly applied device on its newest entry', () => {
+    it('shows the newest entry of a newly applied device, selected in the history with Apply disabled', () => {
       mountWrapper({
         data: settingsData([
           pumpSettings('a1', 'source1', '2024-09-01', 'upload-a1'),
@@ -1449,14 +1471,22 @@ describe('Settings', () => {
         ]),
       });
 
+      const checkedSettingsId = () => document.body.querySelector('input[name="settings"]:checked')?.value;
+      const settingsApplyDisabled = () => document.body.querySelector('button#apply-settings-selection').disabled;
+
       applySettings('a1');
       expect(settingsButtonText()).to.include('Sep 01, 2024 - Nov 04, 2024');
+      expect(checkedSettingsId()).to.equal('a1');
 
       applyDevice('source2');
       expect(settingsButtonText()).to.include('Oct 01, 2024 (Last Upload Date)');
+      expect(checkedSettingsId()).to.equal('b1');
+      expect(settingsApplyDisabled()).to.be.true;
 
       applyDevice('source1');
       expect(settingsButtonText()).to.include('Nov 04, 2024 (Last Upload Date)');
+      expect(checkedSettingsId()).to.equal('a2');
+      expect(settingsApplyDisabled()).to.be.true;
     });
 
     it('keeps the selected entry when the current device is applied again', () => {
