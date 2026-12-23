@@ -6204,9 +6204,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@tidepool/viz@npm:1.61.0":
-  version: 1.61.0
-  resolution: "@tidepool/viz@npm:1.61.0"
+"@tidepool/viz@npm:1.62.0-web-4751-one-button-basics-boluses.2":
+  version: 1.62.0-web-4751-one-button-basics-boluses.2
+  resolution: "@tidepool/viz@npm:1.62.0-web-4751-one-button-basics-boluses.2"
   dependencies:
     bluebird: 3.7.2
     bows: 1.7.2
@@ -6267,7 +6267,7 @@ __metadata:
     react-dom: 16.x
     react-redux: 8.x
     redux: 4.x
-  checksum: 7cc8bf196c93a359703005484d82677c61d8d95bda4059cdddd0e1126b05a76a48a405b53ef80fde4dd7662dfb99ab983f34b382aee0a425ca58af54ae0be8e8
+  checksum: 5c0cf66cbcf3a54da6b880b8dace407487bbeb7e80db75ca0a6a5253ad70bfae630f5febb192432c65ebe2bdf39acaff92a4af3db64c1b2b1654cb4b8f48cb89
   languageName: node
   linkType: hard
 
@@ -8353,7 +8353,7 @@ __metadata:
     "@testing-library/react": 12.1.5
     "@testing-library/react-hooks": 8.0.1
     "@testing-library/user-event": 14.6.1
-    "@tidepool/viz": 1.61.0
+    "@tidepool/viz": 1.62.0-web-4751-one-button-basics-boluses.2
     "@types/jest": 29.5.14
     async: 2.6.4
     autoprefixer: 10.4.16
@@ -8469,7 +8469,7 @@ __metadata:
     terser: 5.22.0
     terser-webpack-plugin: 5.3.9
     theme-ui: 0.16.1
-    tideline: 1.43.0-web-4796-final-basal-annotations.1
+    tideline: 1.44.0-web-4751-one-button-basics-boluses.2
     tidepool-platform-client: 0.66.0
     tidepool-standard-action: 0.1.1
     ua-parser-js: 1.0.36
@@ -21470,9 +21470,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"tideline@npm:1.43.0-web-4796-final-basal-annotations.1":
-  version: 1.43.0-web-4796-final-basal-annotations.1
-  resolution: "tideline@npm:1.43.0-web-4796-final-basal-annotations.1"
+"tideline@npm:1.44.0-web-4751-one-button-basics-boluses.2":
+  version: 1.44.0-web-4751-one-button-basics-boluses.2
+  resolution: "tideline@npm:1.44.0-web-4751-one-button-basics-boluses.2"
   dependencies:
     bows: 1.7.2
     classnames: 2.3.2
@@ -21493,7 +21493,7 @@ __metadata:
   peerDependencies:
     babel-core: 6.x || 7.0.0-bridge.0
     lodash: ^4.17.21
-  checksum: eb134b97db4d5dbba096d7c88c1aeb850144993e3f9cd38e56d87f38338aa58536223e35a0606165a7fa9f1011324b1a6a3569521312556748f5933682fadbc2
+  checksum: 1a4f01702b14b165cca465da62459a903fe7c5352b9f755a092e21033d84f8df1c914431ad9137593e23596b0fad28a1881a678dc62456e43b87f73ffec7fb92
   languageName: node
   linkType: hard
 
