@@ -27,9 +27,9 @@ export const appBanners = [
       ignoreBannerInteractionsBeforeTime: dataSource?.modifiedTime || dataSource?.createdTime,
       interactionId: `${upperFirst(provider?.dataSourceFilter?.providerName)}DataSourceJustConnected`,
       label: t('Data Source Just Connected banner'),
-      title: provider?.indeterminateDataImportTime
+      title: provider?.justConnectedBannerTitle || (provider?.indeterminateDataImportTime
         ? t('If you have connected your {{displayName}} device, data is on its way. This usually takes a few minutes but occassionally takes longer.', provider)
-        : t('{{displayName}} data is on its way. This usually takes a few minutes but occasionally takes longer.', provider),
+        : t('{{displayName}} data is on its way. This usually takes a few minutes but occasionally takes longer.', provider)),
       show: {
         metric: 'Data Source Just Connected banner displayed',
         metricProps: { providerName: provider?.dataSourceFilter?.providerName },
@@ -51,7 +51,7 @@ export const appBanners = [
       ignoreBannerInteractionsBeforeTime: dataSource?.modifiedTime,
       interactionId: `${upperFirst(provider?.dataSourceFilter?.providerName)}DataSourceReconnect`,
       label: t('Data Source Reconnect banner'),
-      message: t('Tidepool is no longer receiving {{displayName}} data from your account.', provider),
+      message: t('Tidepool is no longer receiving data from your {{displayName}} account.', provider),
       show: {
         metric: 'Displayed Data Source Reconnect banner displayed',
         metricProps: { providerName: provider?.dataSourceFilter?.providerName },

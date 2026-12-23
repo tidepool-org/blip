@@ -33,6 +33,7 @@ import { Box, BoxProps } from 'theme-ui';
 import dexcomLogo from '../../core/icons/dexcom_logo.png';
 import libreLogo from '../../core/icons/libre_logo.svg';
 import ouraLogo from '../../core/icons/oura_logo.png';
+import tandemLogo from '../../core/icons/tandem_logo.png';
 import twiistLogo from '../../core/icons/twiist_logo.svg';
 import { colors } from '../../themes/baseTheme';
 
@@ -77,7 +78,7 @@ export const providers = {
   oura: {
     id: 'oauth/oura',
     displayName: 'Oura',
-    displayOrderIndex: 3,
+    displayOrderIndex: 4,
     restrictedTokenCreate: {
         paths: [
           '/v1/oauth/oura',
@@ -91,6 +92,23 @@ export const providers = {
     requiresLoggedInUser: true,
     requiresExistingDataSource: true,
     connectedMessage: t('Data donation only, not viewable on the platform'),
+  },
+  tandem: {
+    id: 'oauth/tandem',
+    displayName: 'Tandem',
+    displayOrderIndex: 3,
+    restrictedTokenCreate: {
+        paths: [
+          '/v1/oauth/tandem',
+        ],
+    },
+    dataSourceFilter: {
+      providerType: 'oauth',
+      providerName: 'tandem',
+    },
+    logoImage: tandemLogo,
+    awaitingDataMessage: t('Awaiting data, this can take up to an hour'),
+    justConnectedBannerTitle: t('Data from Tandem is on its way. This may take up to an hour.'),
   },
   twiist: {
     id: 'oauth/twiist',
@@ -117,6 +135,7 @@ export const getActiveProviders = (overrides = {}) => {
     abbott: true,
     dexcom: true,
     oura: true,
+    tandem: true,
     twiist: true,
   });
 
@@ -248,7 +267,7 @@ export const getConnectStateUI = (patient, isLoggedInUser, providerName) => {
   const showProviderConnectedMessage = !!providerConnectedMessage && !!dataSource?.lastImportTime;
 
   if (!dataSource?.lastImportTime && !providers[providerName]?.indeterminateDataImportTime) {
-    patientConnectedMessage = t('Awaiting data, this can take a few minutes');
+    patientConnectedMessage = providers[providerName]?.awaitingDataMessage || t('Awaiting data, this can take a few minutes');
     patientConnectedText = t('Connected');
   } else if (!dataSource?.latestDataTime) {
     patientConnectedMessage = t('No data found as of {{timeAgo}}', { timeAgo });
@@ -332,12 +351,33 @@ export const getConnectStateUI = (patient, isLoggedInUser, providerName) => {
   }
 };
 
+export const resolveConnectState = (patient, providerName, now = moment.utc().toISOString()) => {
+  const dataSource = getCurrentDataSourceForProvider(patient, providerName);
+  const connectStateUI = getConnectStateUI(patient, undefined, providerName);
+  const inviteExpired = !!dataSource?.expirationTime
+    && moment.utc(dataSource.expirationTime).isBefore(now);
+
+  let connectState;
+
+  if (dataSource?.state) {
+    connectState = includes(keys(connectStateUI), dataSource.state)
+      ? dataSource.state
+      : 'unknown';
+
+    if (includes(['pending', 'pendingReconnect'], connectState) && inviteExpired) {
+      connectState = 'pendingExpired';
+    }
+  } else {
+    connectState = 'noPendingConnections';
+  }
+
+  return connectState;
+};
+
 export const getDataConnectionProps = (patient, isLoggedInUser, selectedClinicId, setActiveHandler) => reduce(availableProviders, (result, providerName) => {
 
   const provider = providers[providerName];
   const dataSource = getCurrentDataSourceForProvider(patient, providerName);
-  const connectStateUI = getConnectStateUI(patient, isLoggedInUser, providerName);
-  const inviteExpired = dataSource?.expirationTime < moment.utc().toISOString();
 
   // If the provider requires a logged in user to create the connection, then ensure that is the case.
   if (!!provider.requiresLoggedInUser && !isLoggedInUser) {
@@ -351,21 +391,11 @@ export const getDataConnectionProps = (patient, isLoggedInUser, selectedClinicId
     return result;
   }
 
-  let connectState;
-  if (dataSource?.state) {
-    connectState = includes(keys(connectStateUI), dataSource.state)
-      ? dataSource.state
-      : 'unknown';
+  const connectStateUI = getConnectStateUI(patient, isLoggedInUser, providerName);
+  let connectState = resolveConnectState(patient, providerName);
 
-    if (includes(['pending', 'pendingReconnect'], connectState)) {
-      if (inviteExpired) {
-        connectState = 'pendingExpired';
-      } else if (connectStateUI[connectState].inviteJustSent) {
-        connectState = 'inviteJustSent';
-      }
-    }
-  } else {
-    connectState = 'noPendingConnections';
+  if (includes(['pending', 'pendingReconnect'], connectState) && connectStateUI[connectState]?.inviteJustSent) {
+    connectState = 'inviteJustSent';
   }
 
   const { color, icon, message, text, handler } = connectStateUI[connectState];
@@ -408,6 +438,7 @@ export const getDataConnectionProps = (patient, isLoggedInUser, selectedClinicId
 
 export const DataConnections = (props) => {
   const {
+    onPatientUpdated,
     patient,
     shownProviders,
     trackMetric,
@@ -508,6 +539,7 @@ export const DataConnections = (props) => {
 
   const handleUpdatePatientComplete = useCallback(() => {
     fetchPatientDetails();
+    onPatientUpdated();
     setShowPatientEmailDialog(false);
     setProcessingEmailUpdate(false);
     setPatientUpdates({});
@@ -527,6 +559,7 @@ export const DataConnections = (props) => {
     activeHandler,
     dispatch,
     fetchPatientDetails,
+    onPatientUpdated,
   ]);
 
   const handleResendDataSourceConnectEmailOpen = useCallback(() => {
@@ -566,10 +599,11 @@ export const DataConnections = (props) => {
 
     if (selectedClinicId) {
       fetchPatientDetails();
+      onPatientUpdated();
     } else {
       if (!fetchingDataSources?.inProgress) dispatch(actions.async.fetchDataSources(api));
     }
-  }, [fetchPatientDetails, selectedClinicId, fetchingDataSources?.inProgress, dispatch]);
+  }, [fetchPatientDetails, onPatientUpdated, selectedClinicId, fetchingDataSources?.inProgress, dispatch]);
 
   const authorizedDataSource = useSelector(state => state.blip.authorizedDataSource);
   const previousAuthorizedDataSource = usePrevious(authorizedDataSource);
@@ -716,6 +750,7 @@ const userDataSourceShape = {
 
 DataConnections.propTypes = {
   ...BoxProps,
+  onPatientUpdated: PropTypes.func,
   patient: PropTypes.shape({
     dataSources: PropTypes.oneOf([PropTypes.shape(clinicPatientDataSourceShape), PropTypes.shape(userDataSourceShape)])
   }),
@@ -724,6 +759,7 @@ DataConnections.propTypes = {
 };
 
 DataConnections.defaultProps = {
+  onPatientUpdated: noop,
   shownProviders: availableProviders,
   trackMetric: noop,
 };
