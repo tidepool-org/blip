@@ -152,11 +152,12 @@ describe('DataConnectionsDialog', () => {
 
   it('should render a patients data connection statuses', () => {
     const connections = document.querySelectorAll('.data-connection');
-    expect(connections.length).to.equal(3);
+    expect(connections.length).to.equal(4);
 
     expect(connections[0].id).to.equal('data-connection-dexcom');
     expect(connections[1].id).to.equal('data-connection-twiist');
     expect(connections[2].id).to.equal('data-connection-abbott');
+    expect(connections[3].id).to.equal('data-connection-tandem');
   });
 
   it('should allow opening a dialog for updating an existing email address for a custodial patient', async () => {
@@ -200,6 +201,36 @@ describe('DataConnectionsDialog', () => {
 
     expect(document.getElementById('patient-email-modal')).to.be.null;
     expect(document.getElementById('data-connections-open-email-modal')).to.be.null;
+  });
+
+  it('should call onPatientUpdated once a patient update completes', () => {
+    cleanup();
+    const onPatientUpdated = sinon.stub();
+
+    const storeWith = (updatingClinicPatient) => mockStore({
+      blip: {
+        ...fetchedDataState.blip,
+        working: { ...fetchedDataState.blip.working, updatingClinicPatient },
+      },
+    });
+
+    const tree = (store) => (
+      <Provider store={store}>
+        <ToastProvider>
+          <DataConnectionsDialog {...defaultProps} onPatientUpdated={onPatientUpdated} />
+        </ToastProvider>
+      </Provider>
+    );
+
+    const { rerender } = render(tree(storeWith(defaultWorkingState)));
+
+    // Patient update in progress
+    rerender(tree(storeWith({ inProgress: true, completed: false, notification: null })));
+    sinon.assert.notCalled(onPatientUpdated);
+
+    // Patient update completes
+    rerender(tree(storeWith({ inProgress: false, completed: true, notification: null })));
+    sinon.assert.calledOnce(onPatientUpdated);
   });
 
   it('should call onBack when the dialog back button is clicked', () => {

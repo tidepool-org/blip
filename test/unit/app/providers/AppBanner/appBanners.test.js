@@ -2,6 +2,7 @@ import { expect } from 'chai';
 import sinon from 'sinon';
 import { push } from 'connected-react-router';
 import { appBanners, pathRegexes } from '../../../../../app/providers/AppBanner/appBanners';
+import { providers } from '../../../../../app/components/datasources/DataConnections';
 
 /* global describe */
 /* global it */
@@ -202,6 +203,20 @@ describe('appBanners', () => {
     it('dataSourceReconnect should return object with the expected keys', () => {
       const props = getPropsForBanner('dataSourceReconnect');
       expect(props).to.have.all.keys(['ignoreBannerInteractionsBeforeTime', 'interactionId', 'label', 'message', 'show', 'action', 'dismiss']);
+    });
+
+    it('dataSourceJustConnected should use the provider\'s own title when it has one', () => {
+      const banner = appBanners.find(b => b.id === 'dataSourceJustConnected');
+
+      expect(banner.getProps(providers.tandem).title).to.equal('Data from Tandem is on its way. This may take up to an hour.');
+      expect(banner.getProps(providers.dexcom).title).to.equal('Dexcom data is on its way. This usually takes a few minutes but occasionally takes longer.');
+    });
+
+    it('dataSourceReconnect should name the provider account in the message', () => {
+      const banner = appBanners.find(b => b.id === 'dataSourceReconnect');
+
+      expect(banner.getProps(dispatchStub, providers.tandem).message).to.equal('Tidepool is no longer receiving data from your Tandem account.');
+      expect(banner.getProps(dispatchStub, providers.dexcom).message).to.equal('Tidepool is no longer receiving data from your Dexcom account.');
     });
 
     it('uploader should return object with the expected keys', () => {

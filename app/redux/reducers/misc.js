@@ -771,14 +771,15 @@ export const clinics = (state = initialState.clinics, action) => {
       const existingSortIndex = state[clinicId]?.patients?.[patientId]?.sortIndex || -1;
 
       if (action.type === types.CREATE_CLINIC_CUSTODIAL_ACCOUNT_SUCCESS) {
-        fetchedPatientCount++;
+        fetchedPatientCount = (fetchedPatientCount || 0) + 1;
       }
 
       return update(state, {
         [clinicId]: {
-          patients: {
-            [patientId]: { $set: { ...patient, sortIndex: existingSortIndex } }
-          },
+          patients: { $set: {
+            ...state[clinicId].patients,
+            [patientId]: { ...patient, sortIndex: existingSortIndex },
+          } },
           fetchedPatientCount: { $set: fetchedPatientCount },
         },
       });
@@ -790,6 +791,8 @@ export const clinics = (state = initialState.clinics, action) => {
       delete newState[clinicId]?.clinicians?.[clinicianId];
       return newState;
     }
+    case types.MERGE_CLINIC_SUCCESS:
+      return _.omit(state, _.get(action.payload, 'sourceId'));
     case types.DELETE_PATIENT_FROM_CLINIC_SUCCESS: {
       let clinicId = _.get(action.payload, 'clinicId');
       let patientId = _.get(action.payload, 'patientId');
