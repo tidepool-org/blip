@@ -57,7 +57,7 @@ const mockStore = configureStore([thunk]);
 
 describe('providers', () => {
   it('should define the provider details', () => {
-    const { dexcom, abbott, twiist, oura } = providers;
+    const { dexcom, abbott, twiist, oura, tandem } = providers;
 
     expect(dexcom.id).to.equal('oauth/dexcom');
     expect(dexcom.displayName).to.equal('Dexcom');
@@ -93,22 +93,30 @@ describe('providers', () => {
     expect(oura.requiresLoggedInUser).to.be.true;
     expect(oura.requiresExistingDataSource).to.be.true;
     expect(oura.connectedMessage).to.equal('Data donation only, not viewable on the platform');
+
+    expect(tandem.id).to.equal('oauth/tandem');
+    expect(tandem.displayName).to.equal('Tandem');
+    expect(tandem.restrictedTokenCreate).to.eql({ paths: ['/v1/oauth/tandem'] });
+    expect(tandem.dataSourceFilter).to.eql({ providerType: 'oauth', providerName: 'tandem' });
+    expect(tandem.logoImage).to.be.a('string');
+    expect(tandem.awaitingDataMessage).to.equal('Awaiting data, this can take up to an hour');
+    expect(tandem.justConnectedBannerTitle).to.equal('Data from Tandem is on its way. This may take up to an hour.');
   });
 });
 
 describe('availableProviders', () => {
   it('should define a list of all available providers', () => {
-    expect(availableProviders).to.eql(['dexcom', 'twiist', 'abbott', 'oura']);
+    expect(availableProviders).to.eql(['dexcom', 'twiist', 'abbott', 'tandem', 'oura']);
   });
 });
 
 describe('getActiveProviders', () => {
   it('should define a default list of all available providers when called without overrides', () => {
-    expect(getActiveProviders()).to.eql(['dexcom', 'twiist', 'abbott', 'oura']);
+    expect(getActiveProviders()).to.eql(['dexcom', 'twiist', 'abbott', 'tandem', 'oura']);
   });
 
   it('should define an overridden list of all available providers when called with overrides', () => {
-    expect(getActiveProviders({ dexcom: false, abbott: true })).to.eql(['twiist', 'abbott', 'oura']);
+    expect(getActiveProviders({ dexcom: false, abbott: true })).to.eql(['twiist', 'abbott', 'tandem', 'oura']);
   });
 });
 
@@ -493,6 +501,39 @@ describe('getConnectStateUI', () => {
       expect(UIDataFound.connected.text).to.equal('Connected');
     });
   });
+
+  context('provider with its own awaiting data message (tandem)', () => {
+    const connectedNoImport = providerName => ({
+      id: 'patient123',
+      dataSources: [ {
+        providerName,
+        state: 'connected',
+        createdTime: moment.utc().subtract(20, 'days'),
+        modifiedTime: moment.utc().subtract(20, 'days'),
+      }],
+    });
+
+    it('should show the provider\'s awaiting message to the patient before the first import', () => {
+      const UI = getConnectStateUI(connectedNoImport('tandem'), true, 'tandem');
+
+      expect(UI.connected.message).to.equal('Awaiting data, this can take up to an hour');
+      expect(UI.connected.text).to.equal('Connected');
+    });
+
+    it('should keep the shared awaiting message for providers without one', () => {
+      const UI = getConnectStateUI(connectedNoImport('dexcom'), true, 'dexcom');
+
+      expect(UI.connected.message).to.equal('Awaiting data, this can take a few minutes');
+    });
+
+    it('should show a clinician the connected text and check icon with no message', () => {
+      const UI = getConnectStateUI(connectedNoImport('tandem'), false, 'tandem');
+
+      expect(UI.connected.message).to.equal(null);
+      expect(UI.connected.text).to.equal('Connected');
+      expect(UI.connected.icon).to.equal(CheckCircleRoundedIcon);
+    });
+  });
 });
 
 describe('getDataConnectionProps', () => {
@@ -742,7 +783,7 @@ describe('DataConnections', () => {
         mountWrapper(store, clinicPatients.dataConnectionUnset);
 
         const connections = container.querySelectorAll('.data-connection');
-        expect(connections.length).to.equal(3);
+        expect(connections.length).to.equal(4);
 
         const dexcomConnection = container.querySelector('#data-connection-dexcom');
         expect(dexcomConnection).to.exist;
@@ -760,7 +801,7 @@ describe('DataConnections', () => {
         mountWrapper(store, clinicPatients.dataConnectionUnset);
 
         const connections = container.querySelectorAll('.data-connection');
-        expect(connections.length).to.equal(3);
+        expect(connections.length).to.equal(4);
 
         const dexcomConnection = container.querySelector('#data-connection-dexcom');
         expect(dexcomConnection).to.exist;
@@ -801,10 +842,10 @@ describe('DataConnections', () => {
         },
       });
 
-      const tree = (store) => (
+      const tree = (store, props = {}) => (
         <Provider store={store}>
           <ToastProvider>
-            <DataConnections {...defaultProps} patient={clinicPatients.dataConnectionUnset} />
+            <DataConnections {...defaultProps} {...props} patient={clinicPatients.dataConnectionUnset} />
           </ToastProvider>
         </Provider>
       );
@@ -836,6 +877,33 @@ describe('DataConnections', () => {
           expect(dexcomBtn()?.classList.contains('processing')).to.not.equal(true);
         });
       });
+
+      it('calls onPatientUpdated once the patient update completes and again once the connect request completes', () => {
+        const onPatientUpdated = sinon.stub();
+        const { rerender } = render(tree(storeWith({}), { onPatientUpdated }));
+
+        fireEvent.click(document.querySelector('#data-connection-dexcom .action'));
+
+        // phase 1: updateClinicPatient in progress, then completed
+        rerender(tree(storeWith({ updatingClinicPatient: { inProgress: true, completed: false } }), { onPatientUpdated }));
+        sinon.assert.notCalled(onPatientUpdated);
+
+        rerender(tree(storeWith({ updatingClinicPatient: { inProgress: false, completed: true } }), { onPatientUpdated }));
+        sinon.assert.calledOnce(onPatientUpdated);
+
+        // phase 2: connect request in progress, then completed
+        rerender(tree(storeWith({
+          updatingClinicPatient: { inProgress: false, completed: true },
+          sendingPatientDataProviderConnectRequest: { inProgress: true, completed: false },
+        }), { onPatientUpdated }));
+        sinon.assert.calledOnce(onPatientUpdated);
+
+        rerender(tree(storeWith({
+          updatingClinicPatient: { inProgress: false, completed: true },
+          sendingPatientDataProviderConnectRequest: { inProgress: false, completed: true },
+        }), { onPatientUpdated }));
+        sinon.assert.calledTwice(onPatientUpdated);
+      });
     });
 
     describe('data connection invite just sent', () => {
@@ -844,7 +912,7 @@ describe('DataConnections', () => {
         mountWrapper(store, clinicPatients.dataConnectionInviteJustSent);
 
         const connections = container.querySelectorAll('.data-connection');
-        expect(connections.length).to.equal(3);
+        expect(connections.length).to.equal(4);
 
         const dexcomConnection = container.querySelector('#data-connection-dexcom');
         expect(dexcomConnection).to.exist;
@@ -862,7 +930,7 @@ describe('DataConnections', () => {
         mountWrapper(store, clinicPatients.dataConnectionInviteJustSent);
 
         const connections = container.querySelectorAll('.data-connection');
-        expect(connections.length).to.equal(3);
+        expect(connections.length).to.equal(4);
 
         const dexcomConnection = container.querySelector('#data-connection-dexcom');
         expect(dexcomConnection).to.exist;
@@ -886,7 +954,7 @@ describe('DataConnections', () => {
         mountWrapper(store, clinicPatients.dataConnectionPending);
 
         const connections = container.querySelectorAll('.data-connection');
-        expect(connections.length).to.equal(3);
+        expect(connections.length).to.equal(4);
 
         const dexcomConnection = container.querySelector('#data-connection-dexcom');
         expect(dexcomConnection).to.exist;
@@ -904,7 +972,7 @@ describe('DataConnections', () => {
         mountWrapper(store, clinicPatients.dataConnectionPending);
 
         const connections = container.querySelectorAll('.data-connection');
-        expect(connections.length).to.equal(3);
+        expect(connections.length).to.equal(4);
 
         const dexcomConnection = container.querySelector('#data-connection-dexcom');
         expect(dexcomConnection).to.exist;
@@ -948,7 +1016,7 @@ describe('DataConnections', () => {
         mountWrapper(store, clinicPatients.dataConnectionPendingReconnect);
 
         const connections = container.querySelectorAll('.data-connection');
-        expect(connections.length).to.equal(3);
+        expect(connections.length).to.equal(4);
 
         const dexcomConnection = container.querySelector('#data-connection-dexcom');
         expect(dexcomConnection).to.exist;
@@ -966,7 +1034,7 @@ describe('DataConnections', () => {
         mountWrapper(store, clinicPatients.dataConnectionPendingReconnect);
 
         const connections = container.querySelectorAll('.data-connection');
-        expect(connections.length).to.equal(3);
+        expect(connections.length).to.equal(4);
 
         const dexcomConnection = container.querySelector('#data-connection-dexcom');
         expect(dexcomConnection).to.exist;
@@ -1010,7 +1078,7 @@ describe('DataConnections', () => {
         mountWrapper(store, clinicPatients.dataConnectionPendingExpired);
 
         const connections = container.querySelectorAll('.data-connection');
-        expect(connections.length).to.equal(3);
+        expect(connections.length).to.equal(4);
 
         const dexcomConnection = container.querySelector('#data-connection-dexcom');
         expect(dexcomConnection).to.exist;
@@ -1028,7 +1096,7 @@ describe('DataConnections', () => {
         mountWrapper(store, clinicPatients.dataConnectionPendingExpired);
 
         const connections = container.querySelectorAll('.data-connection');
-        expect(connections.length).to.equal(3);
+        expect(connections.length).to.equal(4);
 
         const dexcomConnection = container.querySelector('#data-connection-dexcom');
         expect(dexcomConnection).to.exist;
@@ -1072,7 +1140,7 @@ describe('DataConnections', () => {
         mountWrapper(store, clinicPatients.dataConnectionConnected);
 
         const connections = container.querySelectorAll('.data-connection');
-        expect(connections.length).to.equal(3);
+        expect(connections.length).to.equal(4);
 
         const dexcomConnection = container.querySelector('#data-connection-dexcom');
         expect(dexcomConnection).to.exist;
@@ -1090,7 +1158,7 @@ describe('DataConnections', () => {
         mountWrapper(store, clinicPatients.dataConnectionConnected);
 
         const connections = container.querySelectorAll('.data-connection');
-        expect(connections.length).to.equal(3);
+        expect(connections.length).to.equal(4);
 
         const dexcomConnection = container.querySelector('#data-connection-dexcom');
         expect(dexcomConnection).to.exist;
@@ -1108,7 +1176,7 @@ describe('DataConnections', () => {
         mountWrapper(store, clinicPatients.dataConnectionDisconnected);
 
         const connections = container.querySelectorAll('.data-connection');
-        expect(connections.length).to.equal(3);
+        expect(connections.length).to.equal(4);
 
         const dexcomConnection = container.querySelector('#data-connection-dexcom');
         expect(dexcomConnection).to.exist;
@@ -1126,7 +1194,7 @@ describe('DataConnections', () => {
         mountWrapper(store, clinicPatients.dataConnectionDisconnected);
 
         const connections = container.querySelectorAll('.data-connection');
-        expect(connections.length).to.equal(3);
+        expect(connections.length).to.equal(4);
 
         const dexcomConnection = container.querySelector('#data-connection-dexcom');
         expect(dexcomConnection).to.exist;
@@ -1170,7 +1238,7 @@ describe('DataConnections', () => {
         mountWrapper(store, clinicPatients.dataConnectionError);
 
         const connections = container.querySelectorAll('.data-connection');
-        expect(connections.length).to.equal(3);
+        expect(connections.length).to.equal(4);
 
         const dexcomConnection = container.querySelector('#data-connection-dexcom');
         expect(dexcomConnection).to.exist;
@@ -1188,7 +1256,7 @@ describe('DataConnections', () => {
         mountWrapper(store, clinicPatients.dataConnectionError);
 
         const connections = container.querySelectorAll('.data-connection');
-        expect(connections.length).to.equal(3);
+        expect(connections.length).to.equal(4);
 
         const dexcomConnection = container.querySelector('#data-connection-dexcom');
         expect(dexcomConnection).to.exist;
@@ -1234,7 +1302,7 @@ describe('DataConnections', () => {
         mountWrapper(store, userPatients.dataConnectionUnset);
 
         const connections = container.querySelectorAll('.data-connection');
-        expect(connections.length).to.equal(3);
+        expect(connections.length).to.equal(4);
 
         const dexcomConnection = container.querySelector('#data-connection-dexcom');
         expect(dexcomConnection).to.exist;
@@ -1252,7 +1320,7 @@ describe('DataConnections', () => {
         mountWrapper(store, userPatients.dataConnectionUnset);
 
         const connections = container.querySelectorAll('.data-connection');
-        expect(connections.length).to.equal(3);
+        expect(connections.length).to.equal(4);
 
         const dexcomConnection = container.querySelector('#data-connection-dexcom');
         expect(dexcomConnection).to.exist;
@@ -1286,7 +1354,7 @@ describe('DataConnections', () => {
         mountWrapper(store, userPatients.dataConnectionJustConnected);
 
         const connections = container.querySelectorAll('.data-connection');
-        expect(connections.length).to.equal(4);
+        expect(connections.length).to.equal(5);
 
         const dexcomConnection = container.querySelector('#data-connection-dexcom');
         expect(dexcomConnection).to.exist;
@@ -1304,7 +1372,7 @@ describe('DataConnections', () => {
         mountWrapper(store, userPatients.dataConnectionJustConnected);
 
         const connections = container.querySelectorAll('.data-connection');
-        expect(connections.length).to.equal(4);
+        expect(connections.length).to.equal(5);
 
         const dexcomConnection = container.querySelector('#data-connection-dexcom');
         expect(dexcomConnection).to.exist;
@@ -1335,7 +1403,7 @@ describe('DataConnections', () => {
         mountWrapper(store, userPatients.dataConnectionConnectedWithNoData);
 
         const connections = container.querySelectorAll('.data-connection');
-        expect(connections.length).to.equal(4);
+        expect(connections.length).to.equal(5);
 
         const dexcomConnection = container.querySelector('#data-connection-dexcom');
         expect(dexcomConnection).to.exist;
@@ -1353,7 +1421,7 @@ describe('DataConnections', () => {
         mountWrapper(store, userPatients.dataConnectionConnectedWithNoData);
 
         const connections = container.querySelectorAll('.data-connection');
-        expect(connections.length).to.equal(4);
+        expect(connections.length).to.equal(5);
 
         const dexcomConnection = container.querySelector('#data-connection-dexcom');
         expect(dexcomConnection).to.exist;
@@ -1384,7 +1452,7 @@ describe('DataConnections', () => {
         mountWrapper(store, userPatients.dataConnectionConnectedWithData);
 
         const connections = container.querySelectorAll('.data-connection');
-        expect(connections.length).to.equal(3);
+        expect(connections.length).to.equal(4);
 
         const dexcomConnection = container.querySelector('#data-connection-dexcom');
         expect(dexcomConnection).to.exist;
@@ -1402,7 +1470,7 @@ describe('DataConnections', () => {
         mountWrapper(store, userPatients.dataConnectionConnectedWithData);
 
         const connections = container.querySelectorAll('.data-connection');
-        expect(connections.length).to.equal(4);
+        expect(connections.length).to.equal(5);
 
         const dexcomConnection = container.querySelector('#data-connection-dexcom');
         expect(dexcomConnection).to.exist;
@@ -1433,7 +1501,7 @@ describe('DataConnections', () => {
         mountWrapper(store, userPatients.dataConnectionDisconnected);
 
         const connections = container.querySelectorAll('.data-connection');
-        expect(connections.length).to.equal(4);
+        expect(connections.length).to.equal(5);
 
         const dexcomConnection = container.querySelector('#data-connection-dexcom');
         expect(dexcomConnection).to.exist;
@@ -1451,7 +1519,7 @@ describe('DataConnections', () => {
         mountWrapper(store, userPatients.dataConnectionDisconnected);
 
         const connections = container.querySelectorAll('.data-connection');
-        expect(connections.length).to.equal(4);
+        expect(connections.length).to.equal(5);
 
         const dexcomConnection = container.querySelector('#data-connection-dexcom');
         expect(dexcomConnection).to.exist;
@@ -1485,7 +1553,7 @@ describe('DataConnections', () => {
         mountWrapper(store, userPatients.dataConnectionError);
 
         const connections = container.querySelectorAll('.data-connection');
-        expect(connections.length).to.equal(4);
+        expect(connections.length).to.equal(5);
 
         const dexcomConnection = container.querySelector('#data-connection-dexcom');
         expect(dexcomConnection).to.exist;
@@ -1503,7 +1571,7 @@ describe('DataConnections', () => {
         mountWrapper(store, userPatients.dataConnectionError);
 
         const connections = container.querySelectorAll('.data-connection');
-        expect(connections.length).to.equal(4);
+        expect(connections.length).to.equal(5);
 
         const dexcomConnection = container.querySelector('#data-connection-dexcom');
         expect(dexcomConnection).to.exist;
