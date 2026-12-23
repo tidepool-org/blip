@@ -193,4 +193,38 @@ describe('DeviceSelection', () => {
     fireEvent.click(screen.getByTestId('accordion-toggle-close'));
     sinon.assert.calledWith(props.trackMetric, 'Click collapsed - Basics - Filter devices');
   });
+
+  describe('Tandem pump names', () => {
+    const tandemPump = (serialNumber, label) => ({
+      id: `tandemCIQcloud:${serialNumber}`,
+      label,
+      serialNumber,
+    });
+
+    it('should name Tandem pumps that share a name with their own serials', () => {
+      renderSelection({
+        devices: [
+          tandemPump('1111111', 'Tandem 1000354'),
+          tandemPump('2222222', 'Tandem 1000354'),
+        ],
+      });
+
+      expect(screen.getAllByText(/Serial #/)).to.have.length(2);
+      expect(screen.getByText(/\(Serial #: 1111111\)/)).to.exist;
+      expect(screen.getByText(/\(Serial #: 2222222\)/)).to.exist;
+    });
+
+    it('should leave Tandem pumps with different names without serials', () => {
+      renderSelection({
+        devices: [
+          tandemPump('1111111', 'Tandem 1000354'),
+          tandemPump('3333333', 'Tandem 1004000'),
+        ],
+      });
+
+      expect(screen.getByText('Tandem 1000354')).to.exist;
+      expect(screen.getByText('Tandem 1004000')).to.exist;
+      expect(screen.queryByText(/Serial #/)).to.be.null;
+    });
+  });
 });
